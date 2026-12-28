@@ -5,7 +5,7 @@
       "set": {
         "field": "pipeline_prefix",
         "tag": "set_pipeline_prefix",
-        "value": "logs-corelight.log-1.11.0-"
+        "value": "logs-corelight.log-1.12.0-"
       }
     },
     {
