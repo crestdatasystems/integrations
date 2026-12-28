@@ -1,0 +1,714 @@
+{
+  "description": "Corelight ingest pipeline for all logs. Common parsings amongst each data/log type. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_temporary_metadata_is_protocol_log_7f138c9a",
+        "field": "temporary_metadata_is_protocol_log",
+        "value": "yes",
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_ecs_version_e84605ae",
+        "field": "ecs.version",
+        "value": "8.11.0"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_ecs_version_995eed33",
+        "field": "labels.corelight.ecs_version",
+        "value": "8.11.0.1"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_ecs_method_25cef1ba",
+        "field": "labels.corelight.ecs_method",
+        "value": "ingest_pipeline"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_ecs_method_version_5f529cbb",
+        "field": "labels.corelight.ecs_method_version",
+        "value": "2023120101"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_module_f9167b21",
+        "field": "event.module",
+        "value": "corelight"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_8d2743d6",
+        "field": "labels.corelight.event_category",
+        "value": "tbd"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_sub_type_d4bb245c",
+        "field": "labels.corelight.event_sub_type",
+        "value": "tbd"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_observer_type_a340de34",
+        "field": "observer.type",
+        "value": "sensor"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_observer_vendor_1f148bfd",
+        "field": "observer.vendor",
+        "value": "Corelight"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_event_dataset_053b6839",
+        "field": "@path",
+        "target_field": "event.dataset",
+        "ignore_missing": true,
+        "if": "ctx['@path'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_event_dataset_1977dda8",
+        "field": "_path",
+        "target_field": "event.dataset",
+        "ignore_missing": true,
+        "if": "ctx?._path != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_event_dataset_7acbcbbb",
+        "field": "type",
+        "target_field": "event.dataset",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_event_dataset_e3181d63",
+        "field": "@stream",
+        "target_field": "event.dataset",
+        "ignore_missing": true,
+        "if": "ctx['@stream'] != null"
+      }
+    },
+    {
+      "date": {
+        "tag": "date_time_8fba1120",
+        "field": "time",
+        "target_field": "ts",
+        "formats": [
+          "ISO8601",
+          "UNIX"
+        ],
+        "if": "ctx?.event.dataset == 'auditlog'"
+      }
+    },
+    {
+      "date": {
+        "tag": "date_ts_e8808752",
+        "field": "ts",
+        "target_field": "@timestamp",
+        "formats": [
+          "ISO8601",
+          "UNIX"
+        ],
+        "if": "ctx?.ts != null",
+        "on_failure": [
+          {
+            "date": {
+              "tag": "date_ts_069e4549",
+              "field": "ts",
+              "target_field": "@timestamp",
+              "formats": [
+                "UNIX",
+                "ISO8601"
+              ],
+              "if": "ctx?.ts != null && ctx['@timestamp'] == null",
+              "on_failure": [
+                {
+                  "append": {
+                    "tag": "append_tags_95b44fdc",
+                    "field": "tags",
+                    "value": [
+                      "parse_failure_critical",
+                      "ts date parsing error "
+                    ],
+                    "allow_duplicates": false,
+                    "ignore_failure": false
+                  }
+                }
+              ]
+            }
+          }
+        ]
+      }
+    },
+    {
+      "date": {
+        "tag": "date_write_ts_c98fd573",
+        "field": "_write_ts",
+        "target_field": "event.created",
+        "formats": [
+          "ISO8601"
+        ],
+        "if": "ctx?._write_ts != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_orig_h_b8401d5b",
+        "field": "id.orig_h",
+        "if": "ctx['id.orig_h'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_temp_source_e466e518",
+        "field": "source",
+        "target_field": "temp_source",
+        "if": "ctx?.source != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_temp_host_4843c705",
+        "field": "host",
+        "target_field": "temp_host",
+        "if": "ctx?.host != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_temp_port_4cb09ab2",
+        "field": "port",
+        "target_field": "temp_port",
+        "if": "ctx?.port != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_ip_1a7ffffd",
+        "field": "id.orig_h",
+        "target_field": "source.ip",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.orig_h != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_orig_p_b8b929db",
+        "field": "id.orig_p",
+        "if": "ctx['id.orig_p'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_port_399af2db",
+        "field": "id.orig_p",
+        "target_field": "source.port",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.orig_p != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_resp_h_58d6536d",
+        "field": "id.resp_h",
+        "if": "ctx['id.resp_h'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_ip_3c9b5ad8",
+        "field": "id.resp_h",
+        "target_field": "destination.ip",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.resp_h != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_resp_p_850f8fa3",
+        "field": "id.resp_p",
+        "if": "ctx['id.resp_p'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_port_2671b69f",
+        "field": "id.resp_p",
+        "target_field": "destination.port",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.resp_p != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_orig_ep_cid_bebb934d",
+        "field": "id.orig_ep_cid",
+        "if": "ctx['id.orig_ep_cid'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_orig_ep_cid_16243c2e",
+        "field": "id.orig_ep_cid",
+        "target_field": "source.orig_ep_cid",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.orig_ep_cid != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_orig_ep_source_fefc8654",
+        "field": "id.orig_ep_source",
+        "if": "ctx['id.orig_ep_source'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_orig_ep_source_cb4cb50c",
+        "field": "id.orig_ep_source",
+        "target_field": "source.orig_ep_source",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.orig_ep_source != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_orig_ep_status_3527c977",
+        "field": "id.orig_ep_status",
+        "if": "ctx['id.orig_ep_status'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_orig_ep_status_c4990862",
+        "field": "id.orig_ep_status",
+        "target_field": "source.orig_ep_status",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.orig_ep_status != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_orig_ep_uid_034bc861",
+        "field": "id.orig_ep_uid",
+        "if": "ctx['id.orig_ep_uid'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_orig_ep_uid_143d3935",
+        "field": "id.orig_ep_uid",
+        "target_field": "source.orig_ep_uid",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.orig_ep_uid != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_resp_ep_cid_f97293ce",
+        "field": "id.resp_ep_cid",
+        "if": "ctx['id.resp_ep_cid'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_orig_ep_cid_4e9e8a42",
+        "field": "id.resp_ep_cid",
+        "target_field": "destination.orig_ep_cid",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.resp_ep_cid != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_resp_ep_source_489cea3c",
+        "field": "id.resp_ep_source",
+        "if": "ctx['id.resp_ep_source'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_resp_ep_source_74cb8f1c",
+        "field": "id.resp_ep_source",
+        "target_field": "destination.resp_ep_source",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.resp_ep_source != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_resp_ep_status_89316f5a",
+        "field": "id.resp_ep_status",
+        "if": "ctx['id.resp_ep_status'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_resp_ep_status_9859a879",
+        "field": "id.resp_ep_status",
+        "target_field": "destination.resp_ep_status",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.resp_ep_status != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_id_resp_ep_uid_0be40191",
+        "field": "id.resp_ep_uid",
+        "if": "ctx['id.resp_ep_uid'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_resp_ep_uid_48c73af6",
+        "field": "id.resp_ep_uid",
+        "target_field": "destination.resp_ep_uid",
+        "ignore_missing": true,
+        "if": "ctx?.id instanceof Map && ctx?.id?.resp_ep_uid != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_ip_bd5ebf45",
+        "field": "id_orig_h",
+        "target_field": "source.ip",
+        "if": "ctx?.id_orig_h != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_port_f4bdb260",
+        "field": "id_orig_p",
+        "target_field": "source.port",
+        "if": "ctx?.id_orig_p != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_ip_6ca42b8c",
+        "field": "id_resp_h",
+        "target_field": "destination.ip",
+        "if": "ctx?.id_resp_h != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_port_2023a033",
+        "field": "id_resp_p",
+        "target_field": "destination.port",
+        "if": "ctx?.id_resp_p != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_source_address_8de8a775",
+        "field": "source.address",
+        "value": "{{{source.ip}}}",
+        "if": "ctx?.source?.ip != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_address_f9bf9733",
+        "field": "destination.address",
+        "value": "{{{destination.ip}}}",
+        "if": "ctx?.destination?.ip != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_log_id_uid_99f504aa",
+        "field": "log.id.uid",
+        "value": "{{{uid}}}",
+        "if": "ctx?.uid != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_log_id_uids_1946f9d6",
+        "field": "log.id.uids",
+        "value": "{{{uids}}}",
+        "if": "ctx?.uids != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_log_id_uid_b2172474",
+        "field": "log.id.uid",
+        "value": "{{log.id.uids}}",
+        "if": "ctx?.log?.id?.uids != null"
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_log_id_uid_3262bdfb",
+        "field": "log.id.uid",
+        "pattern": "[{}]",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_log_id_uid_f726c219",
+        "field": "log.id.uid",
+        "pattern": "\\d+=",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_log_id_uid_70656583",
+        "field": "log.id.uid",
+        "pattern": "\\s+",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "join": {
+        "tag": "join_log_id_uid_607e4940",
+        "field": "log.id.uid",
+        "separator": ",",
+        "if": "ctx?.log?.id?.uid instanceof List",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_id_3beaa675",
+        "field": "event.id",
+        "value": "{{{log.id.uid}}}",
+        "if": "ctx?.log?.id?.uid != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_log_id_uid_b2172474_2",
+        "field": "log.id.uid",
+        "value": "{{log.id.uids}}",
+        "if": "ctx?.log?.id?.uids != null"
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_log_id_uid_3262bdfb_2",
+        "field": "log.id.uid",
+        "pattern": "[{}]",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_log_id_uid_f726c219_2",
+        "field": "log.id.uid",
+        "pattern": "\\d+=",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_log_id_uid_70656583_2",
+        "field": "log.id.uid",
+        "pattern": "\\s+",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "join": {
+        "tag": "join_log_id_uid_607e4940_2",
+        "field": "log.id.uid",
+        "separator": ",",
+        "if": "ctx?.log?.id?.uid instanceof List",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_id_3beaa675_2",
+        "field": "event.id",
+        "value": "{{{log.id.uid}}}",
+        "if": "ctx?.log?.id?.uid != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_log_id_uid_b2172474_3",
+        "field": "log.id.uid",
+        "value": "{{log.id.uids}}",
+        "if": "ctx?.log?.id?.uids != null"
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_log_id_uid_3262bdfb_3",
+        "field": "log.id.uid",
+        "pattern": "[{}]",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_log_id_uid_f726c219_3",
+        "field": "log.id.uid",
+        "pattern": "\\d+=",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_log_id_uid_70656583_3",
+        "field": "log.id.uid",
+        "pattern": "\\s+",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "join": {
+        "tag": "join_log_id_uid_607e4940_3",
+        "field": "log.id.uid",
+        "separator": ",",
+        "if": "ctx?.log?.id?.uid instanceof List",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_observer_hostname_986d4bf0",
+        "field": "@sensor",
+        "target_field": "observer.hostname",
+        "if": "ctx['@sensor'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_observer_hostname_567c0e94",
+        "field": "_system_name",
+        "target_field": "observer.hostname",
+        "if": "ctx?._system_name != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_community_id_527b1169",
+        "field": "community_id",
+        "target_field": "network.community_id",
+        "if": "ctx?.community_id != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_inner_vlan_id_61de00fe",
+        "field": "inner_vlan",
+        "target_field": "network.inner.vlan.id",
+        "if": "ctx?.inner_vlan != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_inner_vlan_id_b232cb19",
+        "field": "vlan_inner",
+        "target_field": "network.inner.vlan.id",
+        "if": "ctx?.vlan_inner != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_vlan_id_15513b70",
+        "field": "vlan",
+        "target_field": "network.vlan.id",
+        "if": "ctx?.vlan != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_event_count_2fabb383",
+        "field": "num",
+        "target_field": "event.count",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_sub_type_f206267c",
+        "field": "labels.corelight.event_sub_type",
+        "value": "{{{event.dataset}}}",
+        "ignore_empty_value": true,
+        "override": true,
+        "if": "ctx.event?.dataset != null"
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_event_dataset_bc957f25",
+        "description": "If any log name contains \"_red$\" (for reduced) then remove that from event.dataset to keep them from being decoupled even though it has identical field names, for the fields it does have, (ie: should go through the same config process) as it's counterpart. ie: dns_red can be treated indentically as dns.",
+        "field": "event.dataset",
+        "pattern": "_red$",
+        "replacement": "",
+        "if": "ctx.event?.dataset != null && ctx.event.dataset.contains('_red')"
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_event_dataset_1e8defa7",
+        "description": "If any log name contains \"^bro_\" (for older versions) then remove that from event.dataset to keep them from being decoupled",
+        "field": "event.dataset",
+        "pattern": "^bro_",
+        "replacement": "",
+        "if": "ctx.event?.dataset != null && ctx.event.dataset.contains('bro_')"
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_4efcbb9d",
+        "field": [
+          "ts",
+          "uid",
+          "uids",
+          "_write_ts"
+        ],
+        "ignore_missing": true
+      }
+    }
+  ]
+}

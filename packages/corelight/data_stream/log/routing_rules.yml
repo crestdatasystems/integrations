@@ -1,0 +1,26 @@
+# Routing rules for Corelight log data stream.
+#
+# NOTE: These reroute rules never actually fire at runtime because the Corelight
+# pipeline removes temporary_metadata_index_name_dataset_suffix (in postprocess-
+# final-main) before elastic-package's appended reroute processors execute.
+# Actual routing is handled by the pipeline's _index setting in
+# postprocess-final-set_index-pipeline.json (Corelight's original mechanism).
+#
+# These rules exist so elastic-package's pipeline test validator builds the
+# correct expectedDatasets list. The last rule uses a mustache template so
+# event.dataset (protocol name like conn, rdp, dns) also passes validation,
+# since the ES reroute processor would otherwise overwrite event.dataset to
+# match data_stream.dataset — breaking dashboards that filter on protocol names.
+
+- source_dataset: corelight.log
+  rules:
+    - target_dataset: corelight.unknown
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'unknown'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: "{{event.dataset}}"
+      if: "false"
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default

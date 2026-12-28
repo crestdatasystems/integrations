@@ -1,0 +1,15 @@
+fields:
+  tags:
+    - preserve_original_event
+dynamic_fields:
+  "event.ingested": ".*"
+numeric_keyword_fields:
+  - dns.id
+  - log.id.flow_id
+  - log.id.tx_id
+  - rdp.channels_joined
+  - ssh.version
+  - email.message_id
+string_number_fields:
+  - host.port
+  - event.severity
