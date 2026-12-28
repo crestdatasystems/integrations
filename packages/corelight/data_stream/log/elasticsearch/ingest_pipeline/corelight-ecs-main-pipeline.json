@@ -25,6 +25,24 @@
     },
     {
       "pipeline": {
+        "tag": "pipeline_corelight_ecs_common_metric_metrics_stats_pipeline_442fe342",
+        "description": "Common pipeline for Metric logs (metrics and stats logs).",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-common-metric-metrics_stats-pipeline",
+        "ignore_missing_pipeline": false,
+        "if": "ctx?.labels?.corelight?.event_sub_type != null && [ 'capture_loss', 'conn_doctor', 'corelight_cloud_stats', 'corelight_metrics_bro', 'corelight_metrics_cpu', 'corelight_metrics_disk', 'corelight_metrics_docker', 'corelight_metrics_iface', 'corelight_metrics_memory', 'corelight_metrics_s3', 'corelight_metrics_sftp', 'corelight_metrics_suricata', 'corelight_metrics_system', 'corelight_metrics_utilization', 'corelight_ml_metrics', 'corelight_overall_capture_loss', 'corelight_profiling',  'corelight_service_status', 'corelight_weird_stats', 'ml_metrics', 'namecache', 'packet_filter', 'reporter', 'smartpcap-stats', 'stats', 'suricata_stats', 'weird_stats' ].contains(ctx.labels?.corelight?.event_sub_type)"
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_common_system_iam_netcontrol_system_audit_pipeline_236a9c79",
+        "description": "Common pipeline for System logs (system, iam, and netcontrol logs).",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-common-system-iam_netcontrol_system_audit-pipeline",
+        "ignore_missing_pipeline": false,
+        "if": "ctx?.labels?.corelight?.event_sub_type != null && [ 'audit', 'auditlog', 'broker', 'cluster', 'config', 'corelight_audit_log', 'corelight_license_capacity', 'loaded_scripts', 'netcontrol', 'netcontrol_drop', 'netcontrol_shunt', 'openflow' ].contains(ctx.labels?.corelight?.event_sub_type)"
+      }
+    },
+    {
+      "pipeline": {
         "tag": "pipeline_corelight_ecs_pipeline_ba21e7f0",
         "description": "Call specific pipeline for a log using the original log name (labels.corelight.event_sub_type), if it exists (meaning there is a parser written for it) and temporary_metadata_is_protocol_log is 'yes' meaning it is not common to metric or system and thus would already be called through those common pipelines above.",
         "name": "{{{pipeline_prefix}}}corelight-ecs-{{{labels.corelight.event_sub_type}}}-pipeline",

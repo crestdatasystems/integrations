@@ -1,0 +1,29 @@
+{
+  "description": "Corelight ingest pipeline for 'corelight_metrics_utilization' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.\"",
+  "processors": [
+    {
+      "rename": {
+        "tag": "rename_utilization_corelight_smartpcap_ab4c183c",
+        "field": "smartpcap",
+        "target_field": "utilization.corelight.smartpcap",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_utilization_corelight_suricata_a517495c",
+        "field": "suricata",
+        "target_field": "utilization.corelight.suricata",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_utilization_corelight_sensor_bafdba27",
+        "field": "sensor",
+        "target_field": "utilization.corelight.sensor",
+        "ignore_failure": true
+      }
+    }
+  ]
+}

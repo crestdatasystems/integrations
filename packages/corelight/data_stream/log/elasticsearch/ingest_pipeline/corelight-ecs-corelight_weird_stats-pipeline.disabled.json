@@ -1,0 +1,21 @@
+{
+  "description": "Corelight ingest pipeline for 'corelight_weird_stats' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "rename": {
+        "tag": "rename_weird_name_ab8400a5",
+        "field": "name",
+        "target_field": "weird_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_weird_num_seen_333f0b70",
+        "field": "num_seen",
+        "target_field": "weird_num_seen",
+        "ignore_missing": true
+      }
+    }
+  ]
+}
