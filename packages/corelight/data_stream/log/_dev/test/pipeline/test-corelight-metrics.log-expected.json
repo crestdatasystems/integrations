@@ -1,0 +1,56 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2023-10-01T11:00:02.000Z",
+            "check.bursty.percent": 4.7,
+            "check.dns_half_duplex_orig.percent": 40.0,
+            "check.dns_half_duplex_resp.percent": 25.63,
+            "check.local_to_local.percent": 50.0,
+            "check.remote_to_remote.percent": 65.34,
+            "check.tcp_backscatter.percent": 14.69,
+            "check.tcp_byte_counts_wrong.percent": 78.32,
+            "check.tcp_half_duplex.percent": 25.78,
+            "check.tcp_missed_bytes.percent": 17.65,
+            "check.tcp_no_ssl_on_443.percent": 33.9,
+            "check.tcp_no_three_way_handshake.percent": 9.28,
+            "check.tcp_retransmissions.percent": 43.19,
+            "check.tcp_scan.percent": 0.0,
+            "data_stream": {
+                "dataset": "corelight.unknown",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "created": "2023-10-01T11:00:02.000Z",
+                "dataset": "corelight_metrics_zeek_doctor",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"corelight_metrics_zeek_doctor\",\"_system_name\":\"Lagermann-vSensor2\",\"_write_ts\":\"2023-10-01T11:00:02Z\",\"ts\":\"2023-10-01T11:00:02Z\",\"check.bursty.percent\":4.7,\"check.dns_half_duplex_orig.percent\":40.0,\"check.dns_half_duplex_resp.percent\":25.63,\"check.local_to_local.percent\":50.0,\"check.remote_to_remote.percent\":65.34,\"check.tcp_backscatter.percent\":14.69,\"check.tcp_byte_counts_wrong.percent\":78.32,\"check.tcp_half_duplex.percent\":25.78,\"check.tcp_missed_bytes.percent\":17.65,\"check.tcp_no_ssl_on_443.percent\":33.9,\"check.tcp_no_three_way_handshake.percent\":9.28,\"check.tcp_retransmissions.percent\":43.19,\"check.tcp_scan.percent\":0.0}",
+                "type": [
+                    "info"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "tbd",
+                    "event_sub_type": "corelight_metrics_zeek_doctor"
+                }
+            },
+            "observer": {
+                "hostname": "Lagermann-vSensor2",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.8.0-",
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

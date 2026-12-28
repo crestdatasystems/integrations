@@ -1,0 +1,75 @@
+{
+  "description": "Corelight ingest pipeline for all logs. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_main_pipeline_custom_a6334e8a",
+        "description": "Run custom user defined ingest pipeline, if it exists.",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-main-pipeline@custom",
+        "ignore_missing_pipeline": true
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_common_main_set_index_prefix_and_suffix_pipeline_814162ba",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-common-main-set_index_prefix_and_suffix-pipeline",
+        "ignore_missing_pipeline": false
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_common_main_pipeline_ac8988ac",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-common-main-pipeline",
+        "ignore_missing_pipeline": false
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_call_enrichments_pipeline_0b2f035a",
+        "description": "If is a protocol log do extra enrichment and parsing.",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-call_enrichments-pipeline",
+        "ignore_missing_pipeline": false,
+        "if": "ctx.temporary_metadata_is_protocol_log == 'yes'"
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_final_main_pipeline_7047bd4d",
+        "description": "Run final pipeline.",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-final-main-pipeline"
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_final_main_pipeline_custom_50d4c249",
+        "description": "Run custom user defined ingest pipeline, if it exists.",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-final-main-pipeline@custom",
+        "ignore_missing_pipeline": true
+      }
+    }
+  ],
+  "on_failure": [
+    {
+      "set": {
+        "tag": "set_error_message_d708fe4a",
+        "field": "error.message",
+        "value": "Processor {{ _ingest.on_failure_processor_type }} with tag {{ _ingest.on_failure_processor_tag }} in pipeline {{ _ingest.on_failure_pipeline }} failed with message {{ _ingest.on_failure_message }}"
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_final_main_pipeline_7047bd4d_2",
+        "description": "Run final pipeline.",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-final-main-pipeline"
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_final_main_pipeline_custom_50d4c249_2",
+        "description": "Run custom user defined ingest pipeline, if it exists.",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-final-main-pipeline@custom",
+        "ignore_missing_pipeline": true
+      }
+    }
+  ]
+}

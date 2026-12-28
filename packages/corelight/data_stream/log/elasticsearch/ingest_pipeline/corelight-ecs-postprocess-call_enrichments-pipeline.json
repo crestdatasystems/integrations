@@ -1,0 +1,59 @@
+{
+  "description": "Corelight ingest pipeline for post processing to call enrichment ingest pipelines. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_enrich_destination_domain_pipeline_eab7fa3b",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-enrich-destination.domain-pipeline",
+        "ignore_missing_pipeline": false,
+        "ignore_failure": true,
+        "if": "ctx?.destination instanceof Map && ctx.destination?.domain != null"
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_enrich_geoip_destination_ip_pipeline_4b60fd24",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-enrich-geoip-destination.ip-pipeline",
+        "ignore_missing_pipeline": false,
+        "ignore_failure": true,
+        "if": "ctx?.destination instanceof Map && ctx.destination?.ip != null"
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_enrich_geoip_host_ip_pipeline_83c89792",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-enrich-geoip-host.ip-pipeline",
+        "ignore_missing_pipeline": false,
+        "ignore_failure": true,
+        "if": "ctx?.host instanceof Map && ctx.host?.ip != null"
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_enrich_geoip_source_ip_pipeline_a0dc7c95",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-enrich-geoip-source.ip-pipeline",
+        "ignore_missing_pipeline": false,
+        "ignore_failure": true,
+        "if": "ctx?.source instanceof Map && ctx.source?.ip != null"
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_enrich_url_pipeline_87fc1b52",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-enrich-url-pipeline",
+        "ignore_missing_pipeline": false,
+        "ignore_failure": true,
+        "if": "ctx?.url instanceof Map && ctx.url?.original != null"
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_enrich_user_agent_pipeline_1683152f",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-enrich-user_agent-pipeline",
+        "ignore_missing_pipeline": false,
+        "ignore_failure": true,
+        "if": "ctx?.user_agent instanceof Map && ctx.user_agent?.original != null"
+      }
+    }
+  ]
+}

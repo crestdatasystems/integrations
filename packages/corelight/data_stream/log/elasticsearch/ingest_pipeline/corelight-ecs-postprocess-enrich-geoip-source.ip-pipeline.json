@@ -1,0 +1,40 @@
+{
+  "description": "Corelight ingest pipeline for source.ip Geo IP and Geo ASN enrichment. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "geoip": {
+        "tag": "geoip_source_ip_2a0256f5",
+        "field": "source.ip",
+        "target_field": "source.geo",
+        "ignore_missing": true
+      }
+    },
+    {
+      "geoip": {
+        "tag": "geoip_source_ip_ece220a6",
+        "database_file": "GeoLite2-ASN.mmdb",
+        "field": "source.ip",
+        "target_field": "source.as",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_as_number_5d79f631",
+        "field": "source.as.asn",
+        "target_field": "source.as.number",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_as_organization_name_67679359",
+        "field": "source.as.organization_name",
+        "target_field": "source.as.organization.name",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}
