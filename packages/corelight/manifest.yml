@@ -1,8 +1,8 @@
 format_version: 3.2.1
 name: corelight
 title: Corelight
-version: "1.12.0"
-description: Collect logs from Corelight with Elastic Agent.
+version: "2.0.0"
+description: Parse, normalize, and visualize network logs exported directly from Corelight sensors to Elasticsearch.
 type: integration
 categories:
   - security

@@ -70,7 +70,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "remote_location.city": "Columbus",
             "remote_location.country_code": "US",
             "remote_location.latitude": 39.9625,
@@ -197,7 +197,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "remote_location.country_code": "CN",
             "remote_location.latitude": 34.7732,
             "remote_location.longitude": 113.722,
@@ -323,7 +323,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "1.128.0.0",
                 "as": {
@@ -452,7 +452,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.4",
                 "as": {
@@ -570,7 +570,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.3",
                 "as": {
@@ -684,7 +684,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -789,7 +789,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "rdp": {
                 "auth_successful": true,
                 "certificate": {
@@ -895,7 +895,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "rdp": {
                 "auth_successful": false,
                 "certificate": {
@@ -997,7 +997,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "rdp": {
                 "auth_successful": true,
                 "certificate": {
@@ -1094,7 +1094,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "10.8.0.186",
                 "ip": "10.8.0.186",
@@ -1163,7 +1163,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "10.8.0.186",
                 "ip": "10.8.0.186",
@@ -1235,7 +1235,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "172.16.1.4",
                 "domain": "europe-west2-c.c.network-274314.internal",
@@ -1309,7 +1309,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "172.16.1.4",
                 "domain": "europe-west2-c.c.network-274314.internal",
@@ -1407,7 +1407,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "severity.level": 5,
             "severity.name": "notification",
             "source": {
@@ -1504,7 +1504,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "severity.level": 5,
             "severity.name": "notification",
             "source": {
@@ -1620,7 +1620,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "severity.level": 3,
             "severity.name": "error",
             "source": {
@@ -1705,7 +1705,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "seen": {},
             "source": {
                 "address": "216.160.83.56",
@@ -1819,7 +1819,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "seen": {},
             "source": {
                 "address": "1.128.0.0",
@@ -1919,7 +1919,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "seen": {},
             "source": {
                 "address": "216.160.83.56",
@@ -1992,7 +1992,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "software": {
                 "name": "OpenSSH",
                 "original": "OpenSSH_8.9p1 Ubuntu-3ubuntu0.11",
@@ -2048,7 +2048,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "software": {
                 "name": "check_http/v",
                 "original": "check_http/v2.2 (monitoring-plugins 2.2)",
@@ -2103,7 +2103,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "software": {
                 "name": "Thunderbird",
                 "original": "Mozilla/5.0 (X11; Linux x86_64; rv:31.0) Gecko/20100101 Thunderbird/31.2.0",
@@ -2194,7 +2194,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "proto": "tcp",
             "resp_bytes": 5254,
             "source": {
@@ -2302,7 +2302,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "proto": "udp",
             "resp_bytes": 17220,
             "source": {
@@ -2401,7 +2401,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "proto": "udp",
             "resp_bytes": 336,
             "source": {
@@ -2486,7 +2486,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "s2c_viz": {},
             "server": {
                 "viz": {
@@ -2560,7 +2560,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "s2c_viz": {},
             "server": {
                 "viz": {
@@ -2635,7 +2635,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "s2c_viz": {},
             "server": {
                 "viz": {
@@ -2737,7 +2737,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -2846,7 +2846,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -2951,7 +2951,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -3060,7 +3060,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -3175,7 +3175,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -3276,7 +3276,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "s7comm": {
                 "error_class": "error_class",
                 "error_code": "error_code",
@@ -3400,7 +3400,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -3509,7 +3509,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -3612,7 +3612,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "radius": {
                 "connect_info": "connect_info",
                 "framed": {
@@ -3769,7 +3769,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -3880,7 +3880,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -3981,7 +3981,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -4098,7 +4098,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -4217,7 +4217,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
@@ -4325,7 +4325,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
