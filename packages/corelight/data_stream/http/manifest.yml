@@ -1,6 +1,7 @@
 title: Corelight HTTP Events
 dataset: corelight.http
 type: logs
+ilm_policy: logs-corelight.http-default_policy
 elasticsearch:
   index_template:
     mappings:

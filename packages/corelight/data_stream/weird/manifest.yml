@@ -1,6 +1,7 @@
 title: Corelight Weird Events
 dataset: corelight.weird
 type: logs
+ilm_policy: logs-corelight.weird-default_policy
 elasticsearch:
   index_template:
     mappings:

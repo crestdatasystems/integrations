@@ -1,6 +1,7 @@
 title: Corelight File Analysis Events
 dataset: corelight.files
 type: logs
+ilm_policy: logs-corelight.files-default_policy
 elasticsearch:
   index_template:
     mappings:

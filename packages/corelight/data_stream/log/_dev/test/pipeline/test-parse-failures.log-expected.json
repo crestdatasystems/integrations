@@ -55,7 +55,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.11.0-",
+            "pipeline_prefix": "logs-corelight.log-1.12.0-",
             "source": {
                 "address": "1.128.0.0",
                 "as": {

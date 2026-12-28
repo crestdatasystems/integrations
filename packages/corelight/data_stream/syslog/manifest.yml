@@ -1,6 +1,7 @@
 title: Corelight Syslog Events
 dataset: corelight.syslog
 type: logs
+ilm_policy: logs-corelight.syslog-default_policy
 elasticsearch:
   index_template:
     mappings:
