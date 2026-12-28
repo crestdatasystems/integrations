@@ -1,0 +1,77 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2024-07-30T00:00:00.000Z",
+            "data_stream": {
+                "dataset": "corelight.parse_failures",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "175.16.199.0",
+                "geo": {
+                    "city_name": "Changchun",
+                    "continent_name": "Asia",
+                    "country_iso_code": "CN",
+                    "country_name": "China",
+                    "location": {
+                        "lat": 43.88,
+                        "lon": 125.3228
+                    },
+                    "region_iso_code": "CN-22",
+                    "region_name": "Jilin Sheng"
+                },
+                "ip": "175.16.199.0",
+                "port": 80
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "id": "CParseFail0000000001",
+                "kind": "pipeline_error",
+                "module": "corelight",
+                "original": "{\"ts\":\"2024-07-30T00:00:00Z\",\"uid\":\"CParseFail0000000001\",\"_system_name\":\"sacramento\",\"id.orig_h\":\"1.128.0.0\",\"id.orig_p\":1234,\"id.resp_h\":\"175.16.199.0\",\"id.resp_p\":80}",
+                "type": [
+                    "info"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "tbd",
+                    "event_sub_type": "tbd"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CParseFail0000000001"
+                }
+            },
+            "observer": {
+                "hostname": "sacramento",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.11.0-",
+            "source": {
+                "address": "1.128.0.0",
+                "as": {
+                    "ip": "1.128.0.0",
+                    "network": "1.128.0.0/11",
+                    "number": 1221,
+                    "organization": {
+                        "name": "Telstra Pty Ltd"
+                    }
+                },
+                "ip": "1.128.0.0",
+                "port": 1234
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

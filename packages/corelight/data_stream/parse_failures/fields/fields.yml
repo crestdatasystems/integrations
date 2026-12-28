@@ -1,0 +1,4 @@
+- name: labels.corelight.event_category
+  type: keyword
+- name: labels.corelight.event_sub_type
+  type: keyword

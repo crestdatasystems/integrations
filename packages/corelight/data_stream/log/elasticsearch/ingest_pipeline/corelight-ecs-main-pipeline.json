@@ -61,6 +61,15 @@
     },
     {
       "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_parse_failures_pipeline_80688cd5",
+        "description": "Catch any potential parse failures",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-parse_failures-pipeline",
+        "ignore_missing_pipeline": false,
+        "if": "ctx?.event?.dataset == null || (ctx?.tags != null && ctx.tags.contains('parse_failure_critical')) || ctx['@timestamp'] == null"
+      }
+    },
+    {
+      "pipeline": {
         "tag": "pipeline_corelight_ecs_postprocess_final_main_pipeline_7047bd4d",
         "description": "Run final pipeline.",
         "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-final-main-pipeline"
@@ -81,6 +90,22 @@
         "tag": "set_error_message_d708fe4a",
         "field": "error.message",
         "value": "Processor {{ _ingest.on_failure_processor_type }} with tag {{ _ingest.on_failure_processor_tag }} in pipeline {{ _ingest.on_failure_pipeline }} failed with message {{ _ingest.on_failure_message }}"
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_parse_failures_pipeline_custom_b8c09bbf",
+        "description": "Run custom user defined ingest pipeline, if it exists.",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-parse_failures-pipeline@custom",
+        "ignore_missing_pipeline": true
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_postprocess_parse_failures_pipeline_74ac38c4",
+        "description": "Run pipeline for handling ingest/parse failures (parse_failures).",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-parse_failures-pipeline",
+        "ignore_missing_pipeline": false
       }
     },
     {
