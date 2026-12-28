@@ -1,0 +1,200 @@
+{
+  "description": "Corelight ingest pipeline for 'pop3' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_transport_5a5f1059",
+        "field": "network.transport",
+        "value": "tcp",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_arg_df72dc84",
+        "field": "arg",
+        "target_field": "pop3.arg",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_command_89d4353b",
+        "field": "command",
+        "target_field": "pop3.command",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_current_request_ebfc4013",
+        "field": "current_request",
+        "target_field": "pop3.current_request",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_current_response_6a4b8772",
+        "field": "current_response",
+        "target_field": "pop3.current_response",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_data_4ad157bd",
+        "field": "data",
+        "target_field": "pop3.data",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_failed_commands_96a9190c",
+        "field": "failed_commands",
+        "target_field": "pop3.failed_commands",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_has_client_activity_3a7ff29f",
+        "field": "has_client_activity",
+        "target_field": "pop3.has_client_activity",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_is_orig_8c887ed3",
+        "field": "is_orig",
+        "target_field": "pop3.is_orig",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_msg_cf51080d",
+        "field": "msg",
+        "target_field": "pop3.msg",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_user_password_53fcc96b",
+        "field": "password",
+        "target_field": "source.user.password",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_pending_fe4f7446",
+        "field": "pending",
+        "target_field": "pop3.pending",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_status_19a4e06a",
+        "field": "status",
+        "target_field": "pop3.status",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pop3_successful_commands_9ee25102",
+        "field": "successful_commands",
+        "target_field": "pop3.successful_commands",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_user_name_541d3646",
+        "field": "username",
+        "target_field": "source.user.name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

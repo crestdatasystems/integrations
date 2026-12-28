@@ -1,0 +1,145 @@
+{
+  "description": "Corelight ingest pipeline for 'websocket' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_domain_44115b46",
+        "field": "destination.domain",
+        "value": "{{{temp_host}}}",
+        "ignore_failure": true,
+        "if": "ctx.temp_host != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_url_domain_e9f3e369",
+        "field": "temp_host",
+        "target_field": "url.domain",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_url_original_bd5e31eb",
+        "field": "uri",
+        "target_field": "url.original",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_websockets_subprotocol_479aaa4d",
+        "field": "subprotocol",
+        "target_field": "websockets.subprotocol",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_websockets_client_protocols_d6511c74",
+        "field": "client_protocols",
+        "target_field": "websockets.client_protocols",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_websockets_server_extensions_fb6b8566",
+        "field": "server_extensions",
+        "target_field": "websockets.server_extensions",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_websockets_client_extensions_a5ad8982",
+        "field": "client_extensions",
+        "target_field": "websockets.client_extensions",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_websockets_client_key_47f9dde2",
+        "field": "client_key",
+        "target_field": "websockets.client_key",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_websockets_server_accept_83c64b51",
+        "field": "server_accept",
+        "target_field": "websockets.server_accept",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

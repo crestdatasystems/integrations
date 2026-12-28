@@ -1,0 +1,146 @@
+{
+  "description": "Corelight ingest pipeline for 'mysql' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_transport_a4d160d4",
+        "field": "proto",
+        "target_field": "network.transport",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_mysql_args_4fa018eb",
+        "field": "arg",
+        "target_field": "mysql.args",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_mysql_command_0c20d3a6",
+        "field": "cmd",
+        "target_field": "mysql.command",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_mysql_response_a8d82ff5",
+        "field": "response",
+        "target_field": "mysql.response",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_mysql_rows_399f657d",
+        "field": "rows",
+        "target_field": "mysql.rows",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_6927532d",
+        "field": "event.outcome",
+        "value": "success",
+        "ignore_failure": true,
+        "if": "(ctx.success == true)"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_56a6680a",
+        "field": "event.outcome",
+        "value": "failure",
+        "ignore_failure": true,
+        "if": "(ctx.success == false)"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_mysql_successful_8afe82dc",
+        "field": "success",
+        "target_field": "mysql.successful",
+        "ignore_missing": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

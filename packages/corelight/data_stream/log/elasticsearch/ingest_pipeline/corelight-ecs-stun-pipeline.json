@@ -1,0 +1,128 @@
+{
+  "description": "Corelight ingest pipeline for 'stun' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_attr_types_ec253aee",
+        "field": "attr_types",
+        "target_field": "vpn.attr_types",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_attr_vals_d488fc8c",
+        "field": "attr_vals",
+        "target_field": "vpn.attr_vals",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_class_c92c0bc2",
+        "field": "class",
+        "target_field": "vpn.class",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_is_originating_55821c50",
+        "field": "is_orig",
+        "target_field": "vpn.is_originating",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_method_8afb0c0c",
+        "field": "method",
+        "target_field": "vpn.method",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_transport_b23835a0",
+        "field": "proto",
+        "target_field": "network.transport",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_trans_id_2e5681c2",
+        "field": "trans_id",
+        "target_field": "vpn.trans_id",
+        "ignore_failure": true
+      }
+    }
+  ]
+}

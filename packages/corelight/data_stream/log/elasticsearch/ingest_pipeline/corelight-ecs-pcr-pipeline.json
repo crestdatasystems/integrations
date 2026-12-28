@@ -1,0 +1,93 @@
+{
+  "description": "Corelight ingest pipeline for 'pcr' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_acaea36f",
+        "field": "labels.corelight.event_category",
+        "value": "diagnostics"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pcr_pcr_4b8138ad",
+        "field": "pcr",
+        "target_field": "pcr_pcr",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pcr_src_3eb9daa7",
+        "field": "src",
+        "target_field": "pcr_src",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_host_ip_38b70e6c",
+        "field": "host.ip",
+        "value": "{{{pcr_src}}}",
+        "ignore_failure": true,
+        "if": "ctx.pcr_src != null && ctx.host?.ip == null"
+      }
+    }
+  ]
+}

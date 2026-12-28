@@ -1,0 +1,136 @@
+{
+  "description": "Corelight ingest pipeline for 'modbus_read_write_multiple_registers' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_modbus_unit_id_b6a12666",
+        "field": "unit_id",
+        "target_field": "modbus.unit_id",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_modbus_func_2f0559f9",
+        "field": "func",
+        "target_field": "modbus.func",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_modbus_network_direction_a35ee376",
+        "field": "network_direction",
+        "target_field": "modbus.network_direction",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_modbus_write_start_address_d4a823d0",
+        "field": "write_start_address",
+        "target_field": "modbus.write_start_address",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_modbus_write_registers_7e1bb9fc",
+        "field": "write_registers",
+        "target_field": "modbus.write_registers",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_modbus_read_start_address_5c3635fc",
+        "field": "read_start_address",
+        "target_field": "modbus.read_start_address",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_modbus_read_quantity_6a5a222b",
+        "field": "read_quantity",
+        "target_field": "modbus.read_quantity",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_modbus_read_registers_7f5fca34",
+        "field": "read_registers",
+        "target_field": "modbus.read_registers",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

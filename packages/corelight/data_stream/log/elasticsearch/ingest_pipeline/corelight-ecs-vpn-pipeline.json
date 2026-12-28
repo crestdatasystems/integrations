@@ -1,0 +1,217 @@
+{
+  "description": "Corelight ingest pipeline for 'vpn' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_client_info_89475501",
+        "field": "client_info",
+        "target_field": "vpn.client_info",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_event_duration_c20d826d",
+        "field": "duration",
+        "target_field": "event.duration",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_inferences_cde04ab7",
+        "field": "inferences",
+        "target_field": "vpn.inferences",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_server_issuer_9e70240a",
+        "field": "issuer",
+        "target_field": "tls.server.issuer",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_client_ja3_760bddcd",
+        "field": "ja3",
+        "target_field": "tls.client.ja3",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_server_ja3s_f3332e8b",
+        "field": "ja3s",
+        "target_field": "tls.server.ja3s",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_bytes_2a0d34c9",
+        "field": "orig_bytes",
+        "target_field": "source.bytes",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_geo_country_iso_code_2bdd7ee9",
+        "field": "orig_cc",
+        "target_field": "source.geo.country_iso_code",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_geo_city_name_a652a1ea",
+        "field": "orig_city",
+        "target_field": "source.geo.city_name",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_geo_region_name_b665a77d",
+        "field": "orig_region",
+        "target_field": "source.geo.region_name",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_geo_country_iso_code_ef682d3c",
+        "field": "resp_cc",
+        "target_field": "destination.geo.country_iso_code",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_geo_city_name_47bd481c",
+        "field": "resp_city",
+        "target_field": "destination.geo.city_name",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_geo_region_name_de02ba07",
+        "field": "resp_region",
+        "target_field": "destination.geo.region_name",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_server_name_5c6aaeea",
+        "field": "server_name",
+        "target_field": "vpn.server_name",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_protocol_9d437225",
+        "field": "service",
+        "target_field": "network.protocol",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_server_subject_868e5d8d",
+        "field": "subject",
+        "target_field": "tls.server.subject",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_name_78222ad0",
+        "field": "vpn_type",
+        "target_field": "vpn.name",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_domain_aae724a7",
+        "field": "destination.domain",
+        "value": "{{vpn.server_name}}}",
+        "ignore_failure": true,
+        "if": "ctx.query != null"
+      }
+    }
+  ]
+}

@@ -1,0 +1,300 @@
+{
+  "description": "Corelight ingest pipeline for 'smb_files' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_7530e1b2",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "smb",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_uid_3f12cbae",
+        "field": "uid",
+        "target_field": "log.id.uid",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_transport_5a5f1059",
+        "field": "network.transport",
+        "value": "tcp",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_fuid_09d2e2a6",
+        "field": "fuid",
+        "target_field": "log.id.fuid",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_name_9f08c9ad",
+        "field": "name",
+        "target_field": "file.name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_path_aba7ae6c",
+        "field": "path",
+        "target_field": "file.path",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_size_89a49f5b",
+        "field": "size",
+        "target_field": "file.size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_smb_action_c620d8bc",
+        "field": "action",
+        "target_field": "smb.action",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_smb_previous_name_9310ce5d",
+        "field": "prev_name",
+        "target_field": "smb.previous_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_times_accessed_4aa7b5a4",
+        "field": "times.accessed",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_accessed_non_formatted_date_e180d70d",
+        "field": "times.accessed",
+        "target_field": "file.accessed_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_accessed_non_formatted_date_98abfbe0",
+        "field": "times_accessed",
+        "target_field": "file.accessed_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_times_created_7b9ba836",
+        "field": "times.created",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_created_non_formatted_date_1b0debef",
+        "field": "times.created",
+        "target_field": "file.created_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_created_non_formatted_date_6554ef1c",
+        "field": "times_created",
+        "target_field": "file.created_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_times_changed_a46907fc",
+        "field": "times.changed",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_ctime_non_formatted_date_b853e0d9",
+        "field": "times.changed",
+        "target_field": "file.ctime_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_ctime_non_formatted_date_b7b5133f",
+        "field": "times_changed",
+        "target_field": "file.ctime_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_times_modified_24bd84a7",
+        "field": "times.modified",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_mtime_non_formatted_date_5107a5b6",
+        "field": "times.modified",
+        "target_field": "file.mtime_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_mtime_non_formatted_date_3c236d0a",
+        "field": "times_modified",
+        "target_field": "file.mtime_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "date": {
+        "tag": "date_file_accessed_8196adf1",
+        "field": "file.accessed",
+        "target_field": "file.accessed",
+        "formats": [
+          "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ",
+          "UNIX",
+          "YYYY-MM-dd HH:mm:ss.SSS",
+          "ISO8601",
+          "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+        ],
+        "ignore_failure": true,
+        "if": "ctx.file?.accessed != null"
+      }
+    },
+    {
+      "date": {
+        "tag": "date_file_created_non_formatted_date_0f5882b7",
+        "field": "file.created_non_formatted_date",
+        "target_field": "file.created",
+        "formats": [
+          "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ",
+          "UNIX",
+          "YYYY-MM-dd HH:mm:ss.SSS",
+          "ISO8601",
+          "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+        ],
+        "ignore_failure": true,
+        "if": "ctx.file?.created_non_formatted_date != null"
+      }
+    },
+    {
+      "date": {
+        "tag": "date_file_ctime_non_formatted_date_7657b902",
+        "field": "file.ctime_non_formatted_date",
+        "target_field": "file.ctime",
+        "formats": [
+          "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ",
+          "UNIX",
+          "YYYY-MM-dd HH:mm:ss.SSS",
+          "ISO8601",
+          "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+        ],
+        "ignore_failure": true,
+        "if": "ctx.file?.ctime_non_formatted_date != null"
+      }
+    },
+    {
+      "date": {
+        "tag": "date_file_mtime_non_formatted_date_d890c0b3",
+        "field": "file.mtime_non_formatted_date",
+        "target_field": "file.mtime",
+        "formats": [
+          "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ",
+          "UNIX",
+          "YYYY-MM-dd HH:mm:ss.SSS",
+          "ISO8601",
+          "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+        ],
+        "ignore_failure": true,
+        "if": "ctx.file?.mtime_non_formatted_date != null"
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

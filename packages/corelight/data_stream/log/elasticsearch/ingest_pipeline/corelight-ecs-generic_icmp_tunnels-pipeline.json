@@ -1,0 +1,141 @@
+{
+  "description": "Corelight ingest pipeline for 'generic_icmp_tunnels' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_6cb6e33c",
+        "field": "event.kind",
+        "value": "alert"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_1eea06bf",
+        "field": "event.category",
+        "value": [
+          "intrusion_detection",
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_09bb6ec7",
+        "field": "labels.corelight.event_category",
+        "value": "detection"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_protocol_785e4e87",
+        "field": "network.protocol",
+        "value": "icmp",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_ip_46fb98e6",
+        "field": "orig",
+        "target_field": "source.ip",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_ip_fc500012",
+        "field": "resp",
+        "target_field": "destination.ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_icmp_id_fc37a294",
+        "field": "id",
+        "target_field": "icmp_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_icmp_seq_number_ca6ee243",
+        "field": "seq",
+        "target_field": "icmp_seq_number",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_bytes_c5e5c2c6",
+        "field": "bytes",
+        "target_field": "network.bytes",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_icmp_payload_len_31180f27",
+        "field": "payload_len",
+        "target_field": "icmp_payload_len",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_payload_bd3c2879",
+        "field": "icmp_payload",
+        "target_field": "payload",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_icmp_detection_ad2f8ebc",
+        "field": "intrusion_detection",
+        "target_field": "icmp_detection",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

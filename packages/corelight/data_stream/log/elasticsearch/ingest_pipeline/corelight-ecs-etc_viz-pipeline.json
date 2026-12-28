@@ -1,0 +1,373 @@
+{
+  "description": "Corelight ingest pipeline for 'etc_viz' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_6cb6e33c",
+        "field": "event.kind",
+        "value": "alert"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_1eea06bf",
+        "field": "event.category",
+        "value": [
+          "intrusion_detection",
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_09bb6ec7",
+        "field": "labels.corelight.event_category",
+        "value": "detection"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_port_04183443",
+        "field": "server_p",
+        "target_field": "destination.port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_c2s_viz_pdu1_enc_32e08fb8",
+        "field": "c2s_viz.pdu1_enc",
+        "ignore_failure": true,
+        "if": "(ctx['c2s_viz.pdu1_enc'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_client_viz_pdu1_enc_4b87e474",
+        "field": "c2s_viz.pdu1_enc",
+        "target_field": "client.viz.pdu1_enc",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_c2s_viz_clr_ex_3da4d374",
+        "field": "c2s_viz.clr_ex",
+        "ignore_failure": true,
+        "if": "(ctx['c2s_viz.clr_ex'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_client_viz_clr_ex_5a40ae50",
+        "field": "c2s_viz.clr_ex",
+        "target_field": "client.viz.clr_ex",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_c2s_viz_size_76b7a0ca",
+        "field": "c2s_viz.size",
+        "ignore_failure": true,
+        "if": "(ctx['c2s_viz.size'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_client_viz_size_96957997",
+        "field": "c2s_viz.size",
+        "target_field": "client.viz.size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_c2s_viz_clr_frac_698342cc",
+        "field": "c2s_viz.clr_frac",
+        "ignore_failure": true,
+        "if": "(ctx['c2s_viz.clr_frac'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_client_viz_clr_frac_cbbbeee9",
+        "field": "c2s_viz.clr_frac",
+        "target_field": "client.viz.clr_frac",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_c2s_viz_enc_frac_2bbf96bd",
+        "field": "c2s_viz.enc_frac",
+        "ignore_failure": true,
+        "if": "(ctx['c2s_viz.enc_frac'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_client_viz_enc_frac_c688233e",
+        "field": "c2s_viz.enc_frac",
+        "target_field": "client.viz.enc_frac",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_c2s_viz_enc_dev_3e839c90",
+        "field": "c2s_viz.enc_dev",
+        "ignore_failure": true,
+        "if": "(ctx['c2s_viz.enc_dev'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_client_viz_enc_dev_b0502005",
+        "field": "c2s_viz.enc_dev",
+        "target_field": "client.viz.enc_dev",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_clr_frac_bf7daadc",
+        "field": "s2c_viz.clr_frac",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.clr_frac'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_clr_frac_b2ad076c",
+        "field": "s2c_viz.clr_frac",
+        "target_field": "server.viz.clr_frac",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_clr_ex_370f5645",
+        "field": "s2c_viz.clr_ex",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.clr_ex'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_clr_ex_1143874e",
+        "field": "s2c_viz.clr_ex",
+        "target_field": "server.viz.clr_ex",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_pdu1_enc_532b4e3c",
+        "field": "s2c_viz.pdu1_enc",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.pdu1_enc'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_pdu1_enc_e4d2b75e",
+        "field": "s2c_viz.pdu1_enc",
+        "target_field": "server.viz.pdu1_enc",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_size_9b179a97",
+        "field": "s2c_viz.size",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.size'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_size_392bff8f",
+        "field": "s2c_viz.size",
+        "target_field": "server.viz.size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_enc_frac_3c19e3ed",
+        "field": "s2c_viz.enc_frac",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.enc_frac'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_enc_frac_5acd1482",
+        "field": "s2c_viz.enc_frac",
+        "target_field": "server.viz.enc_frac",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_enc_dev_69cb501a",
+        "field": "s2c_viz.enc_dev",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.enc_dev'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_enc_dev_538f3218",
+        "field": "s2c_viz.enc_dev",
+        "target_field": "server.viz.enc_dev",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_clr_frac_bf7daadc_2",
+        "field": "s2c_viz.clr_frac",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.clr_frac'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_enc_frac_99f4c096",
+        "field": "s2c_viz.clr_frac",
+        "target_field": "server.viz.enc_frac",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_clr_ex_370f5645_2",
+        "field": "s2c_viz.clr_ex",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.clr_ex'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_clr_ex_1143874e_2",
+        "field": "s2c_viz.clr_ex",
+        "target_field": "server.viz.clr_ex",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_pdu1_enc_532b4e3c_2",
+        "field": "s2c_viz.pdu1_enc",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.pdu1_enc'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_pdu1_enc_e4d2b75e_2",
+        "field": "s2c_viz.pdu1_enc",
+        "target_field": "server.viz.pdu1_enc",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_size_9b179a97_2",
+        "field": "s2c_viz.size",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.size'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_size_392bff8f_2",
+        "field": "s2c_viz.size",
+        "target_field": "server.viz.size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_size_9b179a97_3",
+        "field": "s2c_viz.size",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.size'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_size_392bff8f_3",
+        "field": "s2c_viz.size",
+        "target_field": "server.viz.size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_s2c_viz_clr_ex_370f5645_3",
+        "field": "s2c_viz.clr_ex",
+        "ignore_failure": true,
+        "if": "(ctx['s2c_viz.clr_ex'] != null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_server_viz_clr_ex_1143874e_3",
+        "field": "s2c_viz.clr_ex",
+        "target_field": "server.viz.clr_ex",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_labels_viz_stat_7ee72bfd",
+        "field": "viz_stat",
+        "target_field": "labels.viz_stat",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

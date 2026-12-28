@@ -1,0 +1,655 @@
+{
+  "description": "Corelight ingest pipeline for 'x509' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_29f2f636",
+        "field": "event.category",
+        "value": [
+          "file"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_3dd9fcc3",
+        "field": "labels.corelight.event_category",
+        "value": "files"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_c71d9583",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "x509",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_basic_constraints_ca_52bc40bc",
+        "field": "basic_constraints.ca",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_certificate_basic_constraints_ca_098a7cde",
+        "field": "basic_constraints.ca",
+        "target_field": "file.x509.certificate.basic_constraints.ca",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_basic_constraints_path_length_cec259a3",
+        "field": "basic_constraints.path_length",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_certificate_basic_constraints_path_length_ee8d8225",
+        "field": "basic_constraints.path_length",
+        "target_field": "file.x509.certificate.basic_constraints.path_length",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_cn_123b7a3f",
+        "field": "certificate.cn",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_certificate_common_name_fb917811",
+        "field": "certificate.cn",
+        "target_field": "file.x509.certificate.common_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_curve_e8f79b7e",
+        "field": "certificate.curve",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_public_key_curve_05ced55e",
+        "field": "certificate.curve",
+        "target_field": "file.x509.public_key_curve",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_exponent_040f0273",
+        "field": "certificate.exponent",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_certificate_exponent_8ce6467e",
+        "field": "certificate.exponent",
+        "target_field": "file.x509.certificate.exponent",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_issuer_9fc241ae",
+        "field": "certificate.issuer",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_issuer_distinguished_name_3e12f7a1",
+        "field": "certificate.issuer",
+        "target_field": "file.x509.issuer.distinguished_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_key_alg_974e485a",
+        "field": "certificate.key_alg",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_public_key_algorithm_a52a741b",
+        "field": "certificate.key_alg",
+        "target_field": "file.x509.public_key_algorithm",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_key_length_2a0ca38b",
+        "field": "certificate.key_length",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_public_key_size_a7c7af16",
+        "field": "certificate.key_length",
+        "target_field": "file.x509.public_key_size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_key_type_da1c39ea",
+        "field": "certificate.key_type",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_public_key_type_197a3406",
+        "field": "certificate.key_type",
+        "target_field": "file.x509.public_key_type",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_not_valid_after_efdab6e5",
+        "field": "certificate.not_valid_after",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_not_after_non_formatted_date_339db390",
+        "field": "certificate.not_valid_after",
+        "target_field": "file.x509.not_after_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_not_valid_before_9b75781c",
+        "field": "certificate.not_valid_before",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_not_before_non_formatted_date_b004b2fa",
+        "field": "certificate.not_valid_before",
+        "target_field": "file.x509.not_before_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_serial_5c3fd855",
+        "field": "certificate.serial",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_serial_number_eadb283c",
+        "field": "certificate.serial",
+        "target_field": "file.x509.serial_number",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_sig_alg_0dd006f8",
+        "field": "certificate.sig_alg",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_signature_algorithm_0dc255f4",
+        "field": "certificate.sig_alg",
+        "target_field": "file.x509.signature_algorithm",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_subject_0a53256f",
+        "field": "certificate.subject",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_subject_distinguished_name_f2da470e",
+        "field": "certificate.subject",
+        "target_field": "file.x509.subject.distinguished_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_certificate_version_79b9d151",
+        "field": "certificate.version",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_subject_version_number_531f0fd3",
+        "field": "certificate.version",
+        "target_field": "file.x509.subject.version_number",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_client_cert_03cb5cec",
+        "field": "client_cert",
+        "target_field": "file.x509.client_cert",
+        "if": "ctx.client_cert != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_hash_sha256_5b499cee",
+        "field": "fingerprint",
+        "target_field": "file.hash.sha256",
+        "if": "ctx.fingerprint != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_host_cert_0e083f65",
+        "field": "host_cert",
+        "target_field": "file.x509.host_cert",
+        "if": "ctx.host_cert != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_logcert_8d6f4a3f",
+        "field": "logcert",
+        "target_field": "file.x509.logcert",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_san_dns_b9d2f04e",
+        "field": "san.dns",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_san_dns_37cb37c5",
+        "field": "san.dns",
+        "target_field": "file.x509.san_dns",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_san_email_ce3e1f23",
+        "field": "san.email",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_san_email_aea45851",
+        "field": "san.email",
+        "target_field": "file.x509.san_email",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_san_ip_3270f221",
+        "field": "san.ip",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_san_ip_9c380203",
+        "field": "san.ip",
+        "target_field": "file.x509.san_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_san_url_dc5d0006",
+        "field": "san.url",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_san_uri_56008dc6",
+        "field": "san.uri",
+        "target_field": "file.x509.san_uri",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_certificate_basic_constraints_ca_bddec9aa",
+        "field": "basic_constraints_ca",
+        "target_field": "file.x509.certificate.basic_constraints.ca",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_certificate_basic_constraints_path_length_bdf4f276",
+        "field": "basic_constraints_path_length",
+        "target_field": "file.x509.certificate.basic_constraints.path_length",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_certificate_common_name_f136789e",
+        "field": "certificate_cn",
+        "target_field": "file.x509.certificate.common_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_public_key_curve_c28510b0",
+        "field": "certificate_curve",
+        "target_field": "file.x509.public_key_curve",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_public_key_exponent_087a2f89",
+        "field": "certificate_exponent",
+        "target_field": "file.x509.public_key_exponent",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_issuer_distinguished_name_484b574b",
+        "field": "certificate_issuer",
+        "target_field": "file.x509.issuer.distinguished_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_public_key_algorithm_e39441ba",
+        "field": "certificate_key_alg",
+        "target_field": "file.x509.public_key_algorithm",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_public_key_size_a10af53f",
+        "field": "certificate_key_length",
+        "target_field": "file.x509.public_key_size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_public_key_type_3eefa2b1",
+        "field": "certificate_key_type",
+        "target_field": "file.x509.public_key_type",
+        "ignore_missing": true
+      }
+    },
+    {
+      "date": {
+        "tag": "date_file_x509_not_after_non_formatted_date_3f32db2f",
+        "field": "file.x509.not_after_non_formatted_date",
+        "target_field": "file.x509.not_after",
+        "formats": [
+          "yyyy-MM-dd'T'HH:mm:ss.SSSSSSXXX",
+          "UNIX",
+          "YYYY-MM-dd HH:mm:ss.SSS",
+          "ISO8601",
+          "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+        ],
+        "on_failure": [
+          {
+            "remove": {
+              "tag": "remove_file_x509_not_after_8b3b3a07",
+              "field": "file.x509.not_after",
+              "ignore_missing": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "date": {
+        "tag": "date_file_x509_not_before_non_formatted_date_5c7fb067",
+        "field": "file.x509.not_before_non_formatted_date",
+        "target_field": "file.x509.not_before",
+        "formats": [
+          "yyyy-MM-dd'T'HH:mm:ss.SSSSSSXXX",
+          "UNIX",
+          "YYYY-MM-dd HH:mm:ss.SSS",
+          "ISO8601",
+          "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+        ],
+        "on_failure": [
+          {
+            "remove": {
+              "tag": "remove_file_x509_not_before_99f3af25",
+              "field": "file.x509.not_before",
+              "ignore_missing": true
+            }
+          }
+        ]
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_serial_number_adb5d439",
+        "field": "certificate_serial",
+        "target_field": "file.x509.serial_number",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_signature_algorithm_e6b14646",
+        "field": "certificate_sig_alg",
+        "target_field": "file.x509.signature_algorithm",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_subject_distinguished_name_09d850b9",
+        "field": "certificate_subject",
+        "target_field": "file.x509.subject.distinguished_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_subject_version_number_52354eaa",
+        "field": "certificate_version",
+        "target_field": "file.x509.subject.version_number",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_logcert_8d6f4a3f_2",
+        "field": "logcert",
+        "target_field": "file.x509.logcert",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_san_dns_dc3665df",
+        "field": "san_dns",
+        "target_field": "file.x509.san_dns",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_san_email_36139715",
+        "field": "san_email",
+        "target_field": "file.x509.san_email",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_san_ip_f31911a7",
+        "field": "san_ip",
+        "target_field": "file.x509.san_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_x509_san_uri_bc187f1d",
+        "field": "san_uri",
+        "target_field": "file.x509.san_uri",
+        "ignore_missing": true
+      }
+    },
+    {
+      "date": {
+        "tag": "date_file_x509_not_after_3ccbe142",
+        "field": "file.x509.not_after",
+        "target_field": "file.x509.not_after",
+        "formats": [
+          "UNIX"
+        ],
+        "ignore_failure": true,
+        "if": "ctx.file?.x509?.not_after != null"
+      }
+    },
+    {
+      "date": {
+        "tag": "date_file_x509_not_before_9cc91fae",
+        "field": "file.x509.not_before",
+        "target_field": "file.x509.not_before",
+        "formats": [
+          "UNIX"
+        ],
+        "ignore_failure": true,
+        "if": "ctx.file?.x509?.not_before != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_id_8a92379a",
+        "field": "event.id",
+        "value": "{{{id}}}",
+        "ignore_failure": true,
+        "if": "ctx.id != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_id_62862447",
+        "field": "id",
+        "target_field": "log.id.id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_url_original_8b121abe",
+        "field": "url.original",
+        "value": "{{{file.x509.san_url}}}",
+        "if": "ctx.file?.x509?.san_url != null"
+      }
+    },
+    {
+      "convert": {
+        "tag": "convert_file_x509_certificate_exponent_e3eeafef",
+        "field": "file.x509.certificate.exponent",
+        "target_field": "file.x509.public_key_exponent",
+        "type": "integer",
+        "ignore_failure": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_file_x509_not_before_non_formatted_date_b0d6ca7a",
+        "field": "file.x509.not_before_non_formatted_date",
+        "if": "ctx.file?.x509?.not_before != null"
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_file_x509_not_after_non_formatted_date_6a33ec2d",
+        "field": "file.x509.not_after_non_formatted_date",
+        "if": "ctx.file?.x509?.not_after != null"
+      }
+    }
+  ]
+}

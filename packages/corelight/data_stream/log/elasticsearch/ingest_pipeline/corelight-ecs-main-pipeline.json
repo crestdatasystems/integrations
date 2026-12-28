@@ -25,6 +25,15 @@
     },
     {
       "pipeline": {
+        "tag": "pipeline_corelight_ecs_pipeline_ba21e7f0",
+        "description": "Call specific pipeline for a log using the original log name (labels.corelight.event_sub_type), if it exists (meaning there is a parser written for it) and temporary_metadata_is_protocol_log is 'yes' meaning it is not common to metric or system and thus would already be called through those common pipelines above.",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-{{{labels.corelight.event_sub_type}}}-pipeline",
+        "ignore_missing_pipeline": true,
+        "if": "ctx?.labels?.corelight?.event_sub_type != null && ctx.temporary_metadata_is_protocol_log == 'yes'"
+      }
+    },
+    {
+      "pipeline": {
         "tag": "pipeline_corelight_ecs_postprocess_call_enrichments_pipeline_0b2f035a",
         "description": "If is a protocol log do extra enrichment and parsing.",
         "name": "{{{pipeline_prefix}}}corelight-ecs-postprocess-call_enrichments-pipeline",

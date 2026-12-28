@@ -1,0 +1,168 @@
+{
+  "description": "Corelight ingest pipeline for 'cip' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_is_orig_20fb6a18",
+        "field": "is_orig",
+        "target_field": "cip.is_orig",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_cip_sequence_count_052b39f7",
+        "field": "cip_sequence_count",
+        "target_field": "cip.cip_sequence_count",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_direction_f93b01a6",
+        "field": "direction",
+        "target_field": "cip.direction",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_cip_service_code_4f2d83b1",
+        "field": "cip_service_code",
+        "target_field": "cip.cip_service_code",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_cip_service_2c76bb13",
+        "field": "cip_service",
+        "target_field": "cip.cip_service",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_cip_status_code_c6a7dff8",
+        "field": "cip_status_code",
+        "target_field": "cip.cip_status_code",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_cip_extended_status_code_8783fe98",
+        "field": "cip_extended_status_code",
+        "target_field": "cip.cip_extended_status_code",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_cip_extended_status_71baa7cf",
+        "field": "cip_extended_status",
+        "target_field": "cip.cip_extended_status",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_class_id_fb612f57",
+        "field": "class_id",
+        "target_field": "cip.class_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_class_name_6fd4463b",
+        "field": "class_name",
+        "target_field": "cip.class_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_instance_id_5d53fc32",
+        "field": "instance_id",
+        "target_field": "cip.instance_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_cip_attribute_id_37fb5a2b",
+        "field": "attribute_id",
+        "target_field": "cip.attribute_id",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

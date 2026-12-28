@@ -1,0 +1,160 @@
+{
+  "description": "Corelight ingest pipeline for 'irc' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_fuid_09d2e2a6",
+        "field": "fuid",
+        "target_field": "log.id.fuid",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_args_ec66df1a",
+        "field": "addl",
+        "target_field": "source.args",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_name_3a6adb8c",
+        "field": "dcc_file_name",
+        "target_field": "file.name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_size_083887e3",
+        "field": "dcc_file_size",
+        "target_field": "file.size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_mime_type_da8aa46c",
+        "field": "dcc_mime_type",
+        "target_field": "file.mime_type",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_irc_command_4cb75734",
+        "field": "command",
+        "target_field": "irc.command",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_irc_nickname_5318077d",
+        "field": "nick",
+        "target_field": "irc.nickname",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_user_name_ec5c25d7",
+        "field": "user",
+        "target_field": "source.user.name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_command_2d3d7801",
+        "field": "value",
+        "target_field": "source.command",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_transport_5a5f1059",
+        "field": "network.transport",
+        "value": "tcp",
+        "ignore_failure": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

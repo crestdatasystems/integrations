@@ -1,0 +1,712 @@
+{
+  "description": "Corelight ingest pipeline for 'suricata_corelight' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_6cb6e33c",
+        "field": "event.kind",
+        "value": "alert"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_1eea06bf",
+        "field": "event.category",
+        "value": [
+          "intrusion_detection",
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_09bb6ec7",
+        "field": "labels.corelight.event_category",
+        "value": "detection"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_c38fe205",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "suricata_corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_suricata_alert_action_8738ab56",
+        "field": "suricata.alert.action",
+        "value": "{{{alert.action}}}}",
+        "ignore_failure": true,
+        "if": "ctx.alert?.action != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_alert_action_77aab9d5",
+        "field": "alert.action",
+        "ignore_failure": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_alert_action_77aab9d5",
+        "field": "alert.action",
+        "ignore_failure": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_alert_category_d497be03",
+        "field": "alert.category",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_rule_category_d087e59b",
+        "field": "rule.category",
+        "value": "{{{alert.category}}}",
+        "ignore_failure": true,
+        "if": "ctx.alert?.category != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_alert_gid_911eaebc",
+        "field": "alert.gid",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_rule_gid_e6d3cd2a",
+        "field": "rule.gid",
+        "value": "{{{alert.gid}}}",
+        "ignore_failure": true,
+        "if": "ctx.alert?.gid != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_alert_metadata_f4675631",
+        "field": "alert.metadata",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_suricata_alert_metadata_original_705aea4b",
+        "field": "suricata.alert.metadata_original",
+        "value": "{{{alert.metadata}}}",
+        "ignore_failure": true,
+        "if": "ctx.alert?.metadata != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_temp_suricata_alert_metadata_deece22f",
+        "field": "alert.metadata",
+        "target_field": "temp_suricata_alert_metadata",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_alert_rev_eff7683f",
+        "field": "alert.rev",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_rule_version_b5497520",
+        "field": "rule.version",
+        "value": "{{{alert.rev}}}",
+        "ignore_failure": true,
+        "if": "ctx.alert?.rev != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_alert_signature_d59e9e12",
+        "field": "alert.signature",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_rule_name_11fcdff8",
+        "field": "rule.name",
+        "value": "{{{alert.signature}}}",
+        "ignore_failure": true,
+        "if": "ctx.alert?.signature != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_alert_signature_id_42db3340",
+        "field": "alert.signature_id",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_rule_signature_id_50d14612",
+        "field": "rule.signature_id",
+        "value": "{{{alert.signature_id}}}",
+        "ignore_failure": true,
+        "if": "ctx.alert?.signature_id != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_alert_severity_56bcc42c",
+        "field": "alert.severity",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_severity_31ba7b10",
+        "field": "event.severity",
+        "value": "{{{alert.severity}}}",
+        "ignore_failure": true,
+        "if": "ctx.alert?.severity != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_suricata_metadata_f37b3cba",
+        "field": "metadata",
+        "target_field": "suricata.metadata",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_suricata_pcap_count_069a2cb2",
+        "field": "pcap_cnt",
+        "target_field": "suricata.pcap_count",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_protocol_1d1d2e6f",
+        "field": "service",
+        "target_field": "network.protocol",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_suri_id_a7c708de",
+        "field": "suri_id",
+        "target_field": "log.id.suri_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_flow_id_0465a7f4",
+        "field": "flow_id",
+        "target_field": "log.id.flow_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_tx_id_93811c44",
+        "field": "tx_id",
+        "target_field": "log.id.tx_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "join": {
+        "tag": "join_temp_suricata_alert_metadata_83636090",
+        "field": "temp_suricata_alert_metadata",
+        "target_field": "temp_suricata_alert_metadata",
+        "separator": ",",
+        "ignore_failure": true,
+        "if": "(ctx.temp_suricata_alert_metadata != null && ctx.temp_suricata_alert_metadata instanceof List && ctx.temp_suricata_alert_metadata.size()>0)"
+      }
+    },
+    {
+      "kv": {
+        "tag": "kv_temp_suricata_alert_metadata_0fdf4671",
+        "field": "temp_suricata_alert_metadata",
+        "field_split": ",",
+        "value_split": ":",
+        "target_field": "suricata.alert.metadata",
+        "ignore_failure": false,
+        "ignore_missing": true,
+        "if": "(ctx.temp_suricata_alert_metadata != null && ctx.temp_suricata_alert_metadata instanceof String && ctx.temp_suricata_alert_metadata.length() !=0)"
+      }
+    },
+    {
+      "lowercase": {
+        "tag": "lowercase_suricata_alert_metadata_filename_efdb8ae3",
+        "field": "suricata.alert.metadata.filename",
+        "ignore_missing": true
+      }
+    },
+    {
+      "lowercase": {
+        "tag": "lowercase_suricata_alert_metadata_mitre_tactic_id_4c82173e",
+        "field": "suricata.alert.metadata.mitre_tactic_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "lowercase": {
+        "tag": "lowercase_suricata_alert_metadata_mitre_tactic_name_b22ba634",
+        "field": "suricata.alert.metadata.mitre_tactic_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "lowercase": {
+        "tag": "lowercase_suricata_alert_metadata_mitre_technique_id_73859312",
+        "field": "suricata.alert.metadata.mitre_technique_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "lowercase": {
+        "tag": "lowercase_suricata_alert_metadata_mitre_technique_name_21956467",
+        "field": "suricata.alert.metadata.mitre_technique_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_suricata_alert_metadata_created_at_non_formatted_date_3595b6f6",
+        "field": "suricata.alert.metadata.created_at",
+        "target_field": "suricata.alert.metadata.created_at_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_name_7beea212",
+        "field": "suricata.alert.metadata.filename",
+        "target_field": "file.name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_threat_tactic_id_81c72a2c",
+        "field": "suricata.alert.metadata.mitre_tactic_id",
+        "target_field": "threat.tactic.id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_threat_tactic_name_308957cf",
+        "field": "suricata.alert.metadata.mitre_tactic_name",
+        "target_field": "threat.tactic.name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_threat_technique_id_88526212",
+        "field": "suricata.alert.metadata.mitre_technique_id",
+        "target_field": "threat.technique.id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_threat_technique_name_d8819402",
+        "field": "suricata.alert.metadata.mitre_technique_name",
+        "target_field": "threat.technique.name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_suricata_alert_metadata_updated_at_non_formatted_date_04d6a87b",
+        "field": "suricata.alert.metadata.updated_at",
+        "target_field": "suricata.alert.metadata.updated_at_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_suricata_retries_301fdb66",
+        "field": "retries",
+        "target_field": "suricata.retries",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_suricata_payload_86dfc8d4",
+        "field": "payload",
+        "target_field": "suricata.payload",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_threat_tactic_reference_34b87aa5",
+        "field": "threat.tactic.reference",
+        "value": "https://attack.mitre.org/tactics/{{threat.tactic.id}}/",
+        "ignore_empty_value": true,
+        "ignore_failure": true,
+        "if": "ctx.threat?.tactic?.id != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_threat_technique_reference_59b45e43",
+        "field": "threat.technique.reference",
+        "value": "https://attack.mitre.org/techniques/{{threat.technique.id}}/",
+        "ignore_empty_value": true,
+        "ignore_failure": true,
+        "if": "ctx.threat?.technique?.id != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_threat_framework_5d9cc784",
+        "field": "threat.framework",
+        "value": "MITRE ATT&CK",
+        "if": "ctx.threat?.framework == null && (ctx.threat?.technique?.id != null || ctx.threat?.tactic?.id != null)",
+        "ignore_empty_value": true,
+        "ignore_failure": true
+      }
+    },
+    {
+      "script": {
+        "tag": "script_6e2e6c5d",
+        "source": "if ( ctx?.suricata?.alert?.metadata?.created_at_non_formatted_date != null && ctx?.suricata?.alert?.metadata?.created_at_non_formatted_date instanceof String) { ctx.temp_created_at_non_formatted_date = ctx?.suricata?.alert?.metadata?.created_at_non_formatted_date; return;}"
+      }
+    },
+    {
+      "date": {
+        "tag": "date_temp_created_at_non_formatted_date_30f06be2",
+        "field": "temp_created_at_non_formatted_date",
+        "target_field": "suricata.alert.metadata.created_at",
+        "formats": [
+          "yyyy-MM-dd",
+          "yyyy_MM_dd"
+        ],
+        "ignore_failure": true,
+        "if": "ctx.temp_created_at_non_formatted_date != null"
+      }
+    },
+    {
+      "script": {
+        "tag": "script_0f630544",
+        "source": "if ( ctx?.suricata?.alert?.metadata?.updated_at_non_formatted_date != null && ctx?.suricata?.alert?.metadata?.updated_at_non_formatted_date instanceof String) { ctx.temp_updated_at_non_formatted_date = ctx?.suricata?.alert?.metadata?.updated_at_non_formatted_date; return;}"
+      }
+    },
+    {
+      "date": {
+        "tag": "date_temp_updated_at_non_formatted_date_4875fb15",
+        "field": "temp_updated_at_non_formatted_date",
+        "target_field": "suricata.alert.metadata.updated_at",
+        "formats": [
+          "yyyy-MM-dd",
+          "yyyy_MM_dd"
+        ],
+        "ignore_failure": true,
+        "if": "ctx.temp_updated_at_non_formatted_date != null"
+      }
+    },
+    {
+      "append": {
+        "tag": "append_event_type_a88ec545",
+        "field": "event.type",
+        "value": ["{{{suricata.alert.action}}}"],
+        "if": "ctx?.suricata?.alert?.action != null"
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_log_id_tx_id_600b1a98",
+        "field": "log.id.tx_id",
+        "ignore_failure": true,
+        "ignore_missing": true,
+        "if": "ctx?.log?.id?.tx_id == '0'"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_orig_vulnerable_host_cvs_c6c7cd5b",
+        "field": "orig_vulnerable_host.cvs",
+        "if": "ctx['orig_vulnerable_host.cvs'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_vulnerable_host_cve_d1a8b40b",
+        "field": "orig_vulnerable_host.cvs",
+        "target_field": "source.vulnerable_host.cve",
+        "ignore_missing": true,
+        "if": "ctx?.orig_vulnerable_host?.cvs != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_orig_vulnerable_host_uid_2aa4e344",
+        "field": "orig_vulnerable_host.uid",
+        "if": "ctx['orig_vulnerable_host.uid'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_vulnerable_host_uid_cfa4dd67",
+        "field": "orig_vulnerable_host.uid",
+        "target_field": "source.vulnerable_host.uid",
+        "ignore_missing": true,
+        "if": "ctx?.orig_vulnerable_host?.uid != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_orig_vulnerable_host_cid_b522d7a2",
+        "field": "orig_vulnerable_host.cid",
+        "if": "ctx['orig_vulnerable_host.cid'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_vulnerable_host_cid_b6fcd8a0",
+        "field": "orig_vulnerable_host.cid",
+        "target_field": "source.vulnerable_host.cid",
+        "ignore_missing": true,
+        "if": "ctx?.orig_vulnerable_host?.cid != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_orig_vulnerable_host_hostname_2d078846",
+        "field": "orig_vulnerable_host.hostname",
+        "if": "ctx['orig_vulnerable_host.hostname'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_vulnerable_host_hostname_a18dcfcb",
+        "field": "orig_vulnerable_host.hostname",
+        "target_field": "source.vulnerable_host.hostname",
+        "ignore_missing": true,
+        "if": "ctx?.orig_vulnerable_host?.hostname != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_orig_vulnerable_host_os_version_666e3306",
+        "field": "orig_vulnerable_host.os_version",
+        "if": "ctx['orig_vulnerable_host.os_version'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_vulnerable_host_os_version_744cd72e",
+        "field": "orig_vulnerable_host.os_version",
+        "target_field": "source.vulnerable_host.os_version",
+        "ignore_missing": true,
+        "if": "ctx?.orig_vulnerable_host?.os_version != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_orig_vulnerable_host_criticality_2dbdff96",
+        "field": "orig_vulnerable_host.criticality",
+        "if": "ctx['orig_vulnerable_host.criticality'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_vulnerable_host_criticality_72eb3127",
+        "field": "orig_vulnerable_host.criticality",
+        "target_field": "source.vulnerable_host.criticality",
+        "ignore_missing": true,
+        "if": "ctx?.orig_vulnerable_host?.criticality != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_orig_vulnerable_host_source_7ee9e134",
+        "field": "orig_vulnerable_host.source",
+        "if": "ctx['orig_vulnerable_host.source'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_vulnerable_host_source_96d9583f",
+        "field": "orig_vulnerable_host.source",
+        "target_field": "source.vulnerable_host.source",
+        "ignore_missing": true,
+        "if": "ctx?.orig_vulnerable_host?.source != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_resp_vulnerable_host_cvs_44c67c9a",
+        "field": "resp_vulnerable_host.cvs",
+        "if": "ctx['resp_vulnerable_host.cvs'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_vulnerable_host_cve_d4829073",
+        "field": "resp_vulnerable_host.cvs",
+        "target_field": "destination.vulnerable_host.cve",
+        "ignore_missing": true,
+        "if": "ctx?.resp_vulnerable_host?.cvs != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_resp_vulnerable_host_uid_25f2525d",
+        "field": "resp_vulnerable_host.uid",
+        "if": "ctx['resp_vulnerable_host.uid'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_vulnerable_host_uid_30e7106e",
+        "field": "resp_vulnerable_host.uid",
+        "target_field": "destination.vulnerable_host.uid",
+        "ignore_missing": true,
+        "if": "ctx?.resp_vulnerable_host?.uid != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_resp_vulnerable_host_cid_8a9784ab",
+        "field": "resp_vulnerable_host.cid",
+        "if": "ctx['resp_vulnerable_host.cid'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_vulnerable_host_cid_4cfbc9fd",
+        "field": "resp_vulnerable_host.cid",
+        "target_field": "destination.vulnerable_host.cid",
+        "ignore_missing": true,
+        "if": "ctx?.resp_vulnerable_host?.cid != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_resp_vulnerable_host_hostname_5da88817",
+        "field": "resp_vulnerable_host.hostname",
+        "if": "ctx['resp_vulnerable_host.hostname'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_vulnerable_host_hostname_1c48ff04",
+        "field": "resp_vulnerable_host.hostname",
+        "target_field": "destination.vulnerable_host.hostname",
+        "ignore_missing": true,
+        "if": "ctx?.resp_vulnerable_host?.hostname != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_resp_vulnerable_host_os_version_812696e9",
+        "field": "resp_vulnerable_host.os_version",
+        "if": "ctx['resp_vulnerable_host.os_version'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_vulnerable_host_os_version_4e35d6cd",
+        "field": "resp_vulnerable_host.os_version",
+        "target_field": "destination.vulnerable_host.os_version",
+        "ignore_missing": true,
+        "if": "ctx?.resp_vulnerable_host?.os_version != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_resp_vulnerable_host_criticality_6813897c",
+        "field": "resp_vulnerable_host.criticality",
+        "if": "ctx['resp_vulnerable_host.criticality'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_vulnerable_host_criticality_a75729c1",
+        "field": "resp_vulnerable_host.criticality",
+        "target_field": "destination.vulnerable_host.criticality",
+        "ignore_missing": true,
+        "if": "ctx?.resp_vulnerable_host?.criticality != null"
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_resp_vulnerable_host_source_c4625fe6",
+        "field": "resp_vulnerable_host.source",
+        "if": "ctx['resp_vulnerable_host.source'] != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_vulnerable_host_source_65b30b06",
+        "field": "resp_vulnerable_host.source",
+        "target_field": "destination.vulnerable_host.source",
+        "ignore_missing": true,
+        "if": "ctx?.resp_vulnerable_host?.source != null"
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_e13d6151",
+        "field": [
+          "alert",
+          "id",
+          "temp_created_at_non_formatted_date",
+          "temp_suricata_alert_metadata",
+          "temp_updated_at_non_formatted_date"
+        ],
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

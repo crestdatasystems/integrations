@@ -1,0 +1,130 @@
+{
+  "description": "Corelight ingest pipeline for all 'meterpreter' logs. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_6cb6e33c",
+        "field": "event.kind",
+        "value": "alert"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_1eea06bf",
+        "field": "event.category",
+        "value": [
+          "intrusion_detection",
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_09bb6ec7",
+        "field": "labels.corelight.event_category",
+        "value": "detection"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "date": {
+        "tag": "date_start_time_60ae4951",
+        "field": "start_time",
+        "target_field": "@timestamp",
+        "formats": [
+          "ISO8601",
+          "UNIX"
+        ],
+        "ignore_failure": true,
+        "if": "(ctx['@timestamp'] == null )"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_transport_82f5fcfd",
+        "field": "protocol",
+        "target_field": "network.transport",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_meterpreter_reason_bd4772dd",
+        "field": "reason",
+        "target_field": "meterpreter_reason",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_os_family_ae242c11",
+        "field": "os",
+        "target_field": "os_family",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_meterpreter_guid_576dbc59",
+        "field": "guid",
+        "target_field": "meterpreter_guid",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_meterpreter_staged_2734b14c",
+        "field": "staged",
+        "target_field": "meterpreter_staged",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_meterpreter_encrypted_a610891b",
+        "field": "encrypted",
+        "target_field": "meterpreter_encrypted",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

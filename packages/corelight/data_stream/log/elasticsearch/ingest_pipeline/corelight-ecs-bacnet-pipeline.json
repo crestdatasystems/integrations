@@ -1,0 +1,120 @@
+{
+  "description": "Corelight ingest pipeline for 'bacnet' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_bacnet_is_orig_2205c55e",
+        "field": "is_orig",
+        "target_field": "bacnet.is_orig",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_bacnet_bvlc_function_490bb264",
+        "field": "bvlc_function",
+        "target_field": "bacnet.bvlc_function",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_bacnet_pdu_type_bdc16833",
+        "field": "pdu_type",
+        "target_field": "bacnet.pdu_type",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_bacnet_pdu_service_07784170",
+        "field": "pdu_service",
+        "target_field": "bacnet.pdu_service",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_bacnet_invoke_id_e3e2e9d2",
+        "field": "invoke_id",
+        "target_field": "bacnet.invoke_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_bacnet_result_code_a7c6d98d",
+        "field": "result_code",
+        "target_field": "bacnet.result_code",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,11 @@
+{
+  "description": "Corelight ingest pipeline for 'meterpreter_headers' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_meterpreter_pipeline_70780b74",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-meterpreter-pipeline"
+      }
+    }
+  ]
+}

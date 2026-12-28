@@ -1,0 +1,136 @@
+{
+  "description": "Corelight ingest pipeline for 's7comm_read_szl' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_s7comm_pdu_reference_b72b5056",
+        "field": "pdu_reference",
+        "target_field": "s7comm.pdu_reference",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_s7comm_method_b491ea94",
+        "field": "method",
+        "target_field": "s7comm.method",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_s7comm_szl_id_1446fa6d",
+        "field": "szl_id",
+        "target_field": "s7comm.szl_id",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_s7comm_szl_id_name_19d16e0c",
+        "field": "szl_id_name",
+        "target_field": "s7comm.szl_id_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_s7comm_szl_index_2536d97c",
+        "field": "szl_index",
+        "target_field": "s7comm.szl_index",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_s7comm_return_code_97a2f909",
+        "field": "return_code",
+        "target_field": "s7comm.return_code",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_s7comm_subfunction_code_536dfdfd",
+        "field": "subfunction_code",
+        "target_field": "s7comm.subfunction_code",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_s7comm_return_code_name_3b13f65f",
+        "field": "return_code_name",
+        "target_field": "s7comm.return_code_name",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

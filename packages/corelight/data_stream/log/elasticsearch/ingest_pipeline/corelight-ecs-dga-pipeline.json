@@ -1,0 +1,199 @@
+{
+  "description": "Corelight ingest pipeline for 'dga' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_6cb6e33c",
+        "field": "event.kind",
+        "value": "alert"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_1eea06bf",
+        "field": "event.category",
+        "value": [
+          "intrusion_detection",
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_09bb6ec7",
+        "field": "labels.corelight.event_category",
+        "value": "detection"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_protocol_56b34449",
+        "field": "network.protocol",
+        "value": "dns",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_id_8a92379a",
+        "field": "event.id",
+        "value": "{{{id}}}",
+        "ignore_failure": true,
+        "if": "ctx.id != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_id_a063da60",
+        "field": "id",
+        "target_field": "log.id.id",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_question_type_8169fc06",
+        "field": "qtype_name",
+        "target_field": "dns.question.type",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_domain_41f3e597",
+        "field": "destination.domain",
+        "value": "{{{query}}}",
+        "ignore_failure": true,
+        "if": "ctx.query != null"
+      }
+    },
+    {
+      "script": {
+        "tag": "script_75b7c588",
+        "lang": "painless",
+        "source": "ctx.length = ctx.query.length()",
+        "if": "ctx.query != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_labels_dns_query_length_97afc7b8",
+        "field": "length",
+        "target_field": "labels.dns.query_length",
+        "ignore_failure": true
+      }
+    },
+    {
+      "script": {
+        "tag": "script_5b297e4b",
+        "lang": "painless",
+        "source": "ctx.dns.question.registered_domain = ctx.destination.domain.substring(ctx.destination.domain.indexOf('.')+1)",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_question_name_8a3f4ad2",
+        "field": "query",
+        "target_field": "dns.question.name",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_status_code_9bad87d2",
+        "field": "rcode",
+        "target_field": "dns.status_code",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_question_type_8169fc06_2",
+        "field": "qtype_name",
+        "target_field": "dns.question.type",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_rule_name_ad78764b",
+        "field": "rule.name",
+        "value": "DGA",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_rule_category_2cb9b28b",
+        "field": "rule.category",
+        "value": "{{family}}}",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dga_family_91cff793",
+        "field": "family",
+        "target_field": "dga.family",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dga_is_collision_heavy_4724270e",
+        "field": "is_collision_heavy",
+        "target_field": "dga.is_collision_heavy",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dga_ruse_b20975c6",
+        "field": "ruse",
+        "target_field": "dga.ruse",
+        "ignore_failure": true
+      }
+    }
+  ]
+}

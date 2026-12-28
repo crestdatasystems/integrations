@@ -1,0 +1,248 @@
+{
+  "description": "Corelight ingest pipeline for 'ipsec' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_certificates_e91ab4c2",
+        "field": "certificates",
+        "target_field": "vpn.certificates",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_exchange_type_ca2fecdc",
+        "field": "exchange_type",
+        "target_field": "vpn.exchange_type",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_flag_a_1cbcd4de",
+        "field": "flag_a",
+        "target_field": "vpn.flag_a",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_flag_c_16027bbe",
+        "field": "flag_c",
+        "target_field": "vpn.flag_c",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_flag_e_58f8df56",
+        "field": "flag_e",
+        "target_field": "vpn.flag_e",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_flag_i_3667cce0",
+        "field": "flag_i",
+        "target_field": "vpn.flag_i",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_flag_r_3842f160",
+        "field": "flag_r",
+        "target_field": "vpn.flag_r",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_flag_v_0aa7df87",
+        "field": "flag_v",
+        "target_field": "vpn.flag_v",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_hash_6c57c8f4",
+        "field": "hash",
+        "target_field": "vpn.hash",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_initiator_spi_29db6f73",
+        "field": "initiator_spi",
+        "target_field": "vpn.initiator_spi",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_is_originating_55821c50",
+        "field": "is_orig",
+        "target_field": "vpn.is_originating",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_ke_dh_groups_6994be33",
+        "field": "ke_dh_groups",
+        "target_field": "vpn.ke_dh_groups",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_length_9bedcbd9",
+        "field": "length",
+        "target_field": "vpn.length",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_maj_ver_dea95ef5",
+        "field": "maj_ver",
+        "target_field": "vpn.maj_ver",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_message_id_ca8804d6",
+        "field": "message_id",
+        "target_field": "vpn.message_id",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_min_ver_e841e6bf",
+        "field": "min_ver",
+        "target_field": "vpn.min_ver",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_notify_messages_0652aabb",
+        "field": "notify_messages",
+        "target_field": "vpn.notify_messages",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_proposals_b517f5fa",
+        "field": "proposals",
+        "target_field": "vpn.proposals",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_responder_spi_1aac7006",
+        "field": "responder_spi",
+        "target_field": "vpn.responder_spi",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_transform_attributes_ff445ca1",
+        "field": "transform_attributes",
+        "target_field": "vpn.transform_attributes",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_transforms_4bf34a1b",
+        "field": "transforms",
+        "target_field": "vpn.transforms",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_vpn_vendor_ids_cfb7d463",
+        "field": "vendor_ids",
+        "target_field": "vpn.vendor_ids",
+        "ignore_failure": true
+      }
+    }
+  ]
+}
