@@ -79,6 +79,16 @@
       namespace:
         - "{{data_stream.namespace}}"
         - default
+    - target_dataset: corelight.metric
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'metric'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.system
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'system'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
     - target_dataset: "{{event.dataset}}"
       if: "false"
       namespace:

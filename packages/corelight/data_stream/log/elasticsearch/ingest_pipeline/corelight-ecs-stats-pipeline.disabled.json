@@ -1,0 +1,197 @@
+{
+  "description": "Corelight ingest pipeline for 'stats' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "rename": {
+        "tag": "rename_stats_active_dns_requests_195f06d0",
+        "field": "active_dns_requests",
+        "target_field": "stats.active_dns_requests",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_active_icmp_conns_e0146bb9",
+        "field": "active_icmp_conns",
+        "target_field": "stats.active_icmp_conns",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_active_tcp_conns_96a2cbbf",
+        "field": "active_tcp_conns",
+        "target_field": "stats.active_tcp_conns",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_active_timers_ba43dcf7",
+        "field": "active_timers",
+        "target_field": "stats.active_timers",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_active_udp_conns_9f57a15c",
+        "field": "active_udp_conns",
+        "target_field": "stats.active_udp_conns",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_bytes_recv_b457d6bc",
+        "field": "bytes_recv",
+        "target_field": "stats.bytes_recv",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_dns_requests_e54b7fee",
+        "field": "dns_requests",
+        "target_field": "stats.dns_requests",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_events_proc_b03aff1c",
+        "field": "events_proc",
+        "target_field": "stats.events_proc",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_events_queued_2166e45b",
+        "field": "events_queued",
+        "target_field": "stats.events_queued",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_files_648a3ca7",
+        "field": "files",
+        "target_field": "stats.files",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_icmp_conns_950c897f",
+        "field": "icmp_conns",
+        "target_field": "stats.icmp_conns",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_mem_3ec959e9",
+        "field": "mem",
+        "target_field": "stats.mem",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_peer_0a1bd1ef",
+        "field": "peer",
+        "target_field": "stats.peer",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_pkt_lag_88e63e33",
+        "field": "pkt_lag",
+        "target_field": "stats.pkt_lag",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_pkts_dropped_fd9d8f26",
+        "field": "pkts_dropped",
+        "target_field": "stats.pkts_dropped",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_pkts_link_84b924b1",
+        "field": "pkts_link",
+        "target_field": "stats.pkts_link",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_pkts_proc_14f375dc",
+        "field": "pkts_proc",
+        "target_field": "stats.pkts_proc",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_reassem_file_size_ce687b49",
+        "field": "reassem_file_size",
+        "target_field": "stats.reassem_file_size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_reassem_frag_size_bc463150",
+        "field": "reassem_frag_size",
+        "target_field": "stats.reassem_frag_size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_reassem_tcp_size_7893f5c6",
+        "field": "reassem_tcp_size",
+        "target_field": "stats.reassem_tcp_size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_reassem_unknown_size_327ca99e",
+        "field": "reassem_unknown_size",
+        "target_field": "stats.reassem_unknown_size",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_tcp_conns_20e3657d",
+        "field": "tcp_conns",
+        "target_field": "stats.tcp_conns",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_timers_caa119e8",
+        "field": "timers",
+        "target_field": "stats.timers",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_stats_udp_conns_28adf472",
+        "field": "udp_conns",
+        "target_field": "stats.udp_conns",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

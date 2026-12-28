@@ -1,0 +1,29 @@
+{
+  "description": "Corelight ingest pipeline for 'reporter' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "rename": {
+        "tag": "rename_reporter_level_8fb04858",
+        "field": "level",
+        "target_field": "reporter.level",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_reporter_location_d6ee1c34",
+        "field": "location",
+        "target_field": "reporter.location",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_reporter_message_ff59fb87",
+        "field": "message",
+        "target_field": "reporter.message",
+        "ignore_missing": true
+      }
+    }
+  ]
+}
