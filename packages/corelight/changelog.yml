@@ -1,32 +1,18 @@
 # newer versions go on top
-- version: "1.12.0"
+- version: "2.0.0"
   changes:
-    - description: Add ILM policies for all data streams, migrated from corelight/ecs-templates.
+    - description: |
+        Breaking change. Metric and system events now index into the logs-corelight.metric and logs-corelight.system data streams (data_stream.type "logs") instead of the untemplated zeek-corelight.* indices. Dashboards, saved searches or tooling that query zeek-corelight.* by index name must be updated to logs-corelight.*.
+      type: breaking-change
+      link: https://github.com/elastic/integrations/pull/1
+    - description: |
+        Breaking change. Pipeline parse failures now index into the logs-corelight.parse_failures data stream instead of parse_failures-corelight.pipeline_error-*. Queries against the old index name must be updated.
+      type: breaking-change
+      link: https://github.com/elastic/integrations/pull/1
+    - description: Add per-data-stream ILM policies migrated from corelight/ecs-templates (protocol/unknown retention warm@7d/delete@90d; metric/system/parse_failures retention warm@5d/delete@30d; hot rollover 40gb/2d).
       type: enhancement
       link: https://github.com/elastic/integrations/pull/1
-- version: "1.11.0"
-  changes:
-    - description: Add the parse_failures data stream and route events that fail parsing to it.
-      type: enhancement
-      link: https://github.com/elastic/integrations/pull/1
-- version: "1.10.0"
-  changes:
-    - description: Add ingest pipelines and routing for metric and system logs.
-      type: enhancement
-      link: https://github.com/elastic/integrations/pull/1
-- version: "1.9.0"
-  changes:
-    - description: Add ingest pipelines and routing for protocol logs.
-      type: enhancement
-      link: https://github.com/elastic/integrations/pull/1
-- version: "1.8.0"
-  changes:
-    - description: Add the common ingest pipeline framework, enrichment and routing for unknown logs.
-      type: enhancement
-      link: https://github.com/elastic/integrations/pull/1
-- version: "1.7.0"
-  changes:
-    - description: Add data stream manifests and field mappings aligned with the corelight/ecs-templates component templates.
+    - description: Align field types across all data streams with the original corelight/ecs-templates component templates.
       type: enhancement
       link: https://github.com/elastic/integrations/pull/1
 - version: "1.6.0"

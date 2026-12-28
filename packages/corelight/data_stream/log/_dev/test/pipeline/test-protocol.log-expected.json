@@ -97,7 +97,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.18",
                 "bytes": 834,
@@ -224,7 +224,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.155",
                 "bytes": 45,
@@ -308,7 +308,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.151",
                 "bytes": 0,
@@ -418,7 +418,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.18",
                 "bytes": 834,
@@ -522,7 +522,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.45",
                 "bytes": 976,
@@ -660,7 +660,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.117",
                 "ip": "192.168.1.117",
@@ -767,7 +767,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.103",
                 "ip": "192.168.1.103",
@@ -852,7 +852,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "fe80::804:5721:6408:6910",
                 "ip": "fe80::804:5721:6408:6910",
@@ -950,7 +950,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.117",
                 "ip": "192.168.1.117"
@@ -1046,7 +1046,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.155",
                 "ip": "192.168.1.155",
@@ -1147,7 +1147,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.138",
                 "ip": "192.168.1.138",
@@ -1255,7 +1255,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.155",
                 "ip": "192.168.1.155",
@@ -1361,7 +1361,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.155",
                 "ip": "192.168.1.155"
@@ -1469,7 +1469,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "sni_matches_cert": true,
             "source": {
                 "address": "192.168.1.155",
@@ -1584,7 +1584,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "sni_matches_cert": true,
             "source": {
                 "address": "192.168.1.9",
@@ -1701,7 +1701,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "sni_matches_cert": true,
             "source": {
                 "address": "192.168.1.9",
@@ -1819,7 +1819,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "resumeds": [
                 false
             ],
@@ -1926,7 +1926,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "smb": {
                 "action": "SMB::FILE_WRITE"
             },
@@ -2007,7 +2007,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "smb": {
                 "action": "SMB::FILE_WRITE"
             },
@@ -2077,7 +2077,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "smb": {
                 "native_file_system": "NTFS",
                 "path": "\\\\10.4.30.5\\C$",
@@ -2149,7 +2149,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "smb": {
                 "path": "\\\\10.4.30.5\\IPC$",
                 "service": "IPC",
@@ -2275,7 +2275,7 @@
             },
             "orig_l2_addr": "06:99:0d:8e:81:27",
             "orig_l2_vendor": "unknown - Locally Administered MAC",
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "resp_l2_addr": "06:8a:07:43:a6:0f",
             "resp_l2_vendor": "unknown - Locally Administered MAC",
             "source": {
@@ -2440,7 +2440,7 @@
             },
             "orig_l2_addr": "64:9e:f3:be:db:66",
             "orig_l2_vendor": "Cisco Systems, Inc",
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "resp_l2_addr": "00:16:3c:f1:fd:6d",
             "resp_l2_vendor": "Rebox B.V.",
             "source": {
@@ -2574,7 +2574,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.123",
                 "ip": "192.168.1.123"
@@ -2664,7 +2664,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.168.1.137",
                 "ip": "192.168.1.137"
@@ -2749,7 +2749,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "san": {},
             "tags": [
                 "preserve_original_event"
@@ -2828,7 +2828,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "san": {},
             "tags": [
                 "preserve_original_event"
@@ -2906,7 +2906,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "san": {},
             "tags": [
                 "preserve_original_event"
@@ -2982,7 +2982,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "tags": [
                 "preserve_original_event"
             ]
@@ -3064,7 +3064,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "rule": {
                 "category": "Potentially Bad Traffic",
                 "gid": "1",
@@ -3170,7 +3170,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "rule": {
                 "category": "Potential Corporate Privacy Violation",
                 "gid": "1",
@@ -3276,7 +3276,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "rule": {
                 "category": "Potentially Bad Traffic",
                 "gid": "1",
@@ -3392,7 +3392,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.12.0-",
+            "pipeline_prefix": "logs-corelight.log-2.0.0-",
             "source": {
                 "address": "192.0.2.1",
                 "as": {
