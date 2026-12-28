@@ -1,0 +1,11 @@
+{
+  "description": "Corelight ingest pipeline for 'dns_agg' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_dns_pipeline_b3b5ea4a",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-dns-pipeline"
+      }
+    }
+  ]
+}

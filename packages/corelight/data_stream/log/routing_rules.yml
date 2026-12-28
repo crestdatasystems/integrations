@@ -14,6 +14,66 @@
 
 - source_dataset: corelight.log
   rules:
+    - target_dataset: corelight.conn
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'conn'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.dns
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'dns'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.http
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'http'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.files
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'files'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.smb
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'smb'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.smtp
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'smtp'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.ssl
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'ssl'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.suricata_corelight
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'suricata_corelight'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.syslog
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'syslog'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.various
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'various'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.weird
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'weird'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
+    - target_dataset: corelight.x509
+      if: ctx.temporary_metadata_index_name_dataset_suffix == 'x509'
+      namespace:
+        - "{{data_stream.namespace}}"
+        - default
     - target_dataset: corelight.unknown
       if: ctx.temporary_metadata_index_name_dataset_suffix == 'unknown'
       namespace:

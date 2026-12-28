@@ -1,0 +1,348 @@
+{
+  "description": "Corelight ingest pipeline for 'ssl' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_8d84de4c",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "ssl",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_server_cert_chain_fingerprints_2db5b901",
+        "field": "cert_chain_fps",
+        "target_field": "tls.server.cert_chain_fingerprints",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_cert_chain_fuids_9c11d0b4",
+        "field": "cert_chain_fuids",
+        "target_field": "log.id.cert_chain_fuids",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_client_cert_chain_fingerprints_c0d7db16",
+        "field": "client_cert_chain_fps",
+        "target_field": "tls.client.cert_chain_fingerprints",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_client_cert_chain_fuids_594fdf51",
+        "field": "client_cert_chain_fuids",
+        "target_field": "log.id.client_cert_chain_fuids",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_client_server_name_0d95b580",
+        "field": "server_name",
+        "target_field": "tls.client.server_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_domain_5e5ff628",
+        "field": "destination.domain",
+        "value": "{{{tls.client.server_name}}}",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_cipher_be5cf970",
+        "field": "cipher",
+        "target_field": "tls.cipher",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_client_issuer_2d4ae66d",
+        "field": "client_issuer",
+        "target_field": "tls.client.issuer",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_client_hash_sha1_bd34d543",
+        "field": "orig_certificate_sha1",
+        "target_field": "tls.client.hash.sha1",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_client_subject_1595894d",
+        "field": "client_subject",
+        "target_field": "tls.client.subject",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_curve_485cf0d9",
+        "field": "curve",
+        "target_field": "tls.curve",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_b7d71252",
+        "field": "event.outcome",
+        "value": "success",
+        "ignore_failure": true,
+        "if": "(ctx.established == true)"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_a7c3d8a8",
+        "field": "event.outcome",
+        "value": "failure",
+        "ignore_failure": true,
+        "if": "(ctx.established == false)"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_established_41910977",
+        "field": "established",
+        "target_field": "tls.established",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_client_ja3_2c57642e",
+        "field": "ja3",
+        "target_field": "tls.client.ja3",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_server_ja3s_048e62cc",
+        "field": "ja3s",
+        "target_field": "tls.server.ja3s",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssl_last_alert_9230ba83",
+        "field": "last_alert",
+        "target_field": "ssl.last_alert",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_next_protocol_81ad15ca",
+        "field": "next_protocol",
+        "target_field": "tls.next_protocol",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssl_notary_1bbcca6d",
+        "field": "notary",
+        "target_field": "ssl.notary",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssl_oscp_status_d241be2f",
+        "field": "ocsp_status",
+        "target_field": "ssl.oscp_status",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_resumed_edd2df4e",
+        "field": "resumed",
+        "target_field": "tls.resumed",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_server_issuer_62ba3660",
+        "field": "issuer",
+        "target_field": "tls.server.issuer",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_server_hash_sha1_62bc98b5",
+        "field": "resp_certificate_sha1",
+        "target_field": "tls.server.hash.sha1",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_server_subject_a244980d",
+        "field": "subject",
+        "target_field": "tls.server.subject",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssl_valid_ct_logs_e0b69a5f",
+        "field": "valid_ct_logs",
+        "target_field": "ssl.valid_ct_logs",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssl_valid_ct_operators_d445e44e",
+        "field": "valid_ct_operators",
+        "target_field": "ssl.valid_ct_operators",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssl_valid_ct_operators_list_7b202a15",
+        "field": "valid_ct_operators_list",
+        "target_field": "ssl.valid_ct_operators_list",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssl_validation_status_8a046e34",
+        "field": "validation_status",
+        "target_field": "ssl.validation_status",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_tls_version_eb014a85",
+        "field": "version",
+        "target_field": "tls.version",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssl_version_number_b3425f45",
+        "field": "version_num",
+        "target_field": "ssl.version_number",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_transport_5a5f1059",
+        "field": "network.transport",
+        "value": "tcp",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_dataset_7ee8b2ee",
+        "field": "event.dataset",
+        "value": "tls",
+        "ignore_failure": true,
+        "if": "ctx.event?.dataset == 'ssl'"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_dataset_5674de47",
+        "field": "event.dataset",
+        "value": "tls_agg",
+        "ignore_failure": true,
+        "if": "ctx.event?.dataset == 'ssl_agg'"
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

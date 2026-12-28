@@ -1,0 +1,291 @@
+{
+  "description": "Corelight ingest pipeline for 'kerberos' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_ticket_valid_from_non_formatted_date_b97e835e",
+        "field": "from",
+        "target_field": "kerberos.ticket.valid_from_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "date": {
+        "tag": "date_kerberos_ticket_valid_from_non_formatted_date_4f35cda1",
+        "field": "kerberos.ticket.valid_from_non_formatted_date",
+        "target_field": "kerberos.ticket.valid_from",
+        "formats": [
+          "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ",
+          "UNIX",
+          "YYYY-MM-dd HH:mm:ss.SSS",
+          "ISO8601",
+          "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+        ],
+        "ignore_failure": true,
+        "if": "ctx.kerberos?.ticket?.valid_from_non_formatted_date != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_ticket_valid_till_non_formatted_date_ba7d9786",
+        "field": "valid_till",
+        "target_field": "kerberos.ticket.valid_till_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "date": {
+        "tag": "date_kerberos_ticket_valid_till_non_formatted_date_433806b9",
+        "field": "kerberos.ticket.valid_till_non_formatted_date",
+        "target_field": "kerberos.ticket.valid_till",
+        "formats": [
+          "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ",
+          "UNIX",
+          "YYYY-MM-dd HH:mm:ss.SSS",
+          "ISO8601",
+          "yyyy-MM-dd'T'HH:mm:ss.SSS'Z'"
+        ],
+        "ignore_failure": true,
+        "if": "ctx.kerberos?.ticket?.valid_till_non_formatted_date != null"
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_till_10da5464",
+        "field": "till",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_server_cert_fuid_607d50f9",
+        "field": "server_cert_fuid",
+        "target_field": "log.id.server_cert_fuid",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_client_cert_fuid_0dda8706",
+        "field": "client_cert_fuid",
+        "target_field": "log.id.client_cert_fuid",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_error_message_fea62d4b",
+        "field": "error_msg",
+        "target_field": "kerberos.error_message",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_source_user_name_2993467f",
+        "field": "source.user.name",
+        "value": "{{{client}}}",
+        "ignore_failure": true,
+        "if": "ctx.client != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_request_client_229956cd",
+        "field": "client",
+        "target_field": "kerberos.request.client",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_request_certificate_subject_7ed6c3bb",
+        "field": "client_cert_subject",
+        "target_field": "kerberos.request.certificate.subject",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_request_ticket_cipher_ad2d6701",
+        "field": "cipher",
+        "target_field": "kerberos.request.ticket.cipher",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_request_ticket_hash_md5_7e0b04b6",
+        "field": "auth_ticket",
+        "target_field": "kerberos.request.ticket.hash.md5",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_request_type_455af208",
+        "field": "request_type",
+        "target_field": "kerberos.request.type",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_response_ticket_hash_md5_ef082527",
+        "field": "new_ticket",
+        "target_field": "kerberos.response.ticket.hash.md5",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_response_certificate_subject_5a41d309",
+        "field": "server_cert_subject",
+        "target_field": "kerberos.response.certificate.subject",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_ticket_service_0294c755",
+        "field": "service",
+        "target_field": "kerberos.ticket.service",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_6927532d",
+        "field": "event.outcome",
+        "value": "success",
+        "ignore_failure": true,
+        "if": "(ctx.success == true)"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_56a6680a",
+        "field": "event.outcome",
+        "value": "failure",
+        "ignore_failure": true,
+        "if": "(ctx.success == false)"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_request_successul_1f7ef7f5",
+        "field": "success",
+        "target_field": "kerberos.request.successul",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_request_ticket_forwardable_9a91e5b5",
+        "field": "forwardable",
+        "target_field": "kerberos.request.ticket.forwardable",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_request_ticket_renewable_b73e814b",
+        "field": "renewable",
+        "target_field": "kerberos.request.ticket.renewable",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_kerberos_error_code_e91d9738",
+        "field": "error_code",
+        "target_field": "kerberos.error_code",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_transport_5a5f1059",
+        "field": "network.transport",
+        "value": "tcp",
+        "ignore_failure": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

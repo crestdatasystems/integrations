@@ -1,0 +1,153 @@
+{
+  "description": "Corelight ingest pipeline for 'enip_list_identity' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_enip_device_ip_f0a0e0d5",
+        "field": "device_ip",
+        "target_field": "enip.device_ip",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_enip_device_type_c847b015",
+        "field": "device_type",
+        "target_field": "enip.device_type",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_enip_command_556bf4e1",
+        "field": "command",
+        "target_field": "enip.command",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_enip_product_code_93284806",
+        "field": "product_code",
+        "target_field": "enip.product_code",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_enip_product_name_f170099f",
+        "field": "product_name",
+        "target_field": "enip.product_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_enip_revision_b1eab6e6",
+        "field": "revision",
+        "target_field": "enip.revision",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_enip_state_c1a4ef32",
+        "field": "state",
+        "target_field": "enip.state",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_enip_status_c2c06917",
+        "field": "status",
+        "target_field": "enip.status",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_enip_vendor_7b6ba0fa",
+        "field": "vendor",
+        "target_field": "enip.vendor",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_host_ip_b4a1f5b6",
+        "field": "host.ip",
+        "value": "{{{enip.device_ip}}}",
+        "ignore_failure": true,
+        "if": "ctx.enip?.device_ip != null && ctx.host?.ip == null"
+      }
+    }
+  ]
+}

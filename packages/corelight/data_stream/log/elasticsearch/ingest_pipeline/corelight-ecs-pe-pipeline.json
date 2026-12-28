@@ -1,0 +1,236 @@
+{
+  "description": "Corelight ingest pipeline for 'pe' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_29f2f636",
+        "field": "event.category",
+        "value": [
+          "file"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_3dd9fcc3",
+        "field": "labels.corelight.event_category",
+        "value": "files"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_id_d9b9f969",
+        "field": "id",
+        "target_field": "log.id.id",
+        "ignore_missing": true,
+        "if": "ctx.id != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_id_dab8d4a8",
+        "field": "event.id",
+        "value": "{{{log.id.id}}}",
+        "ignore_failure": true,
+        "if": "ctx.log?.id?.id != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_log_id_fuid_1f8d2645",
+        "field": "log.id.fuid",
+        "value": "{{{log.id.id}}}",
+        "ignore_failure": true,
+        "if": "ctx.log?.id?.id != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_file_created_non_formatted_date_67936634",
+        "field": "compile_ts",
+        "target_field": "file.created_non_formatted_date",
+        "ignore_missing": true
+      }
+    },
+    {
+      "date": {
+        "tag": "date_file_created_non_formatted_date_c51ad957",
+        "field": "file.created_non_formatted_date",
+        "target_field": "file.created",
+        "formats": [
+          "yyyy-MM-dd'T'HH:mm:ss.SSSSSSZ",
+          "UNIX"
+        ],
+        "ignore_failure": true,
+        "if": "ctx.file?.created_non_formatted_date != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_file_type_8814b7f8",
+        "field": "file.type",
+        "value": "pe",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_has_cert_table_baa08c5e",
+        "field": "has_cert_table",
+        "target_field": "pe.has_cert_table",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_has_debug_data_409403fa",
+        "field": "has_debug_data",
+        "target_field": "pe.has_debug_data",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_has_import_table_f4dff974",
+        "field": "has_import_table",
+        "target_field": "pe.has_import_table",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_has_export_table_9d58a435",
+        "field": "has_export_table",
+        "target_field": "pe.has_export_table",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_is_64bit_974ed0d1",
+        "field": "is_64bit",
+        "target_field": "pe.is_64bit",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_is_exe_d92313c8",
+        "field": "is_exe",
+        "target_field": "pe.is_exe",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_machine_9f36b08e",
+        "field": "machine",
+        "target_field": "pe.machine",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_os_ec1e9cd2",
+        "field": "os",
+        "target_field": "pe.os",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_section_names_15b36a4a",
+        "field": "section_names",
+        "target_field": "pe.section_names",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_subsystem_e399bdde",
+        "field": "subsystem",
+        "target_field": "pe.subsystem",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_uses_aslr_363877c9",
+        "field": "uses_aslr",
+        "target_field": "pe.uses_aslr",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_uses_code_integrity_0dd284cf",
+        "field": "uses_code_integrity",
+        "target_field": "pe.uses_code_integrity",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_uses_dep_2b59e76b",
+        "field": "uses_dep",
+        "target_field": "pe.uses_dep",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_pe_uses_seh_ec67c3df",
+        "field": "uses_seh",
+        "target_field": "pe.uses_seh",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

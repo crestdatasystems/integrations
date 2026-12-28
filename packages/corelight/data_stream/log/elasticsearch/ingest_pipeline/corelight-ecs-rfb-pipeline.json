@@ -1,0 +1,186 @@
+{
+  "description": "Corelight ingest pipeline for 'rfb' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_software_minor_1835fb1c",
+        "field": "client_minor_version",
+        "target_field": "source.software.minor",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_software_major_35b2f54c",
+        "field": "client_major_version",
+        "target_field": "source.software.major",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_rfb_authentication_method_adbfe3ad",
+        "field": "authentication_method",
+        "target_field": "rfb.authentication.method",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_df382873",
+        "field": "event.outcome",
+        "value": "success",
+        "ignore_failure": true,
+        "if": "(ctx.auth == true)"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_986a374f",
+        "field": "event.outcome",
+        "value": "failure",
+        "ignore_failure": true,
+        "if": "(ctx.auth == false)"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_rfb_authentication_successful_104fe67e",
+        "field": "auth",
+        "target_field": "rfb.authentication.successful",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_rfb_desktop_height_c59288b8",
+        "field": "height",
+        "target_field": "rfb.desktop_height",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_rfb_desktop_width_4891984b",
+        "field": "width",
+        "target_field": "rfb.desktop_width",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_rfb_share_flag_f97fb689",
+        "field": "share_flag",
+        "target_field": "rfb.share_flag",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_software_major_8fc65d2e",
+        "field": "server_major_version",
+        "target_field": "destination.software.major",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_software_minor_cc94da48",
+        "field": "server_minor_version",
+        "target_field": "destination.software.minor",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_hostname_dcc897be",
+        "field": "desktop_name",
+        "target_field": "destination.hostname",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_transport_5a5f1059",
+        "field": "network.transport",
+        "value": "tcp",
+        "ignore_failure": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,196 @@
+{
+  "description": "Corelight ingest pipeline for 'ocsp' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_29f2f636",
+        "field": "event.category",
+        "value": [
+          "file"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_3dd9fcc3",
+        "field": "labels.corelight.event_category",
+        "value": "files"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_certstatus_042657a4",
+        "field": "certStatus",
+        "target_field": "oscp.certStatus",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_hashalgorithm_b9398be9",
+        "field": "hashAlgorithm",
+        "target_field": "oscp.hashAlgorithm",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_issuerkeyhash_3dee3624",
+        "field": "issuerKeyHash",
+        "target_field": "oscp.issuerKeyHash",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_issuernamehash_16e5ea83",
+        "field": "issuerNameHash",
+        "target_field": "oscp.issuerNameHash",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_nextupdate_e3eb0c67",
+        "field": "nextUpdate",
+        "target_field": "oscp.nextUpdate",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_revokereason_c23f538d",
+        "field": "revokereason",
+        "target_field": "oscp.revokereason",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_revoketime_14528c77",
+        "field": "revoketime",
+        "target_field": "oscp.revoketime",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_serialnumber_e964db53",
+        "field": "serialNumber",
+        "target_field": "oscp.serialNumber",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_thisupdate_980b6d38",
+        "field": "thisUpdate",
+        "target_field": "oscp.thisUpdate",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_request_type_ae210825",
+        "field": "request_type",
+        "target_field": "oscp.request_type",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_new_ticket_4885fed4",
+        "field": "new_ticket",
+        "target_field": "oscp.new_ticket",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_server_cert_subject_c6cb62eb",
+        "field": "server_cert_subject",
+        "target_field": "oscp.server_cert_subject",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_service_322cd7c2",
+        "field": "service",
+        "target_field": "oscp.service",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_from_e30b4c2a",
+        "field": "from",
+        "target_field": "oscp.from",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_oscp_till_d8e5efce",
+        "field": "till",
+        "target_field": "oscp.till",
+        "ignore_missing": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

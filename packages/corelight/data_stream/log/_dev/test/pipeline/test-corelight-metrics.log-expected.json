@@ -47,7 +47,7 @@
                 "type": "sensor",
                 "vendor": "Corelight"
             },
-            "pipeline_prefix": "logs-corelight.log-1.8.0-",
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
             "tags": [
                 "preserve_original_event"
             ]

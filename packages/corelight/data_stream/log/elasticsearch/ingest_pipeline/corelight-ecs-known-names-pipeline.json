@@ -1,0 +1,164 @@
+{
+  "description": "Corelight ingest pipeline for 'known-names' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_5c357a23",
+        "field": "labels.corelight.event_category",
+        "value": "network_observations"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "script": {
+        "tag": "script_b92a023c",
+        "lang": "painless",
+        "source": "ctx.event.duration = Math.round(ctx.duration * params.multiply_by); ctx.remove('duration')",
+        "params": {
+          "multiply_by": 1000000000
+        },
+        "ignore_failure": false,
+        "if": "ctx.duration != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_host_hostname_f95906de",
+        "field": "hostname",
+        "target_field": "host.hostname",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_host_ip_392ebce4",
+        "field": "host_ip",
+        "target_field": "host.ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_kuid_b4185f9a",
+        "field": "kuid",
+        "target_field": "log.id.kuid",
+        "ignore_missing": true,
+        "if": "ctx?.kuid != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_corelight_known_last_active_interval_53293ee3",
+        "field": "last_active_interval",
+        "target_field": "corelight.known.last_active_interval",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_corelight_known_last_active_session_eb700618",
+        "field": "last_active_session",
+        "target_field": "corelight.known.last_active_session",
+        "if": "ctx?.last_active_session != null",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_corelight_known_num_conns_0499c6ea",
+        "field": "num_conns",
+        "target_field": "corelight.known.num_conns",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_protocol_11e234bd",
+        "field": "protocols",
+        "target_field": "network.protocol",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_corelight_known_annotations_67479984",
+        "field": "annotations",
+        "target_field": "corelight.known.annotations",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_id_bce96f77",
+        "field": "event.id",
+        "value": "{{log.id.kuid}}}",
+        "ignore_failure": true,
+        "if": "(ctx.log?.id != null && ctx.log?.kuid != null)"
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9d40fbf7",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true,
+        "if": "ctx.id != null"
+      }
+    }
+  ]
+}

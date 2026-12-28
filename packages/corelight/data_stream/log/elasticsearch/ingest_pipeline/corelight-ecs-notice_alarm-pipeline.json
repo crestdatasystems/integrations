@@ -1,0 +1,11 @@
+{
+  "description": "Corelight ingest pipeline for 'notice_alarm' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_notice_pipeline_c1545a16",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-notice-pipeline"
+      }
+    }
+  ]
+}

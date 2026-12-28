@@ -1,0 +1,3426 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2026-02-26T00:09:54.863Z",
+            "conn": {
+                "corelight_shunted": true,
+                "id": {
+                    "orig_h_name": {
+                        "src": "SSL_SNI",
+                        "vals": [
+                            "104-11-205-177.9a3ef2c681c64a3e9a8da40a39a2aec0.plex.direct",
+                            "104-11-205-177.0e572473443041de946876f7f31eca9a.plex.direct",
+                            "batas-systems.com",
+                            "192.168.1.18:40000",
+                            "192.168.1.18:8123",
+                            "192.168.1.18:5000"
+                        ]
+                    },
+                    "resp_h_name": {
+                        "src": "DNS_A",
+                        "vals": [
+                            "c6d32cf6-9bfe-0e6d-9a7a-776edf32135e.local"
+                        ]
+                    }
+                },
+                "local_orig": true,
+                "local_resp": true
+            },
+            "conn_state": "SF",
+            "data_stream": {
+                "dataset": "corelight.conn",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.168.1.124",
+                "bytes": 5013,
+                "ip": "192.168.1.124",
+                "ip_bytes": 5541,
+                "mac": "24:e5:0f:d4:c3:87",
+                "packets": 10,
+                "port": 8443
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:59.971Z",
+                "dataset": "conn",
+                "duration": 100947142,
+                "id": "Cwcd2P1JdFVS4oWJg6",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"conn\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:59.971472Z\",\"community_id\":\"1:MLJTuUDaL07ksaS6tRSdiUMxQMY=\",\"conn_state\":\"SF\",\"corelight_shunted\":true,\"duration\":0.10094714164733888,\"history\":\"ShADadFRf\",\"id.orig_h\":\"192.168.1.18\",\"id.orig_h_name.src\":\"SSL_SNI\",\"id.orig_h_name.vals\":[\"104-11-205-177.9a3ef2c681c64a3e9a8da40a39a2aec0.plex.direct\",\"104-11-205-177.0e572473443041de946876f7f31eca9a.plex.direct\",\"batas-systems.com\",\"192.168.1.18:40000\",\"192.168.1.18:8123\",\"192.168.1.18:5000\"],\"id.orig_p\":44296,\"id.resp_h\":\"192.168.1.124\",\"id.resp_h_name.src\":\"DNS_A\",\"id.resp_h_name.vals\":[\"c6d32cf6-9bfe-0e6d-9a7a-776edf32135e.local\"],\"id.resp_p\":8443,\"ip_proto\":6,\"local_orig\":true,\"local_resp\":true,\"missed_bytes\":0,\"nat_id\":\"1d992bbeb061213a92c1ce8e39b314356b855908\",\"nat_orig_id\":\"6fa25c6e27b2b673b56af4ff3067c8485ed16948\",\"nat_resp_id\":\"ad8d92fcc79d7ff917d1b1f7e33bdda145df27a5\",\"orig_bytes\":834,\"orig_ip_bytes\":1390,\"orig_l2_addr\":\"82:db:e2:07:b0:ed\",\"orig_pkts\":11,\"proto\":\"tcp\",\"resp_bytes\":5013,\"resp_ip_bytes\":5541,\"resp_l2_addr\":\"24:e5:0f:d4:c3:87\",\"resp_pkts\":10,\"service\":\"ssl\",\"synack_seq_number\":207825385,\"ts\":\"2026-02-26T00:09:54.863947Z\",\"uid\":\"Cwcd2P1JdFVS4oWJg6\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "ip_proto": 6,
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "conn"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "Cwcd2P1JdFVS4oWJg6"
+                }
+            },
+            "nat_id": "1d992bbeb061213a92c1ce8e39b314356b855908",
+            "nat_orig_id": "6fa25c6e27b2b673b56af4ff3067c8485ed16948",
+            "nat_resp_id": "ad8d92fcc79d7ff917d1b1f7e33bdda145df27a5",
+            "network": {
+                "bytes": 5847,
+                "community_id": "1:MLJTuUDaL07ksaS6tRSdiUMxQMY=",
+                "connection": {
+                    "history": "ShADadFRf"
+                },
+                "direction": "internal",
+                "ip_bytes": 6931,
+                "missed_bytes": 0,
+                "packets": 21,
+                "protocol": "ssl",
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.18",
+                "bytes": 834,
+                "ip": "192.168.1.18",
+                "ip_bytes": 1390,
+                "mac": "82:db:e2:07:b0:ed",
+                "packets": 11,
+                "port": 44296
+            },
+            "synack_seq_number": 207825385,
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:49.870Z",
+            "conn": {
+                "corelight_shunted": false,
+                "id": {
+                    "orig_h_name": {
+                        "src": "DNS_A",
+                        "vals": [
+                            "ae6e808b-ff5f-48ee-8ba0-b394a19dd7c4.local",
+                            "a010b622-a1ea-4a94-a49c-4c1888dc6265.local"
+                        ]
+                    },
+                    "resp_h_name": {
+                        "src": "SSL_SNI",
+                        "vals": [
+                            "dns.google"
+                        ]
+                    }
+                },
+                "local_orig": true,
+                "local_resp": false
+            },
+            "conn_state": "SF",
+            "data_stream": {
+                "dataset": "corelight.conn",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.7",
+                "as": {
+                    "ip": "192.0.2.7",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "bytes": 128,
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.7",
+                "ip_bytes": 156,
+                "mac": "10:c4:ca:ec:78:d1",
+                "packets": 1,
+                "port": 53
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:59.873Z",
+                "dataset": "conn",
+                "duration": 12794018,
+                "id": "CBmOmd2wckzBaMggd1",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"conn\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:59.873580Z\",\"community_id\":\"1:sKkgA4DdWBRyXArTojw80pcfFIY=\",\"conn_state\":\"SF\",\"corelight_shunted\":false,\"duration\":0.012794017791748049,\"history\":\"Dd\",\"id.orig_h\":\"192.168.1.155\",\"id.orig_h_name.src\":\"DNS_A\",\"id.orig_h_name.vals\":[\"ae6e808b-ff5f-48ee-8ba0-b394a19dd7c4.local\",\"a010b622-a1ea-4a94-a49c-4c1888dc6265.local\"],\"id.orig_p\":50526,\"id.resp_h\":\"192.0.2.7\",\"id.resp_h_name.src\":\"SSL_SNI\",\"id.resp_h_name.vals\":[\"dns.google\"],\"id.resp_p\":53,\"ip_proto\":17,\"local_orig\":true,\"local_resp\":false,\"missed_bytes\":0,\"nat_orig_id\":\"896b9573a5bd174a7982ba90e015fb8c79c87285\",\"nat_resp_id\":\"809bb87b3f2aa0886663d4c485da1986df70a567\",\"orig_bytes\":45,\"orig_ip_bytes\":73,\"orig_l2_addr\":\"30:f6:ef:bb:ab:7a\",\"orig_pkts\":1,\"proto\":\"udp\",\"resp_bytes\":128,\"resp_cc\":\"US\",\"resp_ip_bytes\":156,\"resp_l2_addr\":\"10:c4:ca:ec:78:d1\",\"resp_pkts\":1,\"service\":\"dns\",\"ts\":\"2026-02-26T00:09:49.870435Z\",\"uid\":\"CBmOmd2wckzBaMggd1\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "ip_proto": 17,
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "conn"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CBmOmd2wckzBaMggd1"
+                }
+            },
+            "nat_orig_id": "896b9573a5bd174a7982ba90e015fb8c79c87285",
+            "nat_resp_id": "809bb87b3f2aa0886663d4c485da1986df70a567",
+            "network": {
+                "bytes": 173,
+                "community_id": "1:sKkgA4DdWBRyXArTojw80pcfFIY=",
+                "connection": {
+                    "history": "Dd"
+                },
+                "direction": "outbound",
+                "ip_bytes": 229,
+                "missed_bytes": 0,
+                "packets": 2,
+                "protocol": "dns",
+                "transport": "udp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.155",
+                "bytes": 45,
+                "ip": "192.168.1.155",
+                "ip_bytes": 73,
+                "mac": "30:f6:ef:bb:ab:7a",
+                "packets": 1,
+                "port": 50526
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-25T23:39:35.716Z",
+            "conn": {
+                "corelight_shunted": false,
+                "local_orig": true,
+                "local_resp": false
+            },
+            "conn_state": "OTH",
+            "data_stream": {
+                "dataset": "corelight.conn",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "224.0.1.187",
+                "bytes": 0,
+                "ip": "224.0.1.187",
+                "ip_bytes": 0,
+                "packets": 0,
+                "port": 0
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:59.839Z",
+                "dataset": "conn_long",
+                "duration": 1805301595926,
+                "id": "C5Yw5s44Ji2rxzWuWd",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"conn_long\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:59.839391Z\",\"community_id\":\"1:sOG79HnASaG4qwwGploMxVNMSBk=\",\"conn_state\":\"OTH\",\"corelight_shunted\":false,\"duration\":1805.3015959262848,\"id.orig_h\":\"192.168.1.151\",\"id.orig_p\":0,\"id.resp_h\":\"224.0.1.187\",\"id.resp_p\":0,\"ip_proto\":2,\"local_orig\":true,\"local_resp\":false,\"missed_bytes\":0,\"orig_bytes\":0,\"orig_ip_bytes\":2176,\"orig_pkts\":68,\"proto\":\"unknown_transport\",\"resp_bytes\":0,\"resp_ip_bytes\":0,\"resp_pkts\":0,\"ts\":\"2026-02-25T23:39:35.716664Z\",\"uid\":\"C5Yw5s44Ji2rxzWuWd\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "ip_proto": 2,
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "conn_long"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "C5Yw5s44Ji2rxzWuWd"
+                }
+            },
+            "network": {
+                "bytes": 0,
+                "community_id": "1:sOG79HnASaG4qwwGploMxVNMSBk=",
+                "direction": "outbound",
+                "ip_bytes": 2176,
+                "missed_bytes": 0,
+                "packets": 68,
+                "transport": "unknown_transport"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.151",
+                "bytes": 0,
+                "ip": "192.168.1.151",
+                "ip_bytes": 2176,
+                "packets": 68,
+                "port": 0
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:54.863Z",
+            "conn": {
+                "corelight_shunted": true,
+                "id": {
+                    "orig_h_name": {
+                        "src": "SSL_SNI",
+                        "vals": [
+                            "104-11-205-177.9a3ef2c681c64a3e9a8da40a39a2aec0.plex.direct",
+                            "104-11-205-177.0e572473443041de946876f7f31eca9a.plex.direct",
+                            "batas-systems.com",
+                            "192.168.1.18:40000",
+                            "192.168.1.18:8123",
+                            "192.168.1.18:5000"
+                        ]
+                    },
+                    "resp_h_name": {
+                        "src": "DNS_A",
+                        "vals": [
+                            "c6d32cf6-9bfe-0e6d-9a7a-776edf32135e.local"
+                        ]
+                    }
+                },
+                "local_orig": true,
+                "local_resp": true
+            },
+            "conn_state": "SF",
+            "data_stream": {
+                "dataset": "corelight.conn",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.168.1.124",
+                "bytes": 5013,
+                "ip": "192.168.1.124",
+                "ip_bytes": 5541,
+                "mac": "24:e5:0f:d4:c3:87",
+                "packets": 10,
+                "port": 8443
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:59.971Z",
+                "dataset": "conn",
+                "duration": 100947142,
+                "id": "Cwcd2P1JdFVS4oWJg6",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"conn_red\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:59.971472Z\",\"community_id\":\"1:MLJTuUDaL07ksaS6tRSdiUMxQMY=\",\"conn_state\":\"SF\",\"corelight_shunted\":true,\"duration\":0.10094714164733888,\"history\":\"ShADadFRf\",\"id.orig_h\":\"192.168.1.18\",\"id.orig_h_name.src\":\"SSL_SNI\",\"id.orig_h_name.vals\":[\"104-11-205-177.9a3ef2c681c64a3e9a8da40a39a2aec0.plex.direct\",\"104-11-205-177.0e572473443041de946876f7f31eca9a.plex.direct\",\"batas-systems.com\",\"192.168.1.18:40000\",\"192.168.1.18:8123\",\"192.168.1.18:5000\"],\"id.orig_p\":44296,\"id.resp_h\":\"192.168.1.124\",\"id.resp_h_name.src\":\"DNS_A\",\"id.resp_h_name.vals\":[\"c6d32cf6-9bfe-0e6d-9a7a-776edf32135e.local\"],\"id.resp_p\":8443,\"ip_proto\":6,\"local_orig\":true,\"local_resp\":true,\"missed_bytes\":0,\"nat_id\":\"1d992bbeb061213a92c1ce8e39b314356b855908\",\"nat_orig_id\":\"6fa25c6e27b2b673b56af4ff3067c8485ed16948\",\"nat_resp_id\":\"ad8d92fcc79d7ff917d1b1f7e33bdda145df27a5\",\"orig_bytes\":834,\"orig_ip_bytes\":1390,\"orig_l2_addr\":\"82:db:e2:07:b0:ed\",\"orig_pkts\":11,\"proto\":\"tcp\",\"resp_bytes\":5013,\"resp_ip_bytes\":5541,\"resp_l2_addr\":\"24:e5:0f:d4:c3:87\",\"resp_pkts\":10,\"service\":\"ssl\",\"synack_seq_number\":207825385,\"ts\":\"2026-02-26T00:09:54.863947Z\",\"uid\":\"Cwcd2P1JdFVS4oWJg6\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "ip_proto": 6,
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "conn_red"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "Cwcd2P1JdFVS4oWJg6"
+                }
+            },
+            "nat_id": "1d992bbeb061213a92c1ce8e39b314356b855908",
+            "nat_orig_id": "6fa25c6e27b2b673b56af4ff3067c8485ed16948",
+            "nat_resp_id": "ad8d92fcc79d7ff917d1b1f7e33bdda145df27a5",
+            "network": {
+                "bytes": 5847,
+                "community_id": "1:MLJTuUDaL07ksaS6tRSdiUMxQMY=",
+                "connection": {
+                    "history": "ShADadFRf"
+                },
+                "direction": "internal",
+                "ip_bytes": 6931,
+                "missed_bytes": 0,
+                "packets": 21,
+                "protocol": "ssl",
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.18",
+                "bytes": 834,
+                "ip": "192.168.1.18",
+                "ip_bytes": 1390,
+                "mac": "82:db:e2:07:b0:ed",
+                "packets": 11,
+                "port": 44296
+            },
+            "synack_seq_number": 207825385,
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:03:58.976Z",
+            "community_ids": [
+                "1:tZJti4zgp7fsOKM911riY6Mqrb4=",
+                "1:hM8km+Nt3RwUT4KbaxhA7wYmNNA="
+            ],
+            "conn": {
+                "corelight_shunted": [
+                    false
+                ],
+                "local_orig": true,
+                "local_resp": true
+            },
+            "conn_state": "S0",
+            "corelight": {
+                "ts_last": "2026-02-26T00:03:58.981692Z"
+            },
+            "count": 2,
+            "data_stream": {
+                "dataset": "corelight.conn",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.168.1.137",
+                "bytes": 0,
+                "ip": "192.168.1.137",
+                "ip_bytes": 0,
+                "port": 58663
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:59.441Z",
+                "dataset": "conn_agg",
+                "duration": 530958,
+                "id": "CK4Ik53wkt0AyoA9va,CUc2c51mazqHXj2tE4",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"conn_agg\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:59.441422Z\",\"app\":[\"ssdp-srv:UPnP/1.0\",\"ssdp-srv:Portable SDK for UPnP devices/1.6.17\",\"upnp\",\"ssdp-srv:Linux/2.6.38.8\"],\"community_ids\":[\"1:tZJti4zgp7fsOKM911riY6Mqrb4=\",\"1:hM8km+Nt3RwUT4KbaxhA7wYmNNA=\"],\"conn_state\":\"S0\",\"corelight_shunted\":[false],\"count\":2,\"duration\":0.0005309581756591797,\"history\":\"D\",\"id.orig_h\":\"192.168.1.45\",\"id.resp_h\":\"192.168.1.137\",\"id.resp_p\":58663,\"local_orig\":true,\"local_resp\":true,\"missed_bytes\":0,\"orig_bytes\":976,\"orig_ip_bytes\":1470,\"proto\":\"udp\",\"resp_bytes\":0,\"resp_ip_bytes\":0,\"service\":[\"spicy_ssdp\"],\"ts\":\"2026-02-26T00:03:58.976723Z\",\"ts_last\":\"2026-02-26T00:03:58.981692Z\",\"uids\":[\"CK4Ik53wkt0AyoA9va\",\"CUc2c51mazqHXj2tE4\"]}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "conn_agg"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CK4Ik53wkt0AyoA9va,CUc2c51mazqHXj2tE4",
+                    "uids": "{0=CK4Ik53wkt0AyoA9va, 1=CUc2c51mazqHXj2tE4}"
+                }
+            },
+            "network": {
+                "application": [
+                    "ssdp-srv:UPnP/1.0",
+                    "ssdp-srv:Portable SDK for UPnP devices/1.6.17",
+                    "upnp",
+                    "ssdp-srv:Linux/2.6.38.8"
+                ],
+                "bytes": 976,
+                "connection": {
+                    "history": "D"
+                },
+                "direction": "internal",
+                "ip_bytes": 1470,
+                "missed_bytes": 0,
+                "protocol": [
+                    "spicy_ssdp"
+                ],
+                "transport": "udp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.45",
+                "bytes": 976,
+                "ip": "192.168.1.45",
+                "ip_bytes": 1470
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:14:59.557Z",
+            "data_stream": {
+                "dataset": "corelight.dns",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.7",
+                "as": {
+                    "ip": "192.0.2.7",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "domain": "www.google.com",
+                "domain_length": 14,
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.7",
+                "parent_domain": "google",
+                "port": 53,
+                "registered_domain": "google.com",
+                "subdomain": "www",
+                "top_level_domain": "com"
+            },
+            "dns": {
+                "answers": {
+                    "name": [
+                        "142.250.114.106",
+                        "142.250.114.147",
+                        "142.250.114.103",
+                        "142.250.114.105",
+                        "142.250.114.99",
+                        "142.250.114.104"
+                    ],
+                    "ttl": [
+                        79.0,
+                        79.0,
+                        79.0,
+                        79.0,
+                        79.0,
+                        79.0
+                    ]
+                },
+                "flags": {
+                    "authoritative": false,
+                    "recursion": {
+                        "available": true,
+                        "desired": true
+                    },
+                    "rejected": false,
+                    "truncated": {
+                        "response": false
+                    },
+                    "z_bit": 0
+                },
+                "id": 54622,
+                "question": {
+                    "class": "C_INTERNET",
+                    "class_code": 1,
+                    "name": "www.google.com",
+                    "name_length": 14,
+                    "registered_domain": "google.com",
+                    "type": "A",
+                    "type_code": 1
+                },
+                "response_code": "NOERROR",
+                "rtt": 0.009971141815185549,
+                "status_code": 0
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:14:59.567Z",
+                "dataset": "dns",
+                "duration": 9971141,
+                "id": "CJUm5boRVAXMWWVQc",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"AA\":false,\"RA\":true,\"RD\":true,\"TC\":false,\"TTLs\":[79.0,79.0,79.0,79.0,79.0,79.0],\"Z\":0,\"_path\":\"dns\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:14:59.567814Z\",\"answers\":[\"142.250.114.106\",\"142.250.114.147\",\"142.250.114.103\",\"142.250.114.105\",\"142.250.114.99\",\"142.250.114.104\"],\"id.orig_h\":\"192.168.1.117\",\"id.orig_p\":58304,\"id.resp_h\":\"192.0.2.7\",\"id.resp_p\":53,\"proto\":\"udp\",\"qclass\":1,\"qclass_name\":\"C_INTERNET\",\"qtype\":1,\"qtype_name\":\"A\",\"query\":\"www.google.com\",\"rcode\":0,\"rcode_name\":\"NOERROR\",\"rejected\":false,\"rtt\":0.009971141815185549,\"trans_id\":54622,\"ts\":\"2026-02-26T00:14:59.557843Z\",\"uid\":\"CJUm5boRVAXMWWVQc\"}",
+                "outcome": "success",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "dns"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CJUm5boRVAXMWWVQc"
+                }
+            },
+            "network": {
+                "protocol": "dns",
+                "transport": "udp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.117",
+                "ip": "192.168.1.117",
+                "port": 58304
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:14:51.172Z",
+            "data_stream": {
+                "dataset": "corelight.dns",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "224.0.0.251",
+                "domain": "_hap._udp.local",
+                "domain_length": 15,
+                "ip": "224.0.0.251",
+                "parent_domain": "_udp",
+                "port": 5353,
+                "registered_domain": "_udp.local",
+                "subdomain": "_hap",
+                "top_level_domain": "local"
+            },
+            "dns": {
+                "answers": {
+                    "name": [
+                        "richards-iphone-4.local",
+                        "richards-iphone-4.local"
+                    ],
+                    "ttl": [
+                        4500.0,
+                        4500.0
+                    ]
+                },
+                "flags": {
+                    "authoritative": true,
+                    "recursion": {
+                        "available": false,
+                        "desired": false
+                    },
+                    "rejected": false,
+                    "truncated": {
+                        "response": false
+                    },
+                    "z_bit": 0
+                },
+                "id": 0,
+                "question": {
+                    "class": "C_INTERNET",
+                    "class_code": 1,
+                    "name": "_hap._udp.local",
+                    "name_length": 15,
+                    "registered_domain": "_udp.local",
+                    "type": "PTR",
+                    "type_code": 12
+                },
+                "response_code": "NOERROR",
+                "status_code": 0
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:14:51.172Z",
+                "dataset": "dns",
+                "id": "CwH4fM32DSTJEX5kNh",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"AA\":true,\"RA\":false,\"RD\":false,\"TC\":false,\"TTLs\":[4500.0,4500.0],\"Z\":0,\"_path\":\"dns\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:14:51.172559Z\",\"answers\":[\"richards-iphone-4.local\",\"richards-iphone-4.local\"],\"id.orig_h\":\"192.168.1.103\",\"id.orig_p\":5353,\"id.resp_h\":\"224.0.0.251\",\"id.resp_p\":5353,\"proto\":\"udp\",\"qclass\":1,\"qclass_name\":\"C_INTERNET\",\"qtype\":12,\"qtype_name\":\"PTR\",\"query\":\"_hap._udp.local\",\"rcode\":0,\"rcode_name\":\"NOERROR\",\"rejected\":false,\"trans_id\":0,\"ts\":\"2026-02-26T00:14:51.172512Z\",\"uid\":\"CwH4fM32DSTJEX5kNh\"}",
+                "outcome": "success",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "dns"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CwH4fM32DSTJEX5kNh"
+                }
+            },
+            "network": {
+                "protocol": "dns",
+                "transport": "udp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.103",
+                "ip": "192.168.1.103",
+                "port": 5353
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:14:51.172Z",
+            "data_stream": {
+                "dataset": "corelight.dns",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "ff02::fb",
+                "domain": "_hap._udp.local",
+                "domain_length": 15,
+                "ip": "ff02::fb",
+                "parent_domain": "_udp",
+                "port": 5353,
+                "registered_domain": "_udp.local",
+                "subdomain": "_hap",
+                "top_level_domain": "local"
+            },
+            "dns": {
+                "answers": {
+                    "name": [
+                        "richards-iphone-4.local",
+                        "richards-iphone-4.local"
+                    ]
+                },
+                "question": {
+                    "name": "_hap._udp.local",
+                    "name_length": 15,
+                    "registered_domain": "_udp.local",
+                    "type": "PTR"
+                },
+                "status_code": 0
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "count": 1,
+                "created": "2026-02-26T00:14:56.969Z",
+                "dataset": "dns",
+                "id": "C5oLA02qNQ3u4trAqg",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"dns_red\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:14:56.969317Z\",\"answers\":[\"richards-iphone-4.local\",\"richards-iphone-4.local\"],\"id.orig_h\":\"fe80::804:5721:6408:6910\",\"id.orig_p\":5353,\"id.resp_h\":\"ff02::fb\",\"id.resp_p\":5353,\"num\":1,\"qtype_name\":\"PTR\",\"query\":\"_hap._udp.local\",\"rcode\":0,\"ts\":\"2026-02-26T00:14:51.172672Z\",\"uid\":\"C5oLA02qNQ3u4trAqg\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "dns_red"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "C5oLA02qNQ3u4trAqg"
+                }
+            },
+            "network": {
+                "protocol": "dns"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "fe80::804:5721:6408:6910",
+                "ip": "fe80::804:5721:6408:6910",
+                "port": 5353
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:59.076Z",
+            "corelight": {
+                "ts_last": "2026-02-26T00:09:59.076880Z"
+            },
+            "count": 1,
+            "data_stream": {
+                "dataset": "corelight.dns",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "domain": "www.google.com",
+                "domain_length": 14,
+                "parent_domain": "google",
+                "port": 53,
+                "registered_domain": "google.com",
+                "subdomain": "www",
+                "top_level_domain": "com"
+            },
+            "dns": {
+                "answers": {
+                    "name": [
+                        "142.250.114.99",
+                        "142.250.114.103",
+                        "142.250.114.104",
+                        "142.250.114.106",
+                        "142.250.114.105",
+                        "142.250.114.147"
+                    ]
+                },
+                "flags": {
+                    "rejected": [
+                        false
+                    ]
+                },
+                "question": {
+                    "name": "www.google.com",
+                    "name_length": 14,
+                    "registered_domain": "google.com",
+                    "type": "A",
+                    "type_code": 1
+                },
+                "response_code": "NOERROR",
+                "status_code": 0
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:14:59.563Z",
+                "dataset": "dns_agg",
+                "id": "CMJ8b225VT4smAYFdd",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"dns_agg\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:14:59.563224Z\",\"answers\":[\"142.250.114.99\",\"142.250.114.103\",\"142.250.114.104\",\"142.250.114.106\",\"142.250.114.105\",\"142.250.114.147\"],\"count\":1,\"id.orig_h\":\"192.168.1.117\",\"id.resp_p\":53,\"qtype\":1,\"qtype_name\":\"A\",\"query\":\"www.google.com\",\"rcode\":0,\"rcode_name\":\"NOERROR\",\"rejected\":[false],\"ts\":\"2026-02-26T00:09:59.076880Z\",\"ts_last\":\"2026-02-26T00:09:59.076880Z\",\"uids\":[\"CMJ8b225VT4smAYFdd\"]}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "dns_agg"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CMJ8b225VT4smAYFdd",
+                    "uids": "{0=CMJ8b225VT4smAYFdd}"
+                }
+            },
+            "network": {
+                "protocol": "dns"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.117",
+                "ip": "192.168.1.117"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:58.181Z",
+            "data_stream": {
+                "dataset": "corelight.http",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "dest_host": "rlin-nas:5357",
+            "destination": {
+                "address": "192.168.1.54",
+                "ip": "192.168.1.54",
+                "port": 5357
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:58.183Z",
+                "dataset": "http",
+                "id": "CPl9V6cOsU0nqcGq",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"http\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:58.183484Z\",\"dest_host\":\"rlin-nas:5357\",\"id.orig_h\":\"192.168.1.155\",\"id.orig_p\":65110,\"id.resp_h\":\"192.168.1.54\",\"id.resp_p\":5357,\"method\":\"POST\",\"orig_fuids\":[\"FEbbTEOHzJWUcRAM3\"],\"orig_mime_types\":[\"application/soap+xml\"],\"post_body\":\"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><soap:Envelope xmlns:soap=\\\"http://www.w3.org/2003/05/soap-envelope\\\" xmlns:wsa=\\\"http://schemas.xmlsoap.org/ws/2004/08/addressing\\\" xmlns:lms=\\\"http://schemas.microso...\",\"request_body_len\":733,\"resp_fuids\":[\"F0NU2x1y5P36dIM7t1\"],\"resp_mime_types\":[\"application/soap+xml\"],\"response_body_len\":2212,\"status_code\":200,\"status_msg\":\"OK\",\"trans_depth\":1,\"ts\":\"2026-02-26T00:09:58.181780Z\",\"uid\":\"CPl9V6cOsU0nqcGq\",\"uri\":\"/b51e53c9-5eb9-43a9-bb53-dcfbe106a710\",\"user_agent\":\"WSDAPI\",\"version\":\"1.1\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "http": {
+                "request": {
+                    "body": {
+                        "bytes": 733,
+                        "content": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:wsa=\"http://schemas.xmlsoap.org/ws/2004/08/addressing\" xmlns:lms=\"http://schemas.microso..."
+                    },
+                    "method": "POST",
+                    "mime_type": [
+                        "application/soap+xml"
+                    ]
+                },
+                "response": {
+                    "body": {
+                        "bytes": 2212
+                    },
+                    "mime_type": [
+                        "application/soap+xml"
+                    ],
+                    "status_code": 200,
+                    "status_name": "OK"
+                },
+                "tags": [
+                    "preserve_original_event"
+                ],
+                "transaction_depth": 1,
+                "version": "1.1"
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "http"
+                }
+            },
+            "log": {
+                "id": {
+                    "orig_fuids": [
+                        "FEbbTEOHzJWUcRAM3"
+                    ],
+                    "resp_fuids": [
+                        "F0NU2x1y5P36dIM7t1"
+                    ],
+                    "uid": "CPl9V6cOsU0nqcGq"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.155",
+                "ip": "192.168.1.155",
+                "port": 65110
+            },
+            "url": {
+                "original": "/b51e53c9-5eb9-43a9-bb53-dcfbe106a710",
+                "original_length": 37,
+                "path": "/b51e53c9-5eb9-43a9-bb53-dcfbe106a710"
+            },
+            "user_agent": {
+                "device": {
+                    "name": "Other"
+                },
+                "name": "Other",
+                "original": "WSDAPI",
+                "original_length": 6
+            }
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:51.550Z",
+            "data_stream": {
+                "dataset": "corelight.http",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "dest_host": "192.168.1.132:8008",
+            "destination": {
+                "address": "192.168.1.132",
+                "ip": "192.168.1.132",
+                "port": 8008
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:51.554Z",
+                "dataset": "http",
+                "id": "CGrqqc4NuQzMuOtw29",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"http\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:51.554565Z\",\"dest_host\":\"192.168.1.132:8008\",\"id.orig_h\":\"192.168.1.138\",\"id.orig_p\":62619,\"id.resp_h\":\"192.168.1.132\",\"id.resp_p\":8008,\"method\":\"GET\",\"origin\":\"package:com.google.ios.youtube\",\"request_body_len\":0,\"resp_fuids\":[\"FiTnu62Vp2V0ZzkArd\"],\"resp_mime_types\":[\"application/xml\"],\"response_body_len\":1080,\"status_code\":200,\"status_msg\":\"OK\",\"trans_depth\":1,\"ts\":\"2026-02-26T00:09:51.550758Z\",\"uid\":\"CGrqqc4NuQzMuOtw29\",\"uri\":\"/ssdp/device-desc.xml\",\"user_agent\":\"YouTubeKids/11.07.0 CFNetwork/3860.300.31 Darwin/25.2.0\",\"version\":\"1.1\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "http": {
+                "request": {
+                    "body": {
+                        "bytes": 0
+                    },
+                    "method": "GET",
+                    "origin": "package:com.google.ios.youtube"
+                },
+                "response": {
+                    "body": {
+                        "bytes": 1080
+                    },
+                    "mime_type": [
+                        "application/xml"
+                    ],
+                    "status_code": 200,
+                    "status_name": "OK"
+                },
+                "tags": [
+                    "preserve_original_event"
+                ],
+                "transaction_depth": 1,
+                "version": "1.1"
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "http"
+                }
+            },
+            "log": {
+                "id": {
+                    "resp_fuids": [
+                        "FiTnu62Vp2V0ZzkArd"
+                    ],
+                    "uid": "CGrqqc4NuQzMuOtw29"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.138",
+                "ip": "192.168.1.138",
+                "port": 62619
+            },
+            "url": {
+                "original": "/ssdp/device-desc.xml",
+                "original_length": 21,
+                "path": "/ssdp/device-desc.xml"
+            },
+            "user_agent": {
+                "device": {
+                    "name": "Other"
+                },
+                "name": "CFNetwork",
+                "original": "YouTubeKids/11.07.0CFNetwork/3860.300.31Darwin/25.2.0",
+                "original_length": 53,
+                "version": "3860.300.31"
+            }
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:58.181Z",
+            "data_stream": {
+                "dataset": "corelight.http",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "dest_host": "rlin-nas:5357",
+            "destination": {
+                "address": "192.168.1.54",
+                "ip": "192.168.1.54",
+                "port": 5357
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:58.183Z",
+                "dataset": "http",
+                "id": "CPl9V6cOsU0nqcGq",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"http_red\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:58.183484Z\",\"dest_host\":\"rlin-nas:5357\",\"id.orig_h\":\"192.168.1.155\",\"id.orig_p\":65110,\"id.resp_h\":\"192.168.1.54\",\"id.resp_p\":5357,\"method\":\"POST\",\"orig_fuids\":[\"FEbbTEOHzJWUcRAM3\"],\"orig_mime_types\":[\"application/soap+xml\"],\"post_body\":\"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><soap:Envelope xmlns:soap=\\\"http://www.w3.org/2003/05/soap-envelope\\\" xmlns:wsa=\\\"http://schemas.xmlsoap.org/ws/2004/08/addressing\\\" xmlns:lms=\\\"http://schemas.microso...\",\"request_body_len\":733,\"resp_fuids\":[\"F0NU2x1y5P36dIM7t1\"],\"resp_mime_types\":[\"application/soap+xml\"],\"response_body_len\":2212,\"status_code\":200,\"status_msg\":\"OK\",\"trans_depth\":1,\"ts\":\"2026-02-26T00:09:58.181780Z\",\"uid\":\"CPl9V6cOsU0nqcGq\",\"uri\":\"/b51e53c9-5eb9-43a9-bb53-dcfbe106a710\",\"user_agent\":\"WSDAPI\",\"version\":\"1.1\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "http": {
+                "request": {
+                    "body": {
+                        "bytes": 733,
+                        "content": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:wsa=\"http://schemas.xmlsoap.org/ws/2004/08/addressing\" xmlns:lms=\"http://schemas.microso..."
+                    },
+                    "method": "POST",
+                    "mime_type": [
+                        "application/soap+xml"
+                    ]
+                },
+                "response": {
+                    "body": {
+                        "bytes": 2212
+                    },
+                    "mime_type": [
+                        "application/soap+xml"
+                    ],
+                    "status_code": 200,
+                    "status_name": "OK"
+                },
+                "tags": [
+                    "preserve_original_event"
+                ],
+                "transaction_depth": 1,
+                "version": "1.1"
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "http_red"
+                }
+            },
+            "log": {
+                "id": {
+                    "orig_fuids": [
+                        "FEbbTEOHzJWUcRAM3"
+                    ],
+                    "resp_fuids": [
+                        "F0NU2x1y5P36dIM7t1"
+                    ],
+                    "uid": "CPl9V6cOsU0nqcGq"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.155",
+                "ip": "192.168.1.155",
+                "port": 65110
+            },
+            "url": {
+                "original": "/b51e53c9-5eb9-43a9-bb53-dcfbe106a710",
+                "original_length": 37,
+                "path": "/b51e53c9-5eb9-43a9-bb53-dcfbe106a710"
+            },
+            "user_agent": {
+                "device": {
+                    "name": "Other"
+                },
+                "name": "Other",
+                "original": "WSDAPI",
+                "original_length": 6
+            }
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:52.454Z",
+            "count": 7,
+            "data_stream": {
+                "dataset": "corelight.http",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "dest_host": "rlin-nas:5357",
+            "destination": {
+                "address": "192.168.1.54",
+                "ip": "192.168.1.54"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:14:53.609Z",
+                "dataset": "http_agg",
+                "id": "CTJvAw11X5Ajp8oDL4,CwYm7eFJ89Tew3G21,Crhjv6255JhK6yLOCf,CradOI2yYmEJ9S4pG8,CPl9V6cOsU0nqcGq,CoVsQIZu7ZGuVing9,C6Fs5u3fT2WE6S033d",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"http_agg\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:14:53.609099Z\",\"count\":7,\"dest_host\":\"rlin-nas:5357\",\"id.orig_h\":\"192.168.1.155\",\"id.resp_h\":\"192.168.1.54\",\"method\":\"POST\",\"orig_fuids\":[\"FxjSpI2I51XBZZJrsb\"],\"orig_mime_types\":[\"application/soap+xml\"],\"post_body\":\"<?xml version=\\\"1.0\\\" encoding=\\\"utf-8\\\"?><soap:Envelope xmlns:soap=\\\"http://www.w3.org/2003/05/soap-envelope\\\" xmlns:wsa=\\\"http://schemas.xmlsoap.org/ws/2004/08/addressing\\\" xmlns:lms=\\\"http://schemas.microso...\",\"request_body_len\":733,\"resp_fuids\":[\"FrD6Wj2cx1uGBNwNv6\"],\"resp_mime_types\":[\"application/soap+xml\"],\"response_body_len\":2212,\"status_code\":200,\"status_msg\":\"OK\",\"ts\":\"2026-02-26T00:09:52.454931Z\",\"ts_last\":\"2026-02-26T00:09:58.181780Z\",\"uids\":[\"CTJvAw11X5Ajp8oDL4\",\"CwYm7eFJ89Tew3G21\",\"Crhjv6255JhK6yLOCf\",\"CradOI2yYmEJ9S4pG8\",\"CPl9V6cOsU0nqcGq\",\"CoVsQIZu7ZGuVing9\",\"C6Fs5u3fT2WE6S033d\"],\"uri\":\"/b51e53c9-5eb9-43a9-bb53-dcfbe106a710\",\"user_agents\":[\"WSDAPI\"],\"versions\":[\"1.1\"]}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "http": {
+                "request": {
+                    "body": {
+                        "bytes": 733,
+                        "content": "<?xml version=\"1.0\" encoding=\"utf-8\"?><soap:Envelope xmlns:soap=\"http://www.w3.org/2003/05/soap-envelope\" xmlns:wsa=\"http://schemas.xmlsoap.org/ws/2004/08/addressing\" xmlns:lms=\"http://schemas.microso..."
+                    },
+                    "method": "POST",
+                    "mime_type": [
+                        "application/soap+xml"
+                    ]
+                },
+                "response": {
+                    "body": {
+                        "bytes": 2212
+                    },
+                    "mime_type": [
+                        "application/soap+xml"
+                    ],
+                    "status_code": 200,
+                    "status_name": "OK"
+                },
+                "tags": [
+                    "preserve_original_event"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "http_agg"
+                }
+            },
+            "log": {
+                "id": {
+                    "orig_fuids": [
+                        "FxjSpI2I51XBZZJrsb"
+                    ],
+                    "resp_fuids": [
+                        "FrD6Wj2cx1uGBNwNv6"
+                    ],
+                    "uid": "CTJvAw11X5Ajp8oDL4,CwYm7eFJ89Tew3G21,Crhjv6255JhK6yLOCf,CradOI2yYmEJ9S4pG8,CPl9V6cOsU0nqcGq,CoVsQIZu7ZGuVing9,C6Fs5u3fT2WE6S033d",
+                    "uids": "{0=CTJvAw11X5Ajp8oDL4, 1=CwYm7eFJ89Tew3G21, 2=Crhjv6255JhK6yLOCf, 3=CradOI2yYmEJ9S4pG8, 4=CPl9V6cOsU0nqcGq, 5=CoVsQIZu7ZGuVing9, 6=C6Fs5u3fT2WE6S033d}"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.155",
+                "ip": "192.168.1.155"
+            },
+            "ts_last": "2026-02-26T00:09:58.181780Z",
+            "url": {
+                "original": "/b51e53c9-5eb9-43a9-bb53-dcfbe106a710",
+                "original_length": 37,
+                "path": "/b51e53c9-5eb9-43a9-bb53-dcfbe106a710"
+            },
+            "user_agent": {
+                "device": {
+                    "name": "Other"
+                },
+                "name": "Other",
+                "original": "WSDAPI",
+                "original_length": 6
+            },
+            "user_agents": {
+                "original": [
+                    "WSDAPI"
+                ]
+            },
+            "versions": [
+                "1.1"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:55.228Z",
+            "data_stream": {
+                "dataset": "corelight.ssl",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.12",
+                "as": {
+                    "ip": "192.0.2.12",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "domain": "api.flightproxy.teams.microsoft.com",
+                "domain_length": 35,
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.12",
+                "parent_domain": "microsoft",
+                "port": 443,
+                "registered_domain": "microsoft.com",
+                "subdomain": "api.flightproxy.teams",
+                "top_level_domain": "com"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:55.354Z",
+                "dataset": "tls",
+                "id": "C99dfb4izaQ7XYIJM2",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"ssl\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:55.354205Z\",\"cert_chain_fps\":[\"11cd693c623a23031fc2bbe7ac0d478592912e0c3248924a337f72d3045e71cf\",\"ac8ea9f2874fd368a3e778b1a0b165ee898db9b9687c17edcdc76908ab58c82c\",\"ddcd1e8a20638d4aaff7201bb1d56452acd2c759f1686bdc38f73dd15732bdc2\"],\"cipher\":\"TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384\",\"curve\":\"secp384r1\",\"established\":true,\"id.orig_h\":\"192.168.1.155\",\"id.orig_p\":65095,\"id.resp_h\":\"192.0.2.12\",\"id.resp_p\":443,\"ja3\":\"77030823d0a3a6773cdeaac2c43f7d2d\",\"ja3s\":\"7912c017d6a5b5991507cf3b31e9fed5\",\"next_protocol\":\"h2\",\"resumed\":false,\"server_name\":\"api.flightproxy.teams.microsoft.com\",\"sni_matches_cert\":true,\"ssl_history\":\"CsxuknGIti\",\"ts\":\"2026-02-26T00:09:55.228107Z\",\"uid\":\"C99dfb4izaQ7XYIJM2\",\"validation_status\":\"ok\",\"version\":\"TLSv12\"}",
+                "outcome": "success",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ssl"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "C99dfb4izaQ7XYIJM2"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "sni_matches_cert": true,
+            "source": {
+                "address": "192.168.1.155",
+                "ip": "192.168.1.155",
+                "port": 65095
+            },
+            "ssl": {
+                "validation_status": "ok"
+            },
+            "ssl_history": "CsxuknGIti",
+            "tags": [
+                "preserve_original_event"
+            ],
+            "tls": {
+                "cipher": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+                "client": {
+                    "ja3": "77030823d0a3a6773cdeaac2c43f7d2d",
+                    "server_name": "api.flightproxy.teams.microsoft.com"
+                },
+                "curve": "secp384r1",
+                "established": true,
+                "next_protocol": "h2",
+                "resumed": false,
+                "server": {
+                    "cert_chain_fingerprints": [
+                        "11cd693c623a23031fc2bbe7ac0d478592912e0c3248924a337f72d3045e71cf",
+                        "ac8ea9f2874fd368a3e778b1a0b165ee898db9b9687c17edcdc76908ab58c82c",
+                        "ddcd1e8a20638d4aaff7201bb1d56452acd2c759f1686bdc38f73dd15732bdc2"
+                    ],
+                    "ja3s": "7912c017d6a5b5991507cf3b31e9fed5"
+                },
+                "version": "TLSv12"
+            }
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:59.110Z",
+            "data_stream": {
+                "dataset": "corelight.ssl",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.11",
+                "as": {
+                    "ip": "192.0.2.11",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "domain": "release.api.corelight.io",
+                "domain_length": 24,
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.11",
+                "parent_domain": "corelight",
+                "port": 443,
+                "registered_domain": "corelight.io",
+                "subdomain": "release.api",
+                "top_level_domain": "io"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:59.183Z",
+                "dataset": "tls",
+                "id": "Cpq61k1UMlQ3xYtaNf",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"ssl\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:59.183716Z\",\"cert_chain_fps\":[\"dafe76a529de1dbc9cd54e9c21033bc29407d1ab9ac0aa558459bdd96e026f86\"],\"cipher\":\"TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384\",\"client_cert_chain_fps\":[\"200b1621268b710108cbccbf3c09ebda80d950fd0d6da1651ebcbccf45ee7e47\",\"0ac0d2c0906872cc4dbf50153788a5a3758ebaaca83481b80b545ff0bde62c0a\",\"c86b9c79c08d0d370560333346215251594bb17dd3a7fa29f34334fa1708bead\"],\"curve\":\"x25519\",\"established\":true,\"id.orig_h\":\"192.168.1.9\",\"id.orig_p\":45046,\"id.resp_h\":\"192.0.2.11\",\"id.resp_p\":443,\"ja3\":\"93c7d42c0df602fb91589311534831f5\",\"ja3s\":\"567bb420d39046dbfd1f68b558d86382\",\"resumed\":false,\"server_name\":\"release.api.corelight.io\",\"sni_matches_cert\":true,\"ssl_history\":\"CsxkrnXGYIti\",\"ts\":\"2026-02-26T00:09:59.110365Z\",\"uid\":\"Cpq61k1UMlQ3xYtaNf\",\"validation_status\":\"unable to get local issuer certificate\",\"version\":\"TLSv12\"}",
+                "outcome": "success",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ssl"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "Cpq61k1UMlQ3xYtaNf"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "sni_matches_cert": true,
+            "source": {
+                "address": "192.168.1.9",
+                "ip": "192.168.1.9",
+                "port": 45046
+            },
+            "ssl": {
+                "validation_status": "unable to get local issuer certificate"
+            },
+            "ssl_history": "CsxkrnXGYIti",
+            "tags": [
+                "preserve_original_event"
+            ],
+            "tls": {
+                "cipher": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+                "client": {
+                    "cert_chain_fingerprints": [
+                        "200b1621268b710108cbccbf3c09ebda80d950fd0d6da1651ebcbccf45ee7e47",
+                        "0ac0d2c0906872cc4dbf50153788a5a3758ebaaca83481b80b545ff0bde62c0a",
+                        "c86b9c79c08d0d370560333346215251594bb17dd3a7fa29f34334fa1708bead"
+                    ],
+                    "ja3": "93c7d42c0df602fb91589311534831f5",
+                    "server_name": "release.api.corelight.io"
+                },
+                "curve": "x25519",
+                "established": true,
+                "resumed": false,
+                "server": {
+                    "cert_chain_fingerprints": [
+                        "dafe76a529de1dbc9cd54e9c21033bc29407d1ab9ac0aa558459bdd96e026f86"
+                    ],
+                    "ja3s": "567bb420d39046dbfd1f68b558d86382"
+                },
+                "version": "TLSv12"
+            }
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:59.110Z",
+            "data_stream": {
+                "dataset": "corelight.ssl",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.11",
+                "as": {
+                    "ip": "192.0.2.11",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "domain": "release.api.corelight.io",
+                "domain_length": 24,
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.11",
+                "parent_domain": "corelight",
+                "port": 443,
+                "registered_domain": "corelight.io",
+                "subdomain": "release.api",
+                "top_level_domain": "io"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:59.183Z",
+                "dataset": "tls",
+                "id": "Cpq61k1UMlQ3xYtaNf",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"ssl_red\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:59.183716Z\",\"cert_chain_fps\":[\"dafe76a529de1dbc9cd54e9c21033bc29407d1ab9ac0aa558459bdd96e026f86\"],\"cipher\":\"TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384\",\"client_cert_chain_fps\":[\"200b1621268b710108cbccbf3c09ebda80d950fd0d6da1651ebcbccf45ee7e47\",\"0ac0d2c0906872cc4dbf50153788a5a3758ebaaca83481b80b545ff0bde62c0a\",\"c86b9c79c08d0d370560333346215251594bb17dd3a7fa29f34334fa1708bead\"],\"curve\":\"x25519\",\"established\":true,\"id.orig_h\":\"192.168.1.9\",\"id.orig_p\":45046,\"id.resp_h\":\"192.0.2.11\",\"id.resp_p\":443,\"ja3\":\"93c7d42c0df602fb91589311534831f5\",\"ja3s\":\"567bb420d39046dbfd1f68b558d86382\",\"resumed\":false,\"server_name\":\"release.api.corelight.io\",\"sni_matches_cert\":true,\"ssl_history\":\"CsxkrnXGYIti\",\"ts\":\"2026-02-26T00:09:59.110365Z\",\"uid\":\"Cpq61k1UMlQ3xYtaNf\",\"validation_status\":\"unable to get local issuer certificate\",\"version\":\"TLSv12\"}",
+                "outcome": "success",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ssl_red"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "Cpq61k1UMlQ3xYtaNf"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "sni_matches_cert": true,
+            "source": {
+                "address": "192.168.1.9",
+                "ip": "192.168.1.9",
+                "port": 45046
+            },
+            "ssl": {
+                "validation_status": "unable to get local issuer certificate"
+            },
+            "ssl_history": "CsxkrnXGYIti",
+            "tags": [
+                "preserve_original_event"
+            ],
+            "tls": {
+                "cipher": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+                "client": {
+                    "cert_chain_fingerprints": [
+                        "200b1621268b710108cbccbf3c09ebda80d950fd0d6da1651ebcbccf45ee7e47",
+                        "0ac0d2c0906872cc4dbf50153788a5a3758ebaaca83481b80b545ff0bde62c0a",
+                        "c86b9c79c08d0d370560333346215251594bb17dd3a7fa29f34334fa1708bead"
+                    ],
+                    "ja3": "93c7d42c0df602fb91589311534831f5",
+                    "server_name": "release.api.corelight.io"
+                },
+                "curve": "x25519",
+                "established": true,
+                "resumed": false,
+                "server": {
+                    "cert_chain_fingerprints": [
+                        "dafe76a529de1dbc9cd54e9c21033bc29407d1ab9ac0aa558459bdd96e026f86"
+                    ],
+                    "ja3s": "567bb420d39046dbfd1f68b558d86382"
+                },
+                "version": "TLSv12"
+            }
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:42.326Z",
+            "count": 20,
+            "data_stream": {
+                "dataset": "corelight.ssl",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.10",
+                "as": {
+                    "ip": "192.0.2.10",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "domain": "disc801.prod.do.dsp.mp.microsoft.com",
+                "domain_length": 36,
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.10",
+                "parent_domain": "microsoft",
+                "registered_domain": "microsoft.com",
+                "subdomain": "disc801.prod.do.dsp.mp",
+                "top_level_domain": "com"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2026-02-26T00:09:44.217Z",
+                "dataset": "tls_agg",
+                "id": "C8Aqd223r8gzK1X0vc,CWFR9zK56aecDI3Xe,CnrwGg2Mn3MxAJSrSa,CcncIm15llF5GTVFe3,Ckj46a120Yqfo7kWx5,CF5cmj2xdStAihb3Ak,CQyLfm4IBg0SSl7k74,C6ymnF3ZYvBGhR9WM8,CTg9Ov1J8r3bH9TW6b,CjVGdqpLw4OkfBWn1,C4bWLN2ltqc4r1MDPg,CqyXAy4yl65uIR4jSa,C7VcAY1hQtrOmQOw9g,CEYbqp2idKVStVIoS2,CpvNzWVlOwnv0k9Ta,CFVxmA3CddjHwvFK7d,CewWvh2dg8Y33Vxe4k,Cw2D8w36GZMYvJHYrh,CJ4ve44pY3iieh4UZg,CTeAFu2rUnPif3Grlk",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"ssl_agg\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:44.217684Z\",\"cert_chain_fps\":[\"2d618af362d7912c261d339804825e890d11ba86ed66e8250ff046269f8b7b79\",\"ac8ea9f2874fd368a3e778b1a0b165ee898db9b9687c17edcdc76908ab58c82c\",\"ddcd1e8a20638d4aaff7201bb1d56452acd2c759f1686bdc38f73dd15732bdc2\"],\"cipher\":\"TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384\",\"count\":20,\"curve\":\"secp256r1\",\"established\":true,\"id.orig_h\":\"192.168.1.155\",\"id.resp_h\":\"192.0.2.10\",\"ja3\":\"091f51a7a1c3a4504a224cc081ce9cee\",\"ja3s\":\"35af4c8cd9495354f7d701ce8ad7fd2d\",\"next_protocol\":\"http/1.1\",\"resumeds\":[false],\"server_name\":\"disc801.prod.do.dsp.mp.microsoft.com\",\"sni_matches_certs\":[true],\"ssl_history\":\"CsxuknGIti\",\"ts\":\"2026-02-26T00:09:42.326586Z\",\"ts_last\":\"2026-02-26T00:09:43.034373Z\",\"uids\":[\"C8Aqd223r8gzK1X0vc\",\"CWFR9zK56aecDI3Xe\",\"CnrwGg2Mn3MxAJSrSa\",\"CcncIm15llF5GTVFe3\",\"Ckj46a120Yqfo7kWx5\",\"CF5cmj2xdStAihb3Ak\",\"CQyLfm4IBg0SSl7k74\",\"C6ymnF3ZYvBGhR9WM8\",\"CTg9Ov1J8r3bH9TW6b\",\"CjVGdqpLw4OkfBWn1\",\"C4bWLN2ltqc4r1MDPg\",\"CqyXAy4yl65uIR4jSa\",\"C7VcAY1hQtrOmQOw9g\",\"CEYbqp2idKVStVIoS2\",\"CpvNzWVlOwnv0k9Ta\",\"CFVxmA3CddjHwvFK7d\",\"CewWvh2dg8Y33Vxe4k\",\"Cw2D8w36GZMYvJHYrh\",\"CJ4ve44pY3iieh4UZg\",\"CTeAFu2rUnPif3Grlk\"],\"validation_status\":\"ok\",\"version\":\"TLSv12\"}",
+                "outcome": "success",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ssl_agg"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "C8Aqd223r8gzK1X0vc,CWFR9zK56aecDI3Xe,CnrwGg2Mn3MxAJSrSa,CcncIm15llF5GTVFe3,Ckj46a120Yqfo7kWx5,CF5cmj2xdStAihb3Ak,CQyLfm4IBg0SSl7k74,C6ymnF3ZYvBGhR9WM8,CTg9Ov1J8r3bH9TW6b,CjVGdqpLw4OkfBWn1,C4bWLN2ltqc4r1MDPg,CqyXAy4yl65uIR4jSa,C7VcAY1hQtrOmQOw9g,CEYbqp2idKVStVIoS2,CpvNzWVlOwnv0k9Ta,CFVxmA3CddjHwvFK7d,CewWvh2dg8Y33Vxe4k,Cw2D8w36GZMYvJHYrh,CJ4ve44pY3iieh4UZg,CTeAFu2rUnPif3Grlk",
+                    "uids": "{0=C8Aqd223r8gzK1X0vc, 1=CWFR9zK56aecDI3Xe, 2=CnrwGg2Mn3MxAJSrSa, 3=CcncIm15llF5GTVFe3, 4=Ckj46a120Yqfo7kWx5, 5=CF5cmj2xdStAihb3Ak, 6=CQyLfm4IBg0SSl7k74, 7=C6ymnF3ZYvBGhR9WM8, 8=CTg9Ov1J8r3bH9TW6b, 9=CjVGdqpLw4OkfBWn1, 10=C4bWLN2ltqc4r1MDPg, 11=CqyXAy4yl65uIR4jSa, 12=C7VcAY1hQtrOmQOw9g, 13=CEYbqp2idKVStVIoS2, 14=CpvNzWVlOwnv0k9Ta, 15=CFVxmA3CddjHwvFK7d, 16=CewWvh2dg8Y33Vxe4k, 17=Cw2D8w36GZMYvJHYrh, 18=CJ4ve44pY3iieh4UZg, 19=CTeAFu2rUnPif3Grlk}"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "resumeds": [
+                false
+            ],
+            "sni_matches_certs": [
+                true
+            ],
+            "source": {
+                "address": "192.168.1.155",
+                "ip": "192.168.1.155"
+            },
+            "ssl": {
+                "validation_status": "ok"
+            },
+            "ssl_history": "CsxuknGIti",
+            "tags": [
+                "preserve_original_event"
+            ],
+            "tls": {
+                "cipher": "TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384",
+                "client": {
+                    "ja3": "091f51a7a1c3a4504a224cc081ce9cee",
+                    "server_name": "disc801.prod.do.dsp.mp.microsoft.com"
+                },
+                "curve": "secp256r1",
+                "established": true,
+                "next_protocol": "http/1.1",
+                "server": {
+                    "cert_chain_fingerprints": [
+                        "2d618af362d7912c261d339804825e890d11ba86ed66e8250ff046269f8b7b79",
+                        "ac8ea9f2874fd368a3e778b1a0b165ee898db9b9687c17edcdc76908ab58c82c",
+                        "ddcd1e8a20638d4aaff7201bb1d56452acd2c759f1686bdc38f73dd15732bdc2"
+                    ],
+                    "ja3s": "35af4c8cd9495354f7d701ce8ad7fd2d"
+                },
+                "version": "TLSv12"
+            },
+            "ts_last": "2026-02-26T00:09:43.034373Z"
+        },
+        {
+            "@timestamp": "2024-12-02T06:35:17.456Z",
+            "data_len_req": 65536,
+            "data_offset_req": 0,
+            "data_stream": {
+                "dataset": "corelight.smb",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.168.77.137",
+                "ip": "192.168.77.137",
+                "port": 445
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2024-12-02T06:35:17.482Z",
+                "dataset": "smb_files",
+                "id": "CyeL3EQIxXqZ89sMg",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"smb_files\",\"_system_name\":\"sacramento\",\"_write_ts\":\"2024-12-02T06:35:17.482870Z\",\"ts\":\"2024-12-02T06:35:17.456160Z\",\"uid\":\"CyeL3EQIxXqZ89sMg\",\"id.orig_h\":\"192.168.77.128\",\"id.orig_p\":49972,\"id.resp_h\":\"192.168.77.137\",\"id.resp_p\":445,\"fuid\":\"F5hBSB2Z6Czopq3zIf\",\"action\":\"SMB::FILE_WRITE\",\"path\":\"\\\\\\\\192.168.77.137\\\\ADMIN$\",\"name\":\"RobbinHood_1.exe\",\"size\":0,\"times.modified\":\"2019-06-03T17:49:17.247624Z\",\"times.accessed\":\"2019-06-03T17:49:17.247624Z\",\"times.created\":\"2019-06-03T17:49:17.247624Z\",\"times.changed\":\"2019-06-03T17:49:17.247624Z\",\"data_offset_req\":0,\"data_len_req\":65536}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "file": {
+                "accessed_non_formatted_date": "2019-06-03T17:49:17.247624Z",
+                "created": "2019-06-03T17:49:17.247Z",
+                "created_non_formatted_date": "2019-06-03T17:49:17.247624Z",
+                "ctime": "2019-06-03T17:49:17.247Z",
+                "ctime_non_formatted_date": "2019-06-03T17:49:17.247624Z",
+                "mtime": "2019-06-03T17:49:17.247Z",
+                "mtime_non_formatted_date": "2019-06-03T17:49:17.247624Z",
+                "name": "RobbinHood_1.exe",
+                "path": "\\\\192.168.77.137\\ADMIN$",
+                "size": 0
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "smb_files"
+                }
+            },
+            "log": {
+                "id": {
+                    "fuid": "F5hBSB2Z6Czopq3zIf",
+                    "uid": "CyeL3EQIxXqZ89sMg"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "sacramento",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "smb": {
+                "action": "SMB::FILE_WRITE"
+            },
+            "source": {
+                "address": "192.168.77.128",
+                "ip": "192.168.77.128",
+                "port": 49972
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "times": {}
+        },
+        {
+            "@timestamp": "2024-12-02T06:13:35.699Z",
+            "data_len_req": 1716,
+            "data_offset_req": 0,
+            "data_stream": {
+                "dataset": "corelight.smb",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.168.200.200",
+                "ip": "192.168.200.200",
+                "port": 445
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2024-12-02T06:13:35.715Z",
+                "dataset": "smb_files",
+                "id": "CUoEOW36Jktpj58Gh1",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"smb_files\",\"_system_name\":\"sacramento\",\"_write_ts\":\"2024-12-02T06:13:35.715206Z\",\"ts\":\"2024-12-02T06:13:35.699323Z\",\"uid\":\"CUoEOW36Jktpj58Gh1\",\"id.orig_h\":\"192.168.100.10\",\"id.orig_p\":57728,\"id.resp_h\":\"192.168.200.200\",\"id.resp_p\":445,\"fuid\":\"Fwkwcf4l5r6WQNpSIb\",\"action\":\"SMB::FILE_WRITE\",\"name\":\"Backups\\\\JBw1fC8JE.README.txt\",\"size\":0,\"times.modified\":\"2024-03-27T14:59:19.701335Z\",\"times.accessed\":\"2024-03-27T14:59:19.701335Z\",\"times.created\":\"2024-03-27T14:59:19.701335Z\",\"times.changed\":\"2024-03-27T14:59:19.701335Z\",\"data_offset_req\":0,\"data_len_req\":1716}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "file": {
+                "accessed_non_formatted_date": "2024-03-27T14:59:19.701335Z",
+                "created": "2024-03-27T14:59:19.701Z",
+                "created_non_formatted_date": "2024-03-27T14:59:19.701335Z",
+                "ctime": "2024-03-27T14:59:19.701Z",
+                "ctime_non_formatted_date": "2024-03-27T14:59:19.701335Z",
+                "mtime": "2024-03-27T14:59:19.701Z",
+                "mtime_non_formatted_date": "2024-03-27T14:59:19.701335Z",
+                "name": "Backups\\JBw1fC8JE.README.txt",
+                "size": 0
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "smb_files"
+                }
+            },
+            "log": {
+                "id": {
+                    "fuid": "Fwkwcf4l5r6WQNpSIb",
+                    "uid": "CUoEOW36Jktpj58Gh1"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "sacramento",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "smb": {
+                "action": "SMB::FILE_WRITE"
+            },
+            "source": {
+                "address": "192.168.100.10",
+                "ip": "192.168.100.10",
+                "port": 57728
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "times": {}
+        },
+        {
+            "@timestamp": "2024-12-02T06:26:34.217Z",
+            "data_stream": {
+                "dataset": "corelight.smb",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "10.4.30.5",
+                "ip": "10.4.30.5",
+                "port": 445
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2024-12-02T06:26:34.219Z",
+                "dataset": "smb_mapping",
+                "id": "CZ073h204KO4O0osq5",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"smb_mapping\",\"_system_name\":\"sacramento\",\"_write_ts\":\"2024-12-02T06:26:34.219549Z\",\"ts\":\"2024-12-02T06:26:34.217897Z\",\"uid\":\"CZ073h204KO4O0osq5\",\"id.orig_h\":\"10.4.30.101\",\"id.orig_p\":49453,\"id.resp_h\":\"10.4.30.5\",\"id.resp_p\":445,\"path\":\"\\\\\\\\10.4.30.5\\\\C$\",\"service\":\"A:\",\"native_file_system\":\"NTFS\",\"share_type\":\"DISK\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "file": {
+                "path": "\\\\10.4.30.5\\C$"
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "smb_mapping"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CZ073h204KO4O0osq5"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "sacramento",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "smb": {
+                "native_file_system": "NTFS",
+                "path": "\\\\10.4.30.5\\C$",
+                "service": "A:",
+                "share_type": "DISK"
+            },
+            "source": {
+                "address": "10.4.30.101",
+                "ip": "10.4.30.101",
+                "port": 49453
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2024-12-02T06:26:49.954Z",
+            "data_stream": {
+                "dataset": "corelight.smb",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "10.4.30.5",
+                "ip": "10.4.30.5",
+                "port": 445
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2024-12-02T06:26:49.954Z",
+                "dataset": "smb_mapping",
+                "id": "CRXEQ912YkH2rhsLSi",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"smb_mapping\",\"_system_name\":\"sacramento\",\"_write_ts\":\"2024-12-02T06:26:49.954831Z\",\"ts\":\"2024-12-02T06:26:49.954166Z\",\"uid\":\"CRXEQ912YkH2rhsLSi\",\"id.orig_h\":\"10.4.30.101\",\"id.orig_p\":49455,\"id.resp_h\":\"10.4.30.5\",\"id.resp_p\":445,\"path\":\"\\\\\\\\10.4.30.5\\\\IPC$\",\"service\":\"IPC\",\"share_type\":\"PIPE\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "file": {
+                "path": "\\\\10.4.30.5\\IPC$"
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "smb_mapping"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CRXEQ912YkH2rhsLSi"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "sacramento",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "smb": {
+                "path": "\\\\10.4.30.5\\IPC$",
+                "service": "IPC",
+                "share_type": "PIPE"
+            },
+            "source": {
+                "address": "10.4.30.101",
+                "ip": "10.4.30.101",
+                "port": 49455
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-27T16:15:03.215Z",
+            "corelight": {
+                "destination": {
+                    "ip": [
+                        "172.16.10.8"
+                    ]
+                },
+                "source": {
+                    "ip": [
+                        "192.0.2.19"
+                    ]
+                }
+            },
+            "data_stream": {
+                "dataset": "corelight.files",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": [
+                    "172.16.10.8"
+                ],
+                "ip": [
+                    "172.16.10.8"
+                ],
+                "port": 25
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "file"
+                ],
+                "created": "2026-02-27T16:15:03.215Z",
+                "dataset": "files",
+                "duration": 694036,
+                "id": "FnahnA3q6RAxh2kql2",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"files\",\"_system_name\":\"sensor.violetbears.cyberlab.trycorelight.com\",\"_write_ts\":\"2026-02-27T16:15:03.215783Z\",\"analyzers\":[\"SHA1\",\"MD5\",\"EXTRACT\",\"DATA_EVENT\",\"SHA256\"],\"conn_uids\":[\"CiqWbG2jc9SM1gZ9u6\"],\"depth\":3,\"duration\":0.0006940364837646484,\"extracted\":\"2026-02-27/3ce3679b27921671e16c71a56696be547b5d8e3a\",\"filename\":\"AWS IAM Configuration.rdp\",\"fuid\":\"FnahnA3q6RAxh2kql2\",\"id.orig_h\":\"192.0.2.19\",\"id.orig_l2_addr\":\"06:99:0d:8e:81:27\",\"id.orig_l2_vendor\":\"unknown - Locally Administered MAC\",\"id.orig_p\":48402,\"id.resp_h\":\"172.16.10.8\",\"id.resp_l2_addr\":\"06:8a:07:43:a6:0f\",\"id.resp_l2_vendor\":\"unknown - Locally Administered MAC\",\"id.resp_p\":25,\"is_orig\":true,\"local_orig\":false,\"md5\":\"40f957b756096fa6b80f95334ba92034\",\"mime_type\":\"application/x-rdp\",\"missing_bytes\":0,\"orig_l2_addr\":\"06:99:0d:8e:81:27\",\"orig_l2_vendor\":\"unknown - Locally Administered MAC\",\"overflow_bytes\":0,\"resp_l2_addr\":\"06:8a:07:43:a6:0f\",\"resp_l2_vendor\":\"unknown - Locally Administered MAC\",\"rx_hosts\":[\"172.16.10.8\"],\"seen_bytes\":14960,\"sha1\":\"3ce3679b27921671e16c71a56696be547b5d8e3a\",\"sha256\":\"280fbf353fdffefc5a0af40c706377142fff718c7b87bc8b0daab10849f388d0\",\"source\":\"SMTP\",\"timedout\":false,\"ts\":\"2026-02-27T16:15:03.215089Z\",\"tx_hosts\":[\"192.0.2.19\"],\"uid\":\"CiqWbG2jc9SM1gZ9u6\"}",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "analyzers": [
+                    "SHA1",
+                    "MD5",
+                    "EXTRACT",
+                    "DATA_EVENT",
+                    "SHA256"
+                ],
+                "depth": 3,
+                "duration": 6.940364837646484E-4,
+                "extracted": "2026-02-27/3ce3679b27921671e16c71a56696be547b5d8e3a",
+                "hash": {
+                    "md5": "40f957b756096fa6b80f95334ba92034",
+                    "sha1": "3ce3679b27921671e16c71a56696be547b5d8e3a",
+                    "sha256": "280fbf353fdffefc5a0af40c706377142fff718c7b87bc8b0daab10849f388d0"
+                },
+                "is_orig": true,
+                "local_orig": false,
+                "mime_type": "application/x-rdp",
+                "missing_bytes": 0,
+                "name": "AWS IAM Configuration.rdp",
+                "overflow_bytes": 0,
+                "seen_bytes": 14960,
+                "timedout": false
+            },
+            "files": {
+                "rx_hosts": [
+                    "172.16.10.8"
+                ],
+                "tx_hosts": [
+                    "192.0.2.19"
+                ]
+            },
+            "id.orig_l2_addr": "06:99:0d:8e:81:27",
+            "id.orig_l2_vendor": "unknown - Locally Administered MAC",
+            "id.resp_l2_addr": "06:8a:07:43:a6:0f",
+            "id.resp_l2_vendor": "unknown - Locally Administered MAC",
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "files",
+                    "event_sub_type": "files"
+                }
+            },
+            "log": {
+                "id": {
+                    "conn_uids": [
+                        "CiqWbG2jc9SM1gZ9u6"
+                    ],
+                    "fuid": "FnahnA3q6RAxh2kql2",
+                    "uid": "CiqWbG2jc9SM1gZ9u6"
+                }
+            },
+            "network": {
+                "protocol": "SMTP"
+            },
+            "observer": {
+                "hostname": "sensor.violetbears.cyberlab.trycorelight.com",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "orig_l2_addr": "06:99:0d:8e:81:27",
+            "orig_l2_vendor": "unknown - Locally Administered MAC",
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "resp_l2_addr": "06:8a:07:43:a6:0f",
+            "resp_l2_vendor": "unknown - Locally Administered MAC",
+            "source": {
+                "address": [
+                    "192.0.2.19"
+                ],
+                "as": {
+                    "ip": "192.0.2.19",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": [
+                    "192.0.2.19"
+                ],
+                "port": 48402
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-27T21:20:13.694Z",
+            "corelight": {
+                "destination": {
+                    "ip": [
+                        "192.0.2.18"
+                    ]
+                },
+                "source": {
+                    "ip": [
+                        "192.0.2.20"
+                    ]
+                }
+            },
+            "data_stream": {
+                "dataset": "corelight.files",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": [
+                    "192.0.2.18"
+                ],
+                "as": {
+                    "ip": "192.0.2.18",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": [
+                    "192.0.2.18"
+                ],
+                "port": 80
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "file"
+                ],
+                "created": "2026-02-27T21:20:13.694Z",
+                "dataset": "files",
+                "duration": 0,
+                "id": "FjekDw1uCUbnhuA0h3",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"files\",\"_system_name\":\"sensor.violetbears.cyberlab.trycorelight.com\",\"_write_ts\":\"2026-02-27T21:20:13.694616Z\",\"analyzers\":[\"SHA1\",\"MD5\",\"DATA_EVENT\",\"SHA256\"],\"conn_uids\":[\"Ch6LwL1mrOykkX6fAg\"],\"depth\":0,\"duration\":0.0,\"fuid\":\"FjekDw1uCUbnhuA0h3\",\"id.orig_h\":\"192.0.2.18\",\"id.orig_l2_addr\":\"64:9e:f3:be:db:66\",\"id.orig_l2_vendor\":\"Cisco Systems, Inc\",\"id.orig_p\":42452,\"id.resp_h\":\"192.0.2.20\",\"id.resp_l2_addr\":\"00:16:3c:f1:fd:6d\",\"id.resp_l2_vendor\":\"Rebox B.V.\",\"id.resp_p\":80,\"is_orig\":false,\"local_orig\":false,\"md5\":\"112dedb4a4ef2d760fc6d8428e303789\",\"mime_type\":\"text/html\",\"missing_bytes\":0,\"orig_l2_addr\":\"64:9e:f3:be:db:66\",\"orig_l2_vendor\":\"Cisco Systems, Inc\",\"overflow_bytes\":0,\"resp_l2_addr\":\"00:16:3c:f1:fd:6d\",\"resp_l2_vendor\":\"Rebox B.V.\",\"rx_hosts\":[\"192.0.2.18\"],\"seen_bytes\":51,\"sha1\":\"18b182056b32f6cdb1e7ef2abcad7c7ab62e609e\",\"sha256\":\"bd2e250a5880c4182b4a06c09d7172a72849b93fe976ef9e783f304f03de85ff\",\"source\":\"HTTP\",\"timedout\":false,\"total_bytes\":51,\"ts\":\"2026-02-27T21:20:13.694616Z\",\"tx_hosts\":[\"192.0.2.20\"],\"uid\":\"Ch6LwL1mrOykkX6fAg\"}",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "analyzers": [
+                    "SHA1",
+                    "MD5",
+                    "DATA_EVENT",
+                    "SHA256"
+                ],
+                "depth": 0,
+                "duration": 0.0,
+                "hash": {
+                    "md5": "112dedb4a4ef2d760fc6d8428e303789",
+                    "sha1": "18b182056b32f6cdb1e7ef2abcad7c7ab62e609e",
+                    "sha256": "bd2e250a5880c4182b4a06c09d7172a72849b93fe976ef9e783f304f03de85ff"
+                },
+                "is_orig": false,
+                "local_orig": false,
+                "mime_type": "text/html",
+                "missing_bytes": 0,
+                "overflow_bytes": 0,
+                "seen_bytes": 51,
+                "size": 51,
+                "timedout": false
+            },
+            "files": {
+                "rx_hosts": [
+                    "192.0.2.18"
+                ],
+                "tx_hosts": [
+                    "192.0.2.20"
+                ]
+            },
+            "id.orig_l2_addr": "64:9e:f3:be:db:66",
+            "id.orig_l2_vendor": "Cisco Systems, Inc",
+            "id.resp_l2_addr": "00:16:3c:f1:fd:6d",
+            "id.resp_l2_vendor": "Rebox B.V.",
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "files",
+                    "event_sub_type": "files"
+                }
+            },
+            "log": {
+                "id": {
+                    "conn_uids": [
+                        "Ch6LwL1mrOykkX6fAg"
+                    ],
+                    "fuid": "FjekDw1uCUbnhuA0h3",
+                    "uid": "Ch6LwL1mrOykkX6fAg"
+                }
+            },
+            "network": {
+                "protocol": "HTTP"
+            },
+            "observer": {
+                "hostname": "sensor.violetbears.cyberlab.trycorelight.com",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "orig_l2_addr": "64:9e:f3:be:db:66",
+            "orig_l2_vendor": "Cisco Systems, Inc",
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "resp_l2_addr": "00:16:3c:f1:fd:6d",
+            "resp_l2_vendor": "Rebox B.V.",
+            "source": {
+                "address": [
+                    "192.0.2.20"
+                ],
+                "as": {
+                    "ip": "192.0.2.20",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": [
+                    "192.0.2.20"
+                ],
+                "port": 42452
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T12:53:42.787Z",
+            "count": 1,
+            "data_stream": {
+                "dataset": "corelight.files",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.8",
+                "as": {
+                    "ip": "192.0.2.8",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.8"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "file"
+                ],
+                "created": "2026-02-26T12:58:44.586Z",
+                "dataset": "files_agg",
+                "duration": 0,
+                "id": "F97TH23mr5ampJ1tJ6",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"files_agg\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T12:58:44.586366Z\",\"analyzers\":[\"MD5\",\"DATA_EVENT\",\"SHA256\",\"SHA1\"],\"count\":1,\"duration\":0.0,\"fuid\":\"F97TH23mr5ampJ1tJ6\",\"id.orig_h\":\"192.168.1.123\",\"id.resp_h\":\"192.0.2.8\",\"is_orig\":false,\"local_orig\":false,\"md5\":\"c824cb5c847d0e4ebb84bdf86b2d0c9c\",\"mime_types\":[\"text/html\"],\"missing_bytes\":0,\"overflow_bytes\":0,\"seen_bytes\":67,\"sha1\":\"1b89cfd0e58890c37a57909aa583c3ef45d20415\",\"sha256\":\"3be9027ea2e24d93d48444fecfbb7904f1451f9a0e872832d618eb69c0cb2af3\",\"source\":\"HTTP\",\"timedouts\":[false],\"total_bytes\":67,\"ts\":\"2026-02-26T12:53:42.787686Z\",\"ts_last\":\"2026-02-26T12:53:42.787686Z\",\"uids\":[\"Cw16mE4xbe4lXuF0A5\"]}",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "analyzers": [
+                    "MD5",
+                    "DATA_EVENT",
+                    "SHA256",
+                    "SHA1"
+                ],
+                "duration": 0.0,
+                "hash": {
+                    "md5": "c824cb5c847d0e4ebb84bdf86b2d0c9c",
+                    "sha1": "1b89cfd0e58890c37a57909aa583c3ef45d20415",
+                    "sha256": "3be9027ea2e24d93d48444fecfbb7904f1451f9a0e872832d618eb69c0cb2af3"
+                },
+                "is_orig": false,
+                "local_orig": false,
+                "mime_type": "text/html",
+                "mime_types": [
+                    "text/html"
+                ],
+                "missing_bytes": 0,
+                "overflow_bytes": 0,
+                "seen_bytes": 67,
+                "size": 67
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "files",
+                    "event_sub_type": "files_agg"
+                }
+            },
+            "log": {
+                "id": {
+                    "fuid": "F97TH23mr5ampJ1tJ6",
+                    "uid": "Cw16mE4xbe4lXuF0A5",
+                    "uids": "{0=Cw16mE4xbe4lXuF0A5}"
+                }
+            },
+            "network": {
+                "protocol": "HTTP"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.123",
+                "ip": "192.168.1.123"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "timedouts": [
+                false
+            ],
+            "ts_last": "2026-02-26T12:53:42.787686Z"
+        },
+        {
+            "@timestamp": "2026-02-26T12:53:37.408Z",
+            "count": 1,
+            "data_stream": {
+                "dataset": "corelight.files",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.168.1.164",
+                "ip": "192.168.1.164"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "file"
+                ],
+                "created": "2026-02-26T12:58:38.586Z",
+                "dataset": "files_agg",
+                "duration": 6407022,
+                "id": "FL3sPj2AoxrYl4ItA5",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"files_agg\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T12:58:38.586617Z\",\"analyzers\":[\"MD5\",\"SHA1\",\"DATA_EVENT\",\"SHA256\"],\"count\":1,\"duration\":0.006407022476196289,\"fuid\":\"FL3sPj2AoxrYl4ItA5\",\"id.orig_h\":\"192.168.1.137\",\"id.resp_h\":\"192.168.1.164\",\"is_orig\":false,\"local_orig\":true,\"md5\":\"f2659cea41575968fbdd35195e4b0ea6\",\"mime_types\":[\"text/json\"],\"missing_bytes\":0,\"overflow_bytes\":0,\"seen_bytes\":1599,\"sha1\":\"384f603dd28caaeec0cc860676c2277ed22ba3cd\",\"sha256\":\"a2bb1b990f53de0a964788a4587d26d66f34521788a9a40c18f7936ddcad3915\",\"source\":\"HTTP\",\"timedouts\":[false],\"ts\":\"2026-02-26T12:53:37.408973Z\",\"ts_last\":\"2026-02-26T12:53:37.408973Z\",\"uids\":[\"CaYvCfIGXVCvW4MF6\"]}",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "analyzers": [
+                    "MD5",
+                    "SHA1",
+                    "DATA_EVENT",
+                    "SHA256"
+                ],
+                "duration": 0.006407022476196289,
+                "hash": {
+                    "md5": "f2659cea41575968fbdd35195e4b0ea6",
+                    "sha1": "384f603dd28caaeec0cc860676c2277ed22ba3cd",
+                    "sha256": "a2bb1b990f53de0a964788a4587d26d66f34521788a9a40c18f7936ddcad3915"
+                },
+                "is_orig": false,
+                "local_orig": true,
+                "mime_type": "text/json",
+                "mime_types": [
+                    "text/json"
+                ],
+                "missing_bytes": 0,
+                "overflow_bytes": 0,
+                "seen_bytes": 1599
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "files",
+                    "event_sub_type": "files_agg"
+                }
+            },
+            "log": {
+                "id": {
+                    "fuid": "FL3sPj2AoxrYl4ItA5",
+                    "uid": "CaYvCfIGXVCvW4MF6",
+                    "uids": "{0=CaYvCfIGXVCvW4MF6}"
+                }
+            },
+            "network": {
+                "protocol": "HTTP"
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.168.1.137",
+                "ip": "192.168.1.137"
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "timedouts": [
+                false
+            ],
+            "ts_last": "2026-02-26T12:53:37.408973Z"
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:54.524Z",
+            "basic_constraints": {},
+            "certificate": {},
+            "data_stream": {
+                "dataset": "corelight.x509",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "file"
+                ],
+                "created": "2026-02-26T00:09:54.524Z",
+                "dataset": "x509",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"x509\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:54.524351Z\",\"basic_constraints.ca\":false,\"certificate.exponent\":\"65537\",\"certificate.issuer\":\"CN=Amazon RSA 2048 M01,O=Amazon,C=US\",\"certificate.key_alg\":\"rsaEncryption\",\"certificate.key_length\":2048,\"certificate.key_type\":\"rsa\",\"certificate.not_valid_after\":\"2026-11-05T23:59:59.000000Z\",\"certificate.not_valid_before\":\"2025-10-08T00:00:00.000000Z\",\"certificate.serial\":\"0D6AACAE9F680B8F075673D4ECAE85A2\",\"certificate.sig_alg\":\"sha256WithRSAEncryption\",\"certificate.subject\":\"CN=*.blockboardtech.com\",\"certificate.version\":3,\"client_cert\":false,\"fingerprint\":\"06acb5fd60850e0afbd6c17220e9f44a226ee68f4ea271a98b477597041cda57\",\"host_cert\":true,\"san.dns\":[\"*.blockboardtech.com\"],\"ts\":\"2026-02-26T00:09:54.524351Z\"}",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "hash": {
+                    "sha256": "06acb5fd60850e0afbd6c17220e9f44a226ee68f4ea271a98b477597041cda57"
+                },
+                "x509": {
+                    "certificate": {
+                        "basic_constraints": {
+                            "ca": false
+                        },
+                        "exponent": "65537"
+                    },
+                    "client_cert": false,
+                    "host_cert": true,
+                    "issuer": {
+                        "distinguished_name": "CN=Amazon RSA 2048 M01,O=Amazon,C=US"
+                    },
+                    "not_after": "2026-11-05T23:59:59.000Z",
+                    "not_before": "2025-10-08T00:00:00.000Z",
+                    "public_key_algorithm": "rsaEncryption",
+                    "public_key_exponent": 65537,
+                    "public_key_size": 2048,
+                    "public_key_type": "rsa",
+                    "san_dns": [
+                        "*.blockboardtech.com"
+                    ],
+                    "serial_number": "0D6AACAE9F680B8F075673D4ECAE85A2",
+                    "signature_algorithm": "sha256WithRSAEncryption",
+                    "subject": {
+                        "distinguished_name": "CN=*.blockboardtech.com",
+                        "version_number": 3
+                    }
+                }
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "files",
+                    "event_sub_type": "x509"
+                }
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "san": {},
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:03:54.525Z",
+            "basic_constraints": {},
+            "certificate": {},
+            "data_stream": {
+                "dataset": "corelight.x509",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "file"
+                ],
+                "created": "2026-02-26T00:03:54.525Z",
+                "dataset": "x509",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"x509\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:03:54.525285Z\",\"basic_constraints.ca\":false,\"certificate.curve\":\"secp384r1\",\"certificate.issuer\":\"CN=Microsoft ECC Update Secure Server CA 2.1,O=Microsoft Corporation,L=Redmond,ST=Washington,C=US\",\"certificate.key_alg\":\"id-ecPublicKey\",\"certificate.key_length\":384,\"certificate.key_type\":\"ecdsa\",\"certificate.not_valid_after\":\"2026-08-28T18:00:23.000000Z\",\"certificate.not_valid_before\":\"2025-08-28T18:00:23.000000Z\",\"certificate.serial\":\"33000000B34CEC4169B1568AF00000000000B3\",\"certificate.sig_alg\":\"ecdsa-with-SHA384\",\"certificate.subject\":\"CN=slscr.update.microsoft.com,OU=DSP,O=Microsoft,L=Redmond,ST=WA,C=US\",\"certificate.version\":3,\"client_cert\":false,\"fingerprint\":\"ec4374f9edc27bb622baf10bd7440dd3fe441a4cf6cb18081f9d99397499680b\",\"host_cert\":true,\"san.dns\":[\"slscr.update.microsoft.com\",\"*.slscr.update.microsoft.com\",\"*.backend.slscr.update.microsoft.com\"],\"ts\":\"2026-02-26T00:03:54.525285Z\"}",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "hash": {
+                    "sha256": "ec4374f9edc27bb622baf10bd7440dd3fe441a4cf6cb18081f9d99397499680b"
+                },
+                "x509": {
+                    "certificate": {
+                        "basic_constraints": {
+                            "ca": false
+                        }
+                    },
+                    "client_cert": false,
+                    "host_cert": true,
+                    "issuer": {
+                        "distinguished_name": "CN=Microsoft ECC Update Secure Server CA 2.1,O=Microsoft Corporation,L=Redmond,ST=Washington,C=US"
+                    },
+                    "not_after": "2026-08-28T18:00:23.000Z",
+                    "not_before": "2025-08-28T18:00:23.000Z",
+                    "public_key_algorithm": "id-ecPublicKey",
+                    "public_key_curve": "secp384r1",
+                    "public_key_size": 384,
+                    "public_key_type": "ecdsa",
+                    "san_dns": [
+                        "slscr.update.microsoft.com",
+                        "*.slscr.update.microsoft.com",
+                        "*.backend.slscr.update.microsoft.com"
+                    ],
+                    "serial_number": "33000000B34CEC4169B1568AF00000000000B3",
+                    "signature_algorithm": "ecdsa-with-SHA384",
+                    "subject": {
+                        "distinguished_name": "CN=slscr.update.microsoft.com,OU=DSP,O=Microsoft,L=Redmond,ST=WA,C=US",
+                        "version_number": 3
+                    }
+                }
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "files",
+                    "event_sub_type": "x509"
+                }
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "san": {},
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:54.524Z",
+            "basic_constraints": {},
+            "certificate": {},
+            "data_stream": {
+                "dataset": "corelight.x509",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "file"
+                ],
+                "created": "2026-02-26T00:09:54.524Z",
+                "dataset": "x509",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"x509_red\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:54.524351Z\",\"basic_constraints.ca\":false,\"certificate.exponent\":\"65537\",\"certificate.issuer\":\"CN=Amazon RSA 2048 M01,O=Amazon,C=US\",\"certificate.key_alg\":\"rsaEncryption\",\"certificate.key_length\":2048,\"certificate.key_type\":\"rsa\",\"certificate.not_valid_after\":\"2026-11-05T23:59:59.000000Z\",\"certificate.not_valid_before\":\"2025-10-08T00:00:00.000000Z\",\"certificate.serial\":\"0D6AACAE9F680B8F075673D4ECAE85A2\",\"certificate.sig_alg\":\"sha256WithRSAEncryption\",\"certificate.subject\":\"CN=*.blockboardtech.com\",\"certificate.version\":3,\"client_cert\":false,\"fingerprint\":\"06acb5fd60850e0afbd6c17220e9f44a226ee68f4ea271a98b477597041cda57\",\"host_cert\":true,\"san.dns\":[\"*.blockboardtech.com\"],\"ts\":\"2026-02-26T00:09:54.524351Z\"}",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "hash": {
+                    "sha256": "06acb5fd60850e0afbd6c17220e9f44a226ee68f4ea271a98b477597041cda57"
+                },
+                "x509": {
+                    "certificate": {
+                        "basic_constraints": {
+                            "ca": false
+                        },
+                        "exponent": "65537"
+                    },
+                    "client_cert": false,
+                    "host_cert": true,
+                    "issuer": {
+                        "distinguished_name": "CN=Amazon RSA 2048 M01,O=Amazon,C=US"
+                    },
+                    "not_after": "2026-11-05T23:59:59.000Z",
+                    "not_before": "2025-10-08T00:00:00.000Z",
+                    "public_key_algorithm": "rsaEncryption",
+                    "public_key_exponent": 65537,
+                    "public_key_size": 2048,
+                    "public_key_type": "rsa",
+                    "san_dns": [
+                        "*.blockboardtech.com"
+                    ],
+                    "serial_number": "0D6AACAE9F680B8F075673D4ECAE85A2",
+                    "signature_algorithm": "sha256WithRSAEncryption",
+                    "subject": {
+                        "distinguished_name": "CN=*.blockboardtech.com",
+                        "version_number": 3
+                    }
+                }
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "files",
+                    "event_sub_type": "x509_red"
+                }
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "san": {},
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:09:33.879Z",
+            "basic_constraints": {},
+            "basic_constraints.path_len": 0,
+            "certificate": {},
+            "data_stream": {
+                "dataset": "corelight.x509",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "file"
+                ],
+                "created": "2026-02-26T00:09:33.879Z",
+                "dataset": "x509",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"x509_red\",\"_system_name\":\"ricky-test\",\"_write_ts\":\"2026-02-26T00:09:33.879387Z\",\"basic_constraints.ca\":true,\"basic_constraints.path_len\":0,\"certificate.exponent\":\"65537\",\"certificate.issuer\":\"CN=Microsoft TLS RSA Root G2,O=Microsoft Corporation,C=US\",\"certificate.key_alg\":\"rsaEncryption\",\"certificate.key_length\":4096,\"certificate.key_type\":\"rsa\",\"certificate.not_valid_after\":\"2029-06-03T20:03:02.000000Z\",\"certificate.not_valid_before\":\"2025-08-01T20:03:02.000000Z\",\"certificate.serial\":\"330000000E42938F25DC51A99B00000000000E\",\"certificate.sig_alg\":\"sha384WithRSAEncryption\",\"certificate.subject\":\"CN=Microsoft TLS G2 RSA CA OCSP 16,O=Microsoft Corporation,C=US\",\"certificate.version\":3,\"client_cert\":false,\"fingerprint\":\"38d895f5105bc2545822c17a2444f4b0ea3d298d2c15a38296aa7295a3d85ce9\",\"host_cert\":false,\"ts\":\"2026-02-26T00:09:33.879387Z\"}",
+                "type": [
+                    "info"
+                ]
+            },
+            "file": {
+                "hash": {
+                    "sha256": "38d895f5105bc2545822c17a2444f4b0ea3d298d2c15a38296aa7295a3d85ce9"
+                },
+                "x509": {
+                    "certificate": {
+                        "basic_constraints": {
+                            "ca": true
+                        },
+                        "exponent": "65537"
+                    },
+                    "client_cert": false,
+                    "host_cert": false,
+                    "issuer": {
+                        "distinguished_name": "CN=Microsoft TLS RSA Root G2,O=Microsoft Corporation,C=US"
+                    },
+                    "not_after": "2029-06-03T20:03:02.000Z",
+                    "not_before": "2025-08-01T20:03:02.000Z",
+                    "public_key_algorithm": "rsaEncryption",
+                    "public_key_exponent": 65537,
+                    "public_key_size": 4096,
+                    "public_key_type": "rsa",
+                    "serial_number": "330000000E42938F25DC51A99B00000000000E",
+                    "signature_algorithm": "sha384WithRSAEncryption",
+                    "subject": {
+                        "distinguished_name": "CN=Microsoft TLS G2 RSA CA OCSP 16,O=Microsoft Corporation,C=US",
+                        "version_number": 3
+                    }
+                }
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "files",
+                    "event_sub_type": "x509_red"
+                }
+            },
+            "observer": {
+                "hostname": "ricky-test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2021-04-30T00:37:15.480Z",
+            "data_stream": {
+                "dataset": "corelight.suricata_corelight",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.17",
+                "as": {
+                    "ip": "192.0.2.17",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.17",
+                "port": 80
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "created": "2021-04-30T00:37:18.560Z",
+                "dataset": "suricata_corelight",
+                "id": "C8W93gmoqK3gjzwMj",
+                "kind": "alert",
+                "module": "corelight",
+                "original": "{\"_path\":\"suricata_corelight\",\"_system_name\":\"sensor_10_10_101_42\",\"_write_ts\":\"2021-04-30T00:37:18.560404Z\",\"ts\":\"2021-04-30T00:37:15.480134Z\",\"uid\":\"C8W93gmoqK3gjzwMj\",\"id.orig_h\":\"10.10.199.212\",\"id.orig_p\":41090,\"id.resp_h\":\"192.0.2.17\",\"id.resp_p\":80,\"suri_id\":\"SYmkG8DUwG8i\",\"service\":\"http\",\"flow_id\":1588557294296285,\"tx_id\":0,\"pcap_cnt\":0,\"alert.action\":\"allowed\",\"alert.gid\":1,\"alert.signature_id\":2013097,\"alert.rev\":7,\"alert.signature\":\"ET INFO DYNAMIC_DNS HTTP Request to a *.dyndns.* domain\",\"alert.category\":\"Potentially Bad Traffic\",\"alert.severity\":2,\"alert.metadata\":[\"updated_at:2011_06_22\",\"created_at:2011_06_22\"],\"community_id\":\"1:3GsrMQz38pt4UyWmhCab3hufS9A=\"}",
+                "severity": "2",
+                "type": [
+                    "info"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "suricata_corelight"
+                }
+            },
+            "log": {
+                "id": {
+                    "flow_id": 1588557294296285,
+                    "suri_id": "SYmkG8DUwG8i",
+                    "tx_id": 0,
+                    "uid": "C8W93gmoqK3gjzwMj"
+                }
+            },
+            "network": {
+                "community_id": "1:3GsrMQz38pt4UyWmhCab3hufS9A=",
+                "protocol": "http"
+            },
+            "observer": {
+                "hostname": "sensor_10_10_101_42",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "rule": {
+                "category": "Potentially Bad Traffic",
+                "gid": "1",
+                "name": "ET INFO DYNAMIC_DNS HTTP Request to a *.dyndns.* domain",
+                "signature_id": "2013097",
+                "version": "7"
+            },
+            "source": {
+                "address": "10.10.199.212",
+                "ip": "10.10.199.212",
+                "port": 41090
+            },
+            "suricata": {
+                "alert": {
+                    "metadata": {
+                        "created_at": "2011-06-22T00:00:00.000Z",
+                        "created_at_non_formatted_date": "2011_06_22",
+                        "updated_at": "2011-06-22T00:00:00.000Z",
+                        "updated_at_non_formatted_date": "2011_06_22"
+                    },
+                    "metadata_original": "{0=updated_at:2011_06_22, 1=created_at:2011_06_22}"
+                },
+                "pcap_count": 0
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2021-04-30T00:37:15.480Z",
+            "data_stream": {
+                "dataset": "corelight.suricata_corelight",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.17",
+                "as": {
+                    "ip": "192.0.2.17",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.17",
+                "port": 80
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "created": "2021-04-30T00:37:18.560Z",
+                "dataset": "suricata_corelight",
+                "id": "C8W93gmoqK3gjzwMj",
+                "kind": "alert",
+                "module": "corelight",
+                "original": "{\"_path\":\"suricata_corelight\",\"_system_name\":\"sensor_10_10_101_42\",\"_write_ts\":\"2021-04-30T00:37:18.560404Z\",\"ts\":\"2021-04-30T00:37:15.480134Z\",\"uid\":\"C8W93gmoqK3gjzwMj\",\"id.orig_h\":\"10.10.199.212\",\"id.orig_p\":41090,\"id.resp_h\":\"192.0.2.17\",\"id.resp_p\":80,\"suri_id\":\"StRNYCdDbg36\",\"service\":\"http\",\"flow_id\":1588557294296285,\"tx_id\":0,\"pcap_cnt\":0,\"alert.action\":\"allowed\",\"alert.gid\":1,\"alert.signature_id\":2006380,\"alert.rev\":13,\"alert.signature\":\"ET POLICY Outgoing Basic Auth Base64 HTTP Password detected unencrypted\",\"alert.category\":\"Potential Corporate Privacy Violation\",\"alert.severity\":1,\"alert.metadata\":[\"updated_at:2019_03_18\",\"created_at:2010_07_30\"],\"community_id\":\"1:3GsrMQz38pt4UyWmhCab3hufS9A=\"}",
+                "severity": "1",
+                "type": [
+                    "info"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "suricata_corelight"
+                }
+            },
+            "log": {
+                "id": {
+                    "flow_id": 1588557294296285,
+                    "suri_id": "StRNYCdDbg36",
+                    "tx_id": 0,
+                    "uid": "C8W93gmoqK3gjzwMj"
+                }
+            },
+            "network": {
+                "community_id": "1:3GsrMQz38pt4UyWmhCab3hufS9A=",
+                "protocol": "http"
+            },
+            "observer": {
+                "hostname": "sensor_10_10_101_42",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "rule": {
+                "category": "Potential Corporate Privacy Violation",
+                "gid": "1",
+                "name": "ET POLICY Outgoing Basic Auth Base64 HTTP Password detected unencrypted",
+                "signature_id": "2006380",
+                "version": "13"
+            },
+            "source": {
+                "address": "10.10.199.212",
+                "ip": "10.10.199.212",
+                "port": 41090
+            },
+            "suricata": {
+                "alert": {
+                    "metadata": {
+                        "created_at": "2010-07-30T00:00:00.000Z",
+                        "created_at_non_formatted_date": "2010_07_30",
+                        "updated_at": "2019-03-18T00:00:00.000Z",
+                        "updated_at_non_formatted_date": "2019_03_18"
+                    },
+                    "metadata_original": "{0=updated_at:2019_03_18, 1=created_at:2010_07_30}"
+                },
+                "pcap_count": 0
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2021-04-30T00:37:15.276Z",
+            "data_stream": {
+                "dataset": "corelight.suricata_corelight",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.15",
+                "as": {
+                    "ip": "192.0.2.15",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.15",
+                "port": 80
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "created": "2021-04-30T00:37:18.303Z",
+                "dataset": "suricata_corelight",
+                "id": "C09eHX273I7iCMeWej",
+                "kind": "alert",
+                "module": "corelight",
+                "original": "{\"_path\":\"suricata_corelight\",\"_system_name\":\"sensor_10_10_101_42\",\"_write_ts\":\"2021-04-30T00:37:18.303076Z\",\"ts\":\"2021-04-30T00:37:15.276436Z\",\"uid\":\"C09eHX273I7iCMeWej\",\"id.orig_h\":\"10.10.199.212\",\"id.orig_p\":39012,\"id.resp_h\":\"192.0.2.15\",\"id.resp_p\":80,\"suri_id\":\"SEI2nBS3O8Ee\",\"service\":\"http\",\"flow_id\":1656679770575464,\"tx_id\":0,\"pcap_cnt\":0,\"alert.action\":\"allowed\",\"alert.gid\":1,\"alert.signature_id\":2014932,\"alert.rev\":2,\"alert.signature\":\"ET POLICY DynDNS CheckIp External IP Address Server Response\",\"alert.category\":\"Potentially Bad Traffic\",\"alert.severity\":2,\"alert.metadata\":[\"updated_at:2012_06_21\",\"created_at:2012_06_21\"],\"community_id\":\"1:uG8oso5Xp30pwIMLqRJmw2DPhlU=\"}",
+                "severity": "2",
+                "type": [
+                    "info"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "suricata_corelight"
+                }
+            },
+            "log": {
+                "id": {
+                    "flow_id": 1656679770575464,
+                    "suri_id": "SEI2nBS3O8Ee",
+                    "tx_id": 0,
+                    "uid": "C09eHX273I7iCMeWej"
+                }
+            },
+            "network": {
+                "community_id": "1:uG8oso5Xp30pwIMLqRJmw2DPhlU=",
+                "protocol": "http"
+            },
+            "observer": {
+                "hostname": "sensor_10_10_101_42",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "rule": {
+                "category": "Potentially Bad Traffic",
+                "gid": "1",
+                "name": "ET POLICY DynDNS CheckIp External IP Address Server Response",
+                "signature_id": "2014932",
+                "version": "2"
+            },
+            "source": {
+                "address": "10.10.199.212",
+                "ip": "10.10.199.212",
+                "port": 39012
+            },
+            "suricata": {
+                "alert": {
+                    "metadata": {
+                        "created_at": "2012-06-21T00:00:00.000Z",
+                        "created_at_non_formatted_date": "2012_06_21",
+                        "updated_at": "2012-06-21T00:00:00.000Z",
+                        "updated_at_non_formatted_date": "2012_06_21"
+                    },
+                    "metadata_original": "{0=updated_at:2012_06_21, 1=created_at:2012_06_21}"
+                },
+                "pcap_count": 0
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "amqp": {
+                "copyright": "copyright",
+                "delivered_exchanges": "delivered_exchanges",
+                "information": "information",
+                "instance": "instance",
+                "name": "name",
+                "platform": "platform",
+                "product": "product",
+                "published_exchanges": "published_exchanges",
+                "ver_maj": 3,
+                "ver_min": 3,
+                "ver_rev": 3,
+                "version": "version"
+            },
+            "consumed_queues": "consumed_queues",
+            "data_stream": {
+                "dataset": "corelight.dns",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "amqp",
+                "id": "CamqpTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"amqp\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CamqpTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"ver_maj\": 3, \"ver_min\": 3, \"ver_rev\": 3, \"host\": \"host\", \"name\": \"name\", \"product\": \"product\", \"version\": \"version\", \"copyright\": \"copyright\", \"platform\": \"platform\", \"information\": \"information\", \"instance\": \"instance\", \"delivered_exchanges\": \"delivered_exchanges\", \"published_exchanges\": \"published_exchanges\", \"consumed_queues\": \"consumed_queues\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "amqp",
+                    "logstash_input_host_listening_ip": "host"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CamqpTest01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

@@ -1,0 +1,313 @@
+{
+  "description": "Corelight ingest pipeline for 'dhcp' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_id_f0f452f0",
+        "field": "event.id",
+        "value": "{{{uids}}}",
+        "ignore_failure": true,
+        "if": "ctx.uids != null"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_log_id_uids_2b9f28f0",
+        "field": "log.id.uids",
+        "value": "{{{uids}}}",
+        "ignore_failure": true,
+        "if": "ctx.uids != null"
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_uids_69015a0a",
+        "field": "uids",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_source_address_4b4c46b4",
+        "field": "source.address",
+        "value": "{{{client_addr}}}",
+        "ignore_failure": true,
+        "if": "ctx.client_addr != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_ip_e034d42c",
+        "field": "client_addr",
+        "target_field": "source.ip",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_address_5be2c86e",
+        "field": "destination.address",
+        "value": "{{{server_addr}}}",
+        "ignore_failure": true,
+        "if": "ctx.server_addr != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_ip_55ec5520",
+        "field": "server_addr",
+        "target_field": "destination.ip",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_hostname_4538101b",
+        "field": "host_name",
+        "target_field": "source.hostname",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dhcp_lease_time_575649f8",
+        "field": "lease_time",
+        "target_field": "dhcp.lease_time",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dhcp_agent_remote_id_f5985ac6",
+        "field": "agent_remote_id",
+        "target_field": "dhcp.agent_remote_id",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dhcp_assigned_addr_0581612e",
+        "field": "assigned_addr",
+        "target_field": "dhcp.assigned_addr",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dhcp_circuit_id_bbca6665",
+        "field": "circuit_id",
+        "target_field": "dhcp.circuit_id",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dhcp_client_message_019afd20",
+        "field": "client_message",
+        "target_field": "dhcp.client_message",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_fqdn_6c84a48b",
+        "field": "client_fqdn",
+        "target_field": "source.fqdn",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_mac_0d24219e",
+        "field": "mac",
+        "target_field": "source.mac",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dhcp_msg_orig_ce73ced9",
+        "field": "msg_orig",
+        "target_field": "dhcp.msg_orig",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dhcp_msg_types_1b9e6817",
+        "field": "msg_types",
+        "target_field": "dhcp.msg_types",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_source_port_e3a92e4d",
+        "field": "source.port",
+        "value": 68,
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_port_61a98df4",
+        "field": "destination.port",
+        "value": 67,
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dhcp_requested_addr_0520b6f4",
+        "field": "requested_addr",
+        "target_field": "dhcp.requested_addr",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dhcp_server_message_c55da8c5",
+        "field": "server_message",
+        "target_field": "dhcp.server_message",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_domain_b662c4cd",
+        "field": "domain",
+        "target_field": "source.domain",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dhcp_subscriber_id_0cf48106",
+        "field": "subscriber_id",
+        "target_field": "dhcp.subscriber_id",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_software_original_9815d7e9",
+        "field": "client_software",
+        "target_field": "source.software.original",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_software_original_292d77cf",
+        "field": "server_software",
+        "target_field": "destination.software.original",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_transport_09c96a8e",
+        "field": "network.transport",
+        "value": "udp",
+        "ignore_failure": true
+      }
+    },
+    {
+      "convert": {
+        "tag": "convert_duration_2a701568",
+        "field": "duration",
+        "type": "float",
+        "ignore_failure": true
+      }
+    },
+    {
+      "script": {
+        "tag": "script_48e3accf",
+        "lang": "painless",
+        "source": "ctx.event.duration = (long)(ctx.duration * params.param_c)",
+        "params": {
+          "param_c": 1000000000
+        },
+        "ignore_failure": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_b2862612",
+        "field": [
+          "duration",
+          "id"
+        ],
+        "ignore_failure": true
+      }
+    }
+  ]
+}

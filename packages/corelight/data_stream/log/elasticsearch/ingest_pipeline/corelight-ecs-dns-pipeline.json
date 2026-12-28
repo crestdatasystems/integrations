@@ -1,0 +1,361 @@
+{
+  "description": "Corelight ingest pipeline for 'dns' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_7585228a",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "dns",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_network_transport_b23835a0",
+        "field": "proto",
+        "target_field": "network.transport",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_protocol_56b34449",
+        "field": "network.protocol",
+        "value": "dns",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_additionals_name_a2a5e663",
+        "field": "addl",
+        "target_field": "dns.additionals.name",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_additionals_authoritative_name_b8f41c39",
+        "field": "auth",
+        "target_field": "dns.additionals.authoritative.name",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_answers_name_63bdce51",
+        "field": "answers",
+        "target_field": "dns.answers.name",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_answers_ttl_568348d6",
+        "field": "TTLs",
+        "target_field": "dns.answers.ttl",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_flags_authoritative_789e6960",
+        "field": "AA",
+        "target_field": "dns.flags.authoritative",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_flags_recursion_available_b46ac285",
+        "field": "RA",
+        "target_field": "dns.flags.recursion.available",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_flags_recursion_desired_499a412f",
+        "field": "RD",
+        "target_field": "dns.flags.recursion.desired",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_5511defd",
+        "field": "event.outcome",
+        "value": "failure",
+        "ignore_failure": true,
+        "if": "(ctx.rejected == true)"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_e94fe3a9",
+        "field": "event.outcome",
+        "value": "success",
+        "ignore_failure": true,
+        "if": "(ctx.rejected == false)"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_flags_rejected_d066ef9f",
+        "field": "rejected",
+        "target_field": "dns.flags.rejected",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_flags_truncated_response_f7db2add",
+        "field": "TC",
+        "target_field": "dns.flags.truncated.response",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_flags_z_bit_7c64b4f5",
+        "field": "Z",
+        "target_field": "dns.flags.z_bit",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_question_class_code_e5e9491f",
+        "field": "qclass",
+        "target_field": "dns.question.class_code",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_question_class_2875d65d",
+        "field": "qclass_name",
+        "target_field": "dns.question.class",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_question_type_code_c9a7dd25",
+        "field": "qtype",
+        "target_field": "dns.question.type_code",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_question_type_8169fc06",
+        "field": "qtype_name",
+        "target_field": "dns.question.type",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_domain_41f3e597",
+        "field": "destination.domain",
+        "value": "{{{query}}}",
+        "ignore_failure": true,
+        "if": "ctx.query != null"
+      }
+    },
+    {
+      "script": {
+        "tag": "script_75b7c588",
+        "lang": "painless",
+        "source": "ctx.length = ctx.query.length()",
+        "if": "ctx.query != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_question_name_length_ecffcb90",
+        "field": "length",
+        "target_field": "dns.question.name_length",
+        "ignore_failure": true
+      }
+    },
+    {
+      "script": {
+        "tag": "script_5b297e4b",
+        "lang": "painless",
+        "source": "ctx.dns.question.registered_domain = ctx.destination.domain.substring(ctx.destination.domain.indexOf('.')+1)",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_question_name_8a3f4ad2",
+        "field": "query",
+        "target_field": "dns.question.name",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_response_code_c02134fe",
+        "field": "rcode_name",
+        "target_field": "dns.response_code",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_rtt_40cea132",
+        "field": "rtt",
+        "target_field": "dns.rtt",
+        "ignore_failure": true
+      }
+    },
+    {
+      "script": {
+        "tag": "script_602d29ea",
+        "lang": "painless",
+        "source": "ctx.event.duration = (long)(ctx.dns.rtt * params.param_c)",
+        "params": {
+          "param_c": 1000000000
+        },
+        "ignore_failure": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_rtt_0be1c5b1",
+        "field": "rtt",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_status_code_9bad87d2",
+        "field": "rcode",
+        "target_field": "dns.status_code",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_dns_id_f45b9c0e",
+        "field": "trans_id",
+        "target_field": "dns.id",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_corelight_ts_last_82f8d3c9",
+        "field": "ts_last",
+        "target_field": "corelight.ts_last",
+        "ignore_missing": true
+      }
+    },
+    {
+      "append": {
+        "tag": "append_dns_header_flags_4854e805",
+        "field": "dns.header_flags",
+        "value": "AA",
+        "ignore_failure": true,
+        "if": "(ctx.dns.AA == true)"
+      }
+    },
+    {
+      "append": {
+        "tag": "append_dns_header_flags_a9d5e92c",
+        "field": "dns.header_flags",
+        "value": "RA",
+        "ignore_failure": true,
+        "if": "(ctx.dns.RA == true)"
+      }
+    },
+    {
+      "append": {
+        "tag": "append_dns_header_flags_05f68777",
+        "field": "dns.header_flags",
+        "value": "RD",
+        "ignore_failure": true,
+        "if": "(ctx.dns.RD == true)"
+      }
+    },
+    {
+      "append": {
+        "tag": "append_dns_header_flags_459a2867",
+        "field": "dns.header_flags",
+        "value": "TC",
+        "ignore_failure": true,
+        "if": "(ctx.dns.TC == true)"
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

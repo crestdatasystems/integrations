@@ -1,0 +1,243 @@
+{
+  "description": "Corelight ingest pipeline for 'software' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_dbed9e06",
+        "field": "event.category",
+        "value": [
+          "network",
+          "package"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_5c357a23",
+        "field": "labels.corelight.event_category",
+        "value": "network_observations"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_version_addl_653d9e5d",
+        "field": "version.addl",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_version_additional_info_134472e1",
+        "field": "version.addl",
+        "target_field": "software.version.additional_info",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_version_additional_info_822909f5",
+        "field": "version_addl",
+        "target_field": "software.version.additional_info",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_version_minor_8f7edcd0",
+        "field": "version.minor",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_version_minor_07343fa4",
+        "field": "version.minor",
+        "target_field": "software.version.minor",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_version_minor_c34f75b3",
+        "field": "version_minor",
+        "target_field": "software.version.minor",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_version_minor2_670b89ea",
+        "field": "version.minor2",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_version_minor2_05c9247b",
+        "field": "version.minor2",
+        "target_field": "software.version.minor2",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_version_minor2_9fd9bf0c",
+        "field": "version_minor2",
+        "target_field": "software.version.minor2",
+        "ignore_missing": true
+      }
+    },
+    {
+      "dot_expander": {
+        "tag": "dot_expander_version_minor3_435b7c64",
+        "field": "version.minor3",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_version_minor3_7aeca4da",
+        "field": "version.minor3",
+        "target_field": "software.version.minor3",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_version_minor3_a811d353",
+        "field": "version_minor3",
+        "target_field": "software.version.minor3",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_host_c8f05976",
+        "field": "temp_host",
+        "target_field": "software_host",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_host_ip_2e745733",
+        "field": "host.ip",
+        "value": "{{{software_host}}}",
+        "ignore_failure": true,
+        "if": "ctx.software_host != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_ip_d989363e",
+        "field": "software_host",
+        "target_field": "software.ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_host_port_362ac24a",
+        "field": "host.port",
+        "value": "{{{host_p}}}",
+        "ignore_failure": true,
+        "if": "ctx.host_p != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_port_9848f3d1",
+        "field": "host_p",
+        "target_field": "software.port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_name_173ccd03",
+        "field": "name",
+        "target_field": "software.name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_original_9f55ddbc",
+        "field": "unparsed_version",
+        "target_field": "software.original",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_type_370818e4",
+        "field": "software_type",
+        "target_field": "software.type",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_url_original_ca0e620b",
+        "field": "url",
+        "target_field": "url.original",
+        "ignore_missing": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

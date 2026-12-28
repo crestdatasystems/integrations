@@ -1,0 +1,178 @@
+{
+  "description": "Corelight ingest pipeline for 'radius' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_event_duration_061b4e83",
+        "field": "ttl",
+        "target_field": "event.duration",
+        "ignore_missing": true
+      }
+    },
+    {
+      "convert": {
+        "tag": "convert_event_duration_a5dba778",
+        "field": "event.duration",
+        "type": "float",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_user_name_541d3646",
+        "field": "username",
+        "target_field": "source.user.name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_mac_06333e64",
+        "field": "mac",
+        "target_field": "source.mac",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_radius_connect_info_6a01e474",
+        "field": "connect_info",
+        "target_field": "radius.connect_info",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_radius_framed_ip_4c10b466",
+        "field": "framed_addr",
+        "target_field": "radius.framed.ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_radius_reply_message_b6f2ed75",
+        "field": "reply_msg",
+        "target_field": "radius.reply_message",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_radius_tunnel_source_endpoint_fb9612e3",
+        "field": "tunnel_client",
+        "target_field": "radius.tunnel.source.endpoint",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_transport_09c96a8e",
+        "field": "network.transport",
+        "value": "udp",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_4796bfe7",
+        "field": "event.outcome",
+        "value": "success",
+        "ignore_failure": true,
+        "if": "(ctx.result == true)"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_outcome_5cc64064",
+        "field": "event.outcome",
+        "value": "failure",
+        "ignore_failure": true,
+        "if": "(ctx.result == false)"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_radius_result_a12adf8d",
+        "field": "result",
+        "target_field": "radius.result",
+        "ignore_missing": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,168 @@
+{
+  "description": "Corelight ingest pipeline for 'ssdp' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_is_orig_2d4e9a63",
+        "field": "is_orig",
+        "target_field": "ssdp.is_orig",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_operation_331f9709",
+        "field": "operation",
+        "target_field": "ssdp.operation",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_usn_107b35df",
+        "field": "usn",
+        "target_field": "ssdp.usn",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_target_3ff3510a",
+        "field": "target",
+        "target_field": "ssdp.target",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_target_sub_0f91634a",
+        "field": "target_sub",
+        "target_field": "ssdp.target_sub",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_location_1153e6bd",
+        "field": "location",
+        "target_field": "ssdp.location",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_user_agent_a08053f8",
+        "field": "user_agent",
+        "target_field": "ssdp.user_agent",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_server_187b1d6b",
+        "field": "server",
+        "target_field": "ssdp.server",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_man_a10ec6c5",
+        "field": "man",
+        "target_field": "ssdp.man",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_mx_d2e74bae",
+        "field": "mx",
+        "target_field": "ssdp.mx",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_remaining_header_names_0b487c7b",
+        "field": "remaining_header_names",
+        "target_field": "ssdp.remaining_header_names",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssdp_remaining_header_values_7a5cafa0",
+        "field": "remaining_header_values",
+        "target_field": "ssdp.remaining_header_values",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

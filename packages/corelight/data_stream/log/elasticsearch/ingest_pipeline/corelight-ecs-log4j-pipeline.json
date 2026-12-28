@@ -1,0 +1,174 @@
+{
+  "description": "Corelight ingest pipeline for 'log4j' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_6cb6e33c",
+        "field": "event.kind",
+        "value": "alert"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_1eea06bf",
+        "field": "event.category",
+        "value": [
+          "intrusion_detection",
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_09bb6ec7",
+        "field": "labels.corelight.event_category",
+        "value": "detection"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_url_original_95318157",
+        "field": "http_uri",
+        "target_field": "url.original",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log4j_is_orig_9fc08df2",
+        "field": "is_orig",
+        "target_field": "log4j.is_orig",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log4j_matched_name_904636c1",
+        "field": "matched_name",
+        "target_field": "log4j.matched_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log4j_matched_value_d3e73b98",
+        "field": "matched_value",
+        "target_field": "log4j.matched_value",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_request_method_3759e3c9",
+        "field": "method",
+        "target_field": "http.request.method",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log4j_name_4e4e6f98",
+        "field": "name",
+        "target_field": "log4j.name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log4j_stem_c39ecb1b",
+        "field": "stem",
+        "target_field": "log4j.stem",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_url_domain_a5af5432",
+        "field": "target_host",
+        "target_field": "url.domain",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log4j_target_port_cb47016b",
+        "field": "target_port",
+        "target_field": "log4j.target_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_url_path_fbe4685a",
+        "field": "uri",
+        "target_field": "url.path",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log4j_value_44943a6a",
+        "field": "value",
+        "target_field": "log4j.value",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_domain_67b73a80",
+        "field": "destination.domain",
+        "value": "{{url.domain}}}",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_port_09de4af0",
+        "field": "destination.port",
+        "value": "{{log4j.target_port}}}",
+        "ignore_failure": true,
+        "if": "ctx.log4j?.target_port != null && ctx.log4j.target_port ==~ /^[0-9]+/"
+      }
+    }
+  ]
+}

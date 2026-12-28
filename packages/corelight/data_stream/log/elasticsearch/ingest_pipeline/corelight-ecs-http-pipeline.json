@@ -1,0 +1,482 @@
+{
+  "description": "Corelight ingest pipeline for 'http' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_344eef6a",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "http",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_orig_fuids_829658ab",
+        "field": "orig_fuids",
+        "target_field": "log.id.orig_fuids",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_url_username_f9c4ba36",
+        "field": "username",
+        "target_field": "url.username",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_url_password_9a0362cb",
+        "field": "password",
+        "target_field": "url.password",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_log_id_resp_fuids_77ec5413",
+        "field": "resp_fuids",
+        "target_field": "log.id.resp_fuids",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_source_user_password_225c5d7a",
+        "field": "source.user.password",
+        "copy_from": "url.password",
+        "ignore_empty_value": true,
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_source_user_name_f3e66503",
+        "field": "source.user.name",
+        "copy_from": "url.username",
+        "ignore_empty_value": true,
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_domain_44115b46",
+        "field": "destination.domain",
+        "value": "{{{temp_host}}}",
+        "ignore_failure": true,
+        "if": "ctx.temp_host != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_url_domain_e9f3e369",
+        "field": "temp_host",
+        "target_field": "url.domain",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_cookie_variables_750432f3",
+        "field": "cookie_vars",
+        "target_field": "http.cookie_variables",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_request_header_names_9f9efbaa",
+        "field": "client_header_names",
+        "target_field": "http.request.header_names",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_response_informational_message_a60f7bd4",
+        "field": "info_msg",
+        "target_field": "http.response.informational_message",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_request_method_3759e3c9",
+        "field": "method",
+        "target_field": "http.request.method",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_source_file_name_e66051d7",
+        "field": "source.file.name",
+        "value": "{{{orig_filenames}}}",
+        "ignore_failure": true,
+        "if": "ctx.orig_filenames != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_orig_filenames_e4d91cd1",
+        "field": "orig_filenames",
+        "target_field": "http.orig_filenames",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_request_mime_type_1d2cbac3",
+        "field": "orig_mime_types",
+        "target_field": "http.request.mime_type",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_request_origin_74cb912b",
+        "field": "origin",
+        "target_field": "http.request.origin",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_request_proxied_fc772876",
+        "field": "proxied",
+        "target_field": "http.request.proxied",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_request_referrer_a7eff23f",
+        "field": "referrer",
+        "target_field": "http.request.referrer",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_response_header_names_677a9072",
+        "field": "server_header_names",
+        "target_field": "http.response.header_names",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_response_mime_type_da5d6a0b",
+        "field": "resp_mime_types",
+        "target_field": "http.response.mime_type",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_response_status_name_8f274c49",
+        "field": "status_msg",
+        "target_field": "http.response.status_name",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_version_7abeef38",
+        "field": "version",
+        "target_field": "http.version",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_destination_file_name_248456d5",
+        "field": "destination.file.name",
+        "value": "{{{resp_filenames}}}",
+        "ignore_failure": true,
+        "if": "ctx.resp_filenames != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_resp_filenames_5eaf04cf",
+        "field": "resp_filenames",
+        "target_field": "http.resp_filenames",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_software_flash_version_81c649bf",
+        "field": "flash_version",
+        "target_field": "software.flash_version",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_url_variables_a30a4448",
+        "field": "uri_vars",
+        "target_field": "url.variables",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_url_path_053a6a12",
+        "field": "url.path",
+        "value": "{{{uri}}}",
+        "ignore_failure": true,
+        "if": "ctx.uri != null"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_url_original_bd5e31eb",
+        "field": "uri",
+        "target_field": "url.original",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_user_agent_original_f68d7faa",
+        "field": "user_agent",
+        "target_field": "user_agent.original",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_user_agents_original_306aaaed",
+        "field": "user_agents",
+        "target_field": "user_agents.original",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_user_agent_original_ca7995cb",
+        "field": "user_agent.original",
+        "value": "{{user_agents.original}}",
+        "if": "ctx?.log.id.uids != null"
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_user_agent_original_26c848ff",
+        "field": "user_agent.original",
+        "pattern": "[{}]",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_user_agent_original_8757ef30",
+        "field": "user_agent.original",
+        "pattern": "\\d+=",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "gsub": {
+        "tag": "gsub_user_agent_original_dd87ec5b",
+        "field": "user_agent.original",
+        "pattern": "\\s+",
+        "replacement": "",
+        "ignore_failure": true
+      }
+    },
+    {
+      "join": {
+        "tag": "join_user_agent_original_9c36ee5d",
+        "field": "user_agent.original",
+        "separator": ",",
+        "if": "ctx?.log?.id?.uid instanceof List",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_response_informational_code_d00b337d",
+        "field": "info_code",
+        "target_field": "http.response.informational_code",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_request_body_bytes_594c27f1",
+        "field": "request_body_len",
+        "target_field": "http.request.body.bytes",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_response_body_bytes_4c45f010",
+        "field": "response_body_len",
+        "target_field": "http.response.body.bytes",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_response_status_code_5ca5f8ad",
+        "field": "status_code",
+        "target_field": "http.response.status_code",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_transaction_depth_6a08d96d",
+        "field": "trans_depth",
+        "target_field": "http.transaction_depth",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_response_omniture_d4e34bb4",
+        "field": "omniture",
+        "target_field": "http.response.omniture",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_encoding_452df498",
+        "field": "encoding",
+        "target_field": "http.encoding",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_push_29dfdcfe",
+        "field": "push",
+        "target_field": "http.push",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_stream_5e292a05",
+        "field": "stream",
+        "target_field": "http.stream",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_request_body_content_c2916fcd",
+        "field": "post_body",
+        "target_field": "http.request.body.content",
+        "ignore_missing": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_omniture_8b51897c",
+        "field": "omniture",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_http_tags_7bbf22e5",
+        "field": "tags",
+        "target_field": "http.tags",
+        "ignore_missing": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_transport_5a5f1059",
+        "field": "network.transport",
+        "value": "tcp",
+        "ignore_failure": true
+      }
+    },
+    {
+      "user_agent": {
+        "tag": "user_agent_user_agent_original_68689d26",
+        "field": "user_agent.original",
+        "target_field": "user_agent",
+        "ignore_missing": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

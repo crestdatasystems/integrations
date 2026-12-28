@@ -1,0 +1,4359 @@
+{
+    "expected": [
+        {
+            "@timestamp": "2024-07-30T00:00:00.000Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "175.16.199.0",
+                "geo": {
+                    "city_name": "Changchun",
+                    "continent_name": "Asia",
+                    "country_iso_code": "CN",
+                    "country_name": "China",
+                    "location": {
+                        "lat": 43.88,
+                        "lon": 125.3228
+                    },
+                    "region_iso_code": "CN-22",
+                    "region_name": "Jilin Sheng"
+                },
+                "ip": "175.16.199.0",
+                "port": 22,
+                "software": {
+                    "original": "SSH-2.0-OpenSSH_7.6p1 Ubuntu-4ubuntu0.3"
+                }
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2024-07-30T00:00:00.000Z",
+                "dataset": "ssh",
+                "id": "C14NkX192O5uxmT5M7",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"ssh\",\"_system_name\":\"sacramento\",\"_write_ts\":\"2024-07-30T00:00:00Z\",\"ts\":\"2024-07-30T00:00:00Z\",\"uid\":\"C14NkX192O5uxmT5M7\",\"id.orig_h\":\"1.128.0.0\",\"id.orig_p\":52096,\"id.resp_h\":\"175.16.199.0\",\"id.resp_p\":22,\"version\":2,\"auth_success\":true,\"auth_attempts\":2,\"direction\":\"INBOUND\",\"client\":\"SSH-2.0-OpenSSH_8.1p1 Debian-1\",\"server\":\"SSH-2.0-OpenSSH_7.6p1 Ubuntu-4ubuntu0.3\",\"cipher_alg\":\"chacha20-poly1305@openssh.com\",\"mac_alg\":\"umac-64-etm@openssh.com\",\"compression_alg\":\"none\",\"kex_alg\":\"curve25519-sha256\",\"host_key_alg\":\"ecdsa-sha2-nistp256\",\"host_key\":\"ea:ce:a8:6e:51:fd:12:ac:96:a0:e0:1d:9c:d8:db:53\",\"remote_location.country_code\":\"US\",\"remote_location.region\":\"OH\",\"remote_location.city\":\"Columbus\",\"remote_location.latitude\":39.9625,\"remote_location.longitude\":-83.0061,\"hasshVersion\":\"1.1\",\"hassh\":\"ec7378c1a92f5a8dde7e8b7a1ddf33d1\",\"hasshServer\":\"b12d2871a1189eff20364cf5333619ee\",\"cshka\":\"ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,ssh-ed25519-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-rsa-cert-v01@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,ssh-ed25519,rsa-sha2-512,rsa-sha2-256,ssh-rsa\",\"hasshAlgorithms\":\"curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,ext-info-c;chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com;umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1;none,zlib@openssh.com,zlib\",\"sshka\":\"ssh-rsa,rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519\",\"hasshServerAlgorithms\":\"curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1;chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com;umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1;none,zlib@openssh.com\",\"inferences\":[\"RSK\"]}",
+                "outcome": "success",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ssh"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "C14NkX192O5uxmT5M7"
+                }
+            },
+            "network": {
+                "direction": "INBOUND",
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "sacramento",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "remote_location.city": "Columbus",
+            "remote_location.country_code": "US",
+            "remote_location.latitude": 39.9625,
+            "remote_location.longitude": -83.0061,
+            "remote_location.region": "OH",
+            "source": {
+                "address": "1.128.0.0",
+                "as": {
+                    "ip": "1.128.0.0",
+                    "network": "1.128.0.0/11",
+                    "number": 1221,
+                    "organization": {
+                        "name": "Telstra Pty Ltd"
+                    }
+                },
+                "ip": "1.128.0.0",
+                "port": 52096,
+                "software": {
+                    "original": "SSH-2.0-OpenSSH_8.1p1 Debian-1"
+                }
+            },
+            "ssh": {
+                "auth_attempts": 2,
+                "auth_successful": true,
+                "cipher": "chacha20-poly1305@openssh.com",
+                "client": "SSH-2.0-OpenSSH_8.1p1 Debian-1",
+                "compression_algorithm": "none",
+                "cshka": "ecdsa-sha2-nistp256-cert-v01@openssh.com,ecdsa-sha2-nistp384-cert-v01@openssh.com,ecdsa-sha2-nistp521-cert-v01@openssh.com,ssh-ed25519-cert-v01@openssh.com,rsa-sha2-512-cert-v01@openssh.com,rsa-sha2-256-cert-v01@openssh.com,ssh-rsa-cert-v01@openssh.com,ecdsa-sha2-nistp256,ecdsa-sha2-nistp384,ecdsa-sha2-nistp521,ssh-ed25519,rsa-sha2-512,rsa-sha2-256,ssh-rsa",
+                "hassh": "ec7378c1a92f5a8dde7e8b7a1ddf33d1",
+                "hasshAlgorithms": "curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1,ext-info-c;chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com;umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1;none,zlib@openssh.com,zlib",
+                "hasshServer": "b12d2871a1189eff20364cf5333619ee",
+                "hasshServerAlgorithms": "curve25519-sha256,curve25519-sha256@libssh.org,ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group16-sha512,diffie-hellman-group18-sha512,diffie-hellman-group14-sha256,diffie-hellman-group14-sha1;chacha20-poly1305@openssh.com,aes128-ctr,aes192-ctr,aes256-ctr,aes128-gcm@openssh.com,aes256-gcm@openssh.com;umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-sha1;none,zlib@openssh.com",
+                "hasshVersion": "1.1",
+                "host_key": "ea:ce:a8:6e:51:fd:12:ac:96:a0:e0:1d:9c:d8:db:53",
+                "inferences": [
+                    "RSK"
+                ],
+                "key_algorithm": "ecdsa-sha2-nistp256",
+                "key_exchange_algorithm": "curve25519-sha256",
+                "mac_algorithm": "umac-64-etm@openssh.com",
+                "server": "SSH-2.0-OpenSSH_7.6p1 Ubuntu-4ubuntu0.3",
+                "sshka": "ssh-rsa,rsa-sha2-512,rsa-sha2-256,ecdsa-sha2-nistp256,ssh-ed25519",
+                "version": 2
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2021-04-29T23:31:02.025Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "89.160.20.128",
+                "as": {
+                    "ip": "89.160.20.128",
+                    "network": "89.160.0.0/17",
+                    "number": 29518,
+                    "organization": {
+                        "name": "Bredband2 AB"
+                    }
+                },
+                "geo": {
+                    "city_name": "Linköping",
+                    "continent_name": "Europe",
+                    "country_iso_code": "SE",
+                    "country_name": "Sweden",
+                    "location": {
+                        "lat": 58.4167,
+                        "lon": 15.6167
+                    },
+                    "region_iso_code": "SE-E",
+                    "region_name": "Östergötland County"
+                },
+                "ip": "89.160.20.128",
+                "port": 22,
+                "software": {
+                    "original": "SSH-2.0-OpenSSH_6.4"
+                }
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2021-04-30T00:31:03.442Z",
+                "dataset": "ssh",
+                "id": "C6TuZvm24hhWAOVmi",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"ssh\",\"_system_name\":\"sensor_10_10_101_42\",\"_write_ts\":\"2021-04-30T00:31:03.442603Z\",\"ts\":\"2021-04-29T23:31:02.025788Z\",\"uid\":\"C6TuZvm24hhWAOVmi\",\"id.orig_h\":\"1.128.0.0\",\"id.orig_p\":2373,\"id.resp_h\":\"89.160.20.128\",\"id.resp_p\":22,\"version\":2,\"auth_success\":false,\"auth_attempts\":2,\"direction\":\"INBOUND\",\"client\":\"SSH-2.0-libssh2_1.4.3\",\"server\":\"SSH-2.0-OpenSSH_6.4\",\"cipher_alg\":\"aes128-ctr\",\"mac_alg\":\"hmac-sha1\",\"compression_alg\":\"none\",\"kex_alg\":\"diffie-hellman-group14-sha1\",\"host_key_alg\":\"ssh-rsa\",\"host_key\":\"24:ca:ee:e1:84:b3:0f:1a:17:86:c0:72:0a:8c:61:f6\",\"remote_location.country_code\":\"CN\",\"remote_location.latitude\":34.7732,\"remote_location.longitude\":113.722,\"inferences\":[\"SA\",\"CTS\"],\"hasshVersion\":\"1.1\",\"hassh\":\"92674389fa1e47a27ddd8d9b63ecd42b\",\"hasshServer\":\"cca34b641961a75a15b91d1f1a13a3fb\",\"cshka\":\"ssh-rsa,ssh-dss\",\"hasshAlgorithms\":\"diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1,diffie-hellman-group1-sha1;aes128-ctr,aes192-ctr,aes256-ctr,aes256-cbc,rijndael-cbc@lysator.liu.se,aes192-cbc,aes128-cbc,blowfish-cbc,arcfour128,arcfour,cast128-cbc,3des-cbc;hmac-sha1,hmac-sha1-96,hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-ripemd160@openssh.com;none\",\"sshka\":\"ssh-rsa,ecdsa-sha2-nistp256\",\"hasshServerAlgorithms\":\"ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group-exchange-sha1,diffie-hellman-group14-sha1,diffie-hellman-group1-sha1;aes128-ctr,aes192-ctr,aes256-ctr,arcfour256,arcfour128,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,aes192-cbc,aes256-cbc,arcfour,rijndael-cbc@lysator.liu.se;hmac-md5-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-ripemd160-etm@openssh.com,hmac-sha1-96-etm@openssh.com,hmac-md5-96-etm@openssh.com,hmac-md5,hmac-sha1,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-ripemd160,hmac-ripemd160@openssh.com,hmac-sha1-96,hmac-md5-96;none,zlib@openssh.com\"}",
+                "outcome": "failure",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ssh"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "C6TuZvm24hhWAOVmi"
+                }
+            },
+            "network": {
+                "direction": "INBOUND",
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "sensor_10_10_101_42",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "remote_location.country_code": "CN",
+            "remote_location.latitude": 34.7732,
+            "remote_location.longitude": 113.722,
+            "source": {
+                "address": "1.128.0.0",
+                "as": {
+                    "ip": "1.128.0.0",
+                    "network": "1.128.0.0/11",
+                    "number": 1221,
+                    "organization": {
+                        "name": "Telstra Pty Ltd"
+                    }
+                },
+                "ip": "1.128.0.0",
+                "port": 2373,
+                "software": {
+                    "original": "SSH-2.0-libssh2_1.4.3"
+                }
+            },
+            "ssh": {
+                "auth_attempts": 2,
+                "auth_successful": false,
+                "cipher": "aes128-ctr",
+                "client": "SSH-2.0-libssh2_1.4.3",
+                "compression_algorithm": "none",
+                "cshka": "ssh-rsa,ssh-dss",
+                "hassh": "92674389fa1e47a27ddd8d9b63ecd42b",
+                "hasshAlgorithms": "diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1,diffie-hellman-group1-sha1;aes128-ctr,aes192-ctr,aes256-ctr,aes256-cbc,rijndael-cbc@lysator.liu.se,aes192-cbc,aes128-cbc,blowfish-cbc,arcfour128,arcfour,cast128-cbc,3des-cbc;hmac-sha1,hmac-sha1-96,hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-ripemd160@openssh.com;none",
+                "hasshServer": "cca34b641961a75a15b91d1f1a13a3fb",
+                "hasshServerAlgorithms": "ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group-exchange-sha1,diffie-hellman-group14-sha1,diffie-hellman-group1-sha1;aes128-ctr,aes192-ctr,aes256-ctr,arcfour256,arcfour128,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,aes192-cbc,aes256-cbc,arcfour,rijndael-cbc@lysator.liu.se;hmac-md5-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-ripemd160-etm@openssh.com,hmac-sha1-96-etm@openssh.com,hmac-md5-96-etm@openssh.com,hmac-md5,hmac-sha1,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-ripemd160,hmac-ripemd160@openssh.com,hmac-sha1-96,hmac-md5-96;none,zlib@openssh.com",
+                "hasshVersion": "1.1",
+                "host_key": "24:ca:ee:e1:84:b3:0f:1a:17:86:c0:72:0a:8c:61:f6",
+                "inferences": [
+                    "SA",
+                    "CTS"
+                ],
+                "key_algorithm": "ssh-rsa",
+                "key_exchange_algorithm": "diffie-hellman-group14-sha1",
+                "mac_algorithm": "hmac-sha1",
+                "server": "SSH-2.0-OpenSSH_6.4",
+                "sshka": "ssh-rsa,ecdsa-sha2-nistp256",
+                "version": 2
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2021-04-29T23:31:01.626Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "89.160.20.128",
+                "as": {
+                    "ip": "89.160.20.128",
+                    "network": "89.160.0.0/17",
+                    "number": 29518,
+                    "organization": {
+                        "name": "Bredband2 AB"
+                    }
+                },
+                "geo": {
+                    "city_name": "Linköping",
+                    "continent_name": "Europe",
+                    "country_iso_code": "SE",
+                    "country_name": "Sweden",
+                    "location": {
+                        "lat": 58.4167,
+                        "lon": 15.6167
+                    },
+                    "region_iso_code": "SE-E",
+                    "region_name": "Östergötland County"
+                },
+                "ip": "89.160.20.128",
+                "port": 22,
+                "software": {
+                    "original": "SSH-2.0-OpenSSH_6.4"
+                }
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2021-04-30T00:31:03.594Z",
+                "dataset": "ssh",
+                "id": "CIFfQspNRFSVo9sk1",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"ssh\",\"_system_name\":\"sensor_10_10_101_42\",\"_write_ts\":\"2021-04-30T00:31:03.594298Z\",\"ts\":\"2021-04-29T23:31:01.626211Z\",\"uid\":\"CIFfQspNRFSVo9sk1\",\"id.orig_h\":\"1.128.0.0\",\"id.orig_p\":1048,\"id.resp_h\":\"89.160.20.128\",\"id.resp_p\":22,\"version\":2,\"auth_success\":false,\"auth_attempts\":0,\"direction\":\"INBOUND\",\"client\":\"SSH-2.0-libssh2_1.4.3\",\"server\":\"SSH-2.0-OpenSSH_6.4\",\"cipher_alg\":\"aes128-ctr\",\"mac_alg\":\"hmac-sha1\",\"compression_alg\":\"none\",\"kex_alg\":\"diffie-hellman-group14-sha1\",\"host_key_alg\":\"ssh-rsa\",\"host_key\":\"24:ca:ee:e1:84:b3:0f:1a:17:86:c0:72:0a:8c:61:f6\",\"inferences\":[\"SA\",\"CTS\"],\"hasshVersion\":\"1.1\",\"hassh\":\"92674389fa1e47a27ddd8d9b63ecd42b\",\"hasshServer\":\"cca34b641961a75a15b91d1f1a13a3fb\",\"cshka\":\"ssh-rsa,ssh-dss\",\"hasshAlgorithms\":\"diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1,diffie-hellman-group1-sha1;aes128-ctr,aes192-ctr,aes256-ctr,aes256-cbc,rijndael-cbc@lysator.liu.se,aes192-cbc,aes128-cbc,blowfish-cbc,arcfour128,arcfour,cast128-cbc,3des-cbc;hmac-sha1,hmac-sha1-96,hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-ripemd160@openssh.com;none\",\"sshka\":\"ssh-rsa,ecdsa-sha2-nistp256\",\"hasshServerAlgorithms\":\"ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group-exchange-sha1,diffie-hellman-group14-sha1,diffie-hellman-group1-sha1;aes128-ctr,aes192-ctr,aes256-ctr,arcfour256,arcfour128,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,aes192-cbc,aes256-cbc,arcfour,rijndael-cbc@lysator.liu.se;hmac-md5-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-ripemd160-etm@openssh.com,hmac-sha1-96-etm@openssh.com,hmac-md5-96-etm@openssh.com,hmac-md5,hmac-sha1,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-ripemd160,hmac-ripemd160@openssh.com,hmac-sha1-96,hmac-md5-96;none,zlib@openssh.com\"}",
+                "outcome": "failure",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ssh"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CIFfQspNRFSVo9sk1"
+                }
+            },
+            "network": {
+                "direction": "INBOUND",
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "sensor_10_10_101_42",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "1.128.0.0",
+                "as": {
+                    "ip": "1.128.0.0",
+                    "network": "1.128.0.0/11",
+                    "number": 1221,
+                    "organization": {
+                        "name": "Telstra Pty Ltd"
+                    }
+                },
+                "ip": "1.128.0.0",
+                "port": 1048,
+                "software": {
+                    "original": "SSH-2.0-libssh2_1.4.3"
+                }
+            },
+            "ssh": {
+                "auth_attempts": 0,
+                "auth_successful": false,
+                "cipher": "aes128-ctr",
+                "client": "SSH-2.0-libssh2_1.4.3",
+                "compression_algorithm": "none",
+                "cshka": "ssh-rsa,ssh-dss",
+                "hassh": "92674389fa1e47a27ddd8d9b63ecd42b",
+                "hasshAlgorithms": "diffie-hellman-group14-sha1,diffie-hellman-group-exchange-sha1,diffie-hellman-group1-sha1;aes128-ctr,aes192-ctr,aes256-ctr,aes256-cbc,rijndael-cbc@lysator.liu.se,aes192-cbc,aes128-cbc,blowfish-cbc,arcfour128,arcfour,cast128-cbc,3des-cbc;hmac-sha1,hmac-sha1-96,hmac-md5,hmac-md5-96,hmac-ripemd160,hmac-ripemd160@openssh.com;none",
+                "hasshServer": "cca34b641961a75a15b91d1f1a13a3fb",
+                "hasshServerAlgorithms": "ecdh-sha2-nistp256,ecdh-sha2-nistp384,ecdh-sha2-nistp521,diffie-hellman-group-exchange-sha256,diffie-hellman-group-exchange-sha1,diffie-hellman-group14-sha1,diffie-hellman-group1-sha1;aes128-ctr,aes192-ctr,aes256-ctr,arcfour256,arcfour128,aes128-gcm@openssh.com,aes256-gcm@openssh.com,aes128-cbc,3des-cbc,blowfish-cbc,cast128-cbc,aes192-cbc,aes256-cbc,arcfour,rijndael-cbc@lysator.liu.se;hmac-md5-etm@openssh.com,hmac-sha1-etm@openssh.com,umac-64-etm@openssh.com,umac-128-etm@openssh.com,hmac-sha2-256-etm@openssh.com,hmac-sha2-512-etm@openssh.com,hmac-ripemd160-etm@openssh.com,hmac-sha1-96-etm@openssh.com,hmac-md5-96-etm@openssh.com,hmac-md5,hmac-sha1,umac-64@openssh.com,umac-128@openssh.com,hmac-sha2-256,hmac-sha2-512,hmac-ripemd160,hmac-ripemd160@openssh.com,hmac-sha1-96,hmac-md5-96;none,zlib@openssh.com",
+                "hasshVersion": "1.1",
+                "host_key": "24:ca:ee:e1:84:b3:0f:1a:17:86:c0:72:0a:8c:61:f6",
+                "inferences": [
+                    "SA",
+                    "CTS"
+                ],
+                "key_algorithm": "ssh-rsa",
+                "key_exchange_algorithm": "diffie-hellman-group14-sha1",
+                "mac_algorithm": "hmac-sha1",
+                "server": "SSH-2.0-OpenSSH_6.4",
+                "sshka": "ssh-rsa,ecdsa-sha2-nistp256",
+                "version": 2
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2024-07-18T00:00:00.000Z",
+            "data_channel.orig_h": "192.0.2.4",
+            "data_channel.passive": true,
+            "data_channel.resp_h": "192.0.2.6",
+            "data_channel.resp_p": 34286,
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.6",
+                "as": {
+                    "ip": "192.0.2.6",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.6",
+                "port": 21
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2024-07-18T00:00:00.000Z",
+                "dataset": "ftp",
+                "id": "CpZthl3nNjdEqtHxZ3",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"ftp\",\"_system_name\":\"ap3000-103-anic\",\"_write_ts\":\"2024-07-18T00:00:00Z\",\"command\":\"EPSV\",\"data_channel.orig_h\":\"192.0.2.4\",\"data_channel.passive\":true,\"data_channel.resp_h\":\"192.0.2.6\",\"data_channel.resp_p\":34286,\"id.orig_h\":\"192.0.2.4\",\"id.orig_p\":41727,\"id.resp_h\":\"192.0.2.6\",\"id.resp_p\":21,\"password\":\"anon@email.com\",\"reply_code\":229,\"reply_msg\":\"Extended Passive Mode OK (|||34286|)\",\"ts\":\"2024-07-18T00:00:00Z\",\"uid\":\"CpZthl3nNjdEqtHxZ3\",\"user\":\"anonymous\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "ftp": {
+                "command": "EPSV",
+                "response": {
+                    "code": 229,
+                    "message": "Extended Passive Mode OK (|||34286|)"
+                }
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ftp"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CpZthl3nNjdEqtHxZ3"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ap3000-103-anic",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.4",
+                "as": {
+                    "ip": "192.0.2.4",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.4",
+                "port": 41727,
+                "user": {
+                    "name": "anonymous",
+                    "password": "anon@email.com"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2024-07-18T00:00:00.000Z",
+            "data_channel.orig_h": "192.0.2.3",
+            "data_channel.passive": true,
+            "data_channel.resp_h": "192.0.2.5",
+            "data_channel.resp_p": 38803,
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.5",
+                "as": {
+                    "ip": "192.0.2.5",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.5",
+                "port": 21
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2024-07-18T00:00:00.000Z",
+                "dataset": "ftp",
+                "id": "CxU2ku4hHyp7bMqaMb",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"ftp\",\"_system_name\":\"ap3000-103-anic\",\"_write_ts\":\"2024-07-18T00:00:00Z\",\"command\":\"EPSV\",\"data_channel.orig_h\":\"192.0.2.3\",\"data_channel.passive\":true,\"data_channel.resp_h\":\"192.0.2.5\",\"data_channel.resp_p\":38803,\"id.orig_h\":\"192.0.2.3\",\"id.orig_p\":10510,\"id.resp_h\":\"192.0.2.5\",\"id.resp_p\":21,\"reply_code\":229,\"reply_msg\":\"Extended Passive Mode OK (|||38803|)\",\"ts\":\"2024-07-18T00:00:00Z\",\"uid\":\"CxU2ku4hHyp7bMqaMb\",\"user\":\"<unknown>\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "ftp": {
+                "command": "EPSV",
+                "response": {
+                    "code": 229,
+                    "message": "Extended Passive Mode OK (|||38803|)"
+                }
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ftp"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CxU2ku4hHyp7bMqaMb"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ap3000-103-anic",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.3",
+                "as": {
+                    "ip": "192.0.2.3",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.3",
+                "port": 10510,
+                "user": {
+                    "name": "<unknown>"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2024-07-18T00:00:00.000Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 21
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2024-07-18T00:00:00.000Z",
+                "dataset": "ftp",
+                "id": "CI5tPI2qdy9qDZ8mf1",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"ftp\",\"_system_name\":\"ap3000-103-anic\",\"_write_ts\":\"2024-07-18T00:00:00Z\",\"arg\":\"ftp://192.0.2.2/./README.txt\",\"command\":\"STOR\",\"id.orig_h\":\"192.0.2.1\",\"id.orig_p\":36378,\"id.resp_h\":\"192.0.2.2\",\"id.resp_p\":21,\"password\":\"anon@email.com\",\"reply_code\":226,\"reply_msg\":\"Transfer complete\",\"ts\":\"2024-07-18T00:00:00Z\",\"uid\":\"CI5tPI2qdy9qDZ8mf1\",\"user\":\"anonymous\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "ftp": {
+                "args": "ftp://192.0.2.2/./README.txt",
+                "command": "STOR",
+                "response": {
+                    "code": 226,
+                    "message": "Transfer complete"
+                }
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ftp"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CI5tPI2qdy9qDZ8mf1"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "ap3000-103-anic",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 36378,
+                "user": {
+                    "name": "anonymous",
+                    "password": "anon@email.com"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "89.160.20.128",
+                "as": {
+                    "ip": "89.160.20.128",
+                    "network": "89.160.0.0/17",
+                    "number": 29518,
+                    "organization": {
+                        "name": "Bredband2 AB"
+                    }
+                },
+                "geo": {
+                    "city_name": "Linköping",
+                    "continent_name": "Europe",
+                    "country_iso_code": "SE",
+                    "country_name": "Sweden",
+                    "location": {
+                        "lat": 58.4167,
+                        "lon": 15.6167
+                    },
+                    "region_iso_code": "SE-E",
+                    "region_name": "Östergötland County"
+                },
+                "ip": "89.160.20.128",
+                "port": 33890
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "rdp",
+                "id": "CiLxHu3iy4YCAA2Q1l",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"rdp\",\"_system_name\":\"sensor_10_10_101_42\",\"_write_ts\":\"2023-08-07T21:51:42.917175Z\",\"ts\":\"2023-08-07T21:46:42.705439Z\",\"uid\":\"CiLxHu3iy4YCAA2Q1l\",\"id.orig_h\":\"175.16.199.0\",\"id.orig_p\":50292,\"id.resp_h\":\"89.160.20.128\",\"id.resp_p\":33890,\"cookie\":\"bob\",\"result\":\"encrypted\",\"security_protocol\":\"HYBRID_EX\",\"cert_count\":0,\"auth_success\":true,\"channels_joined\":7,\"inferences\":[\"APWA\"]}",
+                "outcome": "success",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "rdp"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CiLxHu3iy4YCAA2Q1l"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_10_10_101_42",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "rdp": {
+                "auth_successful": true,
+                "certificate": {
+                    "count": 0
+                },
+                "channels_joined": 7,
+                "cookie": "bob",
+                "inferences": [
+                    "APWA"
+                ],
+                "result": "encrypted",
+                "selected_protocol": "HYBRID_EX"
+            },
+            "source": {
+                "address": "175.16.199.0",
+                "geo": {
+                    "city_name": "Changchun",
+                    "continent_name": "Asia",
+                    "country_iso_code": "CN",
+                    "country_name": "China",
+                    "location": {
+                        "lat": 43.88,
+                        "lon": 125.3228
+                    },
+                    "region_iso_code": "CN-22",
+                    "region_name": "Jilin Sheng"
+                },
+                "ip": "175.16.199.0",
+                "port": 50292
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-08T21:46:42.698Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "89.160.20.128",
+                "as": {
+                    "ip": "89.160.20.128",
+                    "network": "89.160.0.0/17",
+                    "number": 29518,
+                    "organization": {
+                        "name": "Bredband2 AB"
+                    }
+                },
+                "geo": {
+                    "city_name": "Linköping",
+                    "continent_name": "Europe",
+                    "country_iso_code": "SE",
+                    "country_name": "Sweden",
+                    "location": {
+                        "lat": 58.4167,
+                        "lon": 15.6167
+                    },
+                    "region_iso_code": "SE-E",
+                    "region_name": "Östergötland County"
+                },
+                "ip": "89.160.20.128",
+                "port": 33890
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-08T21:46:48.011Z",
+                "dataset": "rdp",
+                "id": "CRagBg7Kh6ge1cVIa",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"rdp\",\"_system_name\":\"sensor_10_10_101_42\",\"_write_ts\":\"2023-08-08T21:46:48.011139Z\",\"ts\":\"2023-08-08T21:46:42.698863Z\",\"uid\":\"CRagBg7Kh6ge1cVIa\",\"id.orig_h\":\"175.16.199.0\",\"id.orig_p\":50291,\"id.resp_h\":\"89.160.20.128\",\"id.resp_p\":33890,\"result\":\"encrypted\",\"security_protocol\":\"HYBRID_EX\",\"cert_count\":0,\"auth_success\":false,\"channels_joined\":0}",
+                "outcome": "failure",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "rdp"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CRagBg7Kh6ge1cVIa"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_10_10_101_42",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "rdp": {
+                "auth_successful": false,
+                "certificate": {
+                    "count": 0
+                },
+                "channels_joined": 0,
+                "result": "encrypted",
+                "selected_protocol": "HYBRID_EX"
+            },
+            "source": {
+                "address": "175.16.199.0",
+                "geo": {
+                    "city_name": "Changchun",
+                    "continent_name": "Asia",
+                    "country_iso_code": "CN",
+                    "country_name": "China",
+                    "location": {
+                        "lat": 43.88,
+                        "lon": 125.3228
+                    },
+                    "region_iso_code": "CN-22",
+                    "region_name": "Jilin Sheng"
+                },
+                "ip": "175.16.199.0",
+                "port": 50291
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-05T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "89.160.20.128",
+                "as": {
+                    "ip": "89.160.20.128",
+                    "network": "89.160.0.0/17",
+                    "number": 29518,
+                    "organization": {
+                        "name": "Bredband2 AB"
+                    }
+                },
+                "geo": {
+                    "city_name": "Linköping",
+                    "continent_name": "Europe",
+                    "country_iso_code": "SE",
+                    "country_name": "Sweden",
+                    "location": {
+                        "lat": 58.4167,
+                        "lon": 15.6167
+                    },
+                    "region_iso_code": "SE-E",
+                    "region_name": "Östergötland County"
+                },
+                "ip": "89.160.20.128",
+                "port": 33890
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-05T21:51:42.917Z",
+                "dataset": "rdp",
+                "id": "CiLxHu3iy4YCAA2Q1l",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"rdp\",\"_system_name\":\"sensor_10_10_101_42\",\"_write_ts\":\"2023-08-05T21:51:42.917175Z\",\"ts\":\"2023-08-05T21:46:42.705439Z\",\"uid\":\"CiLxHu3iy4YCAA2Q1l\",\"id.orig_h\":\"175.16.199.0\",\"id.orig_p\":50292,\"id.resp_h\":\"89.160.20.128\",\"id.resp_p\":33890,\"cookie\":\"bob\",\"result\":\"encrypted\",\"security_protocol\":\"HY\",\"cert_count\":0,\"auth_success\":true,\"channels_joined\":7,\"inferences\":[\"APWA\",\"APW\",\"PWA\",\"MMM\"]}",
+                "outcome": "success",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "rdp"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CiLxHu3iy4YCAA2Q1l"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_10_10_101_42",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "rdp": {
+                "auth_successful": true,
+                "certificate": {
+                    "count": 0
+                },
+                "channels_joined": 7,
+                "cookie": "bob",
+                "inferences": [
+                    "APWA",
+                    "APW",
+                    "PWA",
+                    "MMM"
+                ],
+                "result": "encrypted",
+                "selected_protocol": "HY"
+            },
+            "source": {
+                "address": "175.16.199.0",
+                "geo": {
+                    "city_name": "Changchun",
+                    "continent_name": "Asia",
+                    "country_iso_code": "CN",
+                    "country_name": "China",
+                    "location": {
+                        "lat": 43.88,
+                        "lon": 125.3228
+                    },
+                    "region_iso_code": "CN-22",
+                    "region_name": "Jilin Sheng"
+                },
+                "ip": "175.16.199.0",
+                "port": 50292
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-02-21T12:57:44.717Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "dce_rpc": {
+                "endpoint": "lsarpc",
+                "named_pipe": "49156",
+                "operation": "LsarLookupNames4",
+                "rtt": ""
+            },
+            "destination": {
+                "address": "10.0.0.9",
+                "ip": "10.0.0.9",
+                "port": 49156
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-02-21T12:57:44.732Z",
+                "dataset": "dce_rpc",
+                "id": "C9ezwo4LRrWCjmRhSl",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"dce_rpc\",\"_system_name\":\"sensor_10_0_0_180\",\"_write_ts\":\"2023-02-21T12:57:44.732253Z\",\"ts\":\"2023-02-21T12:57:44.717054Z\",\"uid\":\"C9ezwo4LRrWCjmRhSl\",\"id.orig_h\":\"10.8.0.186\",\"id.orig_p\":53845,\"id.resp_h\":\"10.0.0.9\",\"id.resp_p\":49156,\"rtt\":0.01519918441772461,\"named_pipe\":\"49156\",\"endpoint\":\"lsarpc\",\"operation\":\"LsarLookupNames4\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "dce_rpc"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "C9ezwo4LRrWCjmRhSl"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "sensor_10_0_0_180",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "10.8.0.186",
+                "ip": "10.8.0.186",
+                "port": 53845
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-03-09T12:57:44.717Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "dce_rpc": {
+                "endpoint": "lsarpc",
+                "named_pipe": "49156",
+                "operation": "LsarLookupNames4",
+                "rtt": ""
+            },
+            "destination": {
+                "address": "10.0.0.9",
+                "ip": "10.0.0.9",
+                "port": 49156
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-02-21T12:57:44.732Z",
+                "dataset": "dce_rpc",
+                "id": "C9ezwo4LRrWCjmRhSl",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"dce_rpc\",\"_system_name\":\"sensor_11_0_0_180\",\"_write_ts\":\"2023-02-21T12:57:44.732253Z\",\"ts\":\"2023-03-09T12:57:44.717054Z\",\"uid\":\"C9ezwo4LRrWCjmRhSl\",\"id.orig_h\":\"10.8.0.186\",\"id.orig_p\":53845,\"id.resp_h\":\"10.0.0.9\",\"id.resp_p\":49156,\"rtt\":0.01519918441772461,\"named_pipe\":\"49156\",\"endpoint\":\"lsarpc\",\"operation\":\"LsarLookupNames4\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "dce_rpc"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "C9ezwo4LRrWCjmRhSl"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "sensor_11_0_0_180",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "10.8.0.186",
+                "ip": "10.8.0.186",
+                "port": 53845
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-02-27T11:26:19.726Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "169.254.169.254",
+                "ip": "169.254.169.254",
+                "port": 67
+            },
+            "dhcp": {
+                "assigned_addr": "172.16.1.4",
+                "lease_time": 3600.0,
+                "msg_types": [
+                    "ACK"
+                ]
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-03-09T11:26:34.197Z",
+                "dataset": "dhcp",
+                "duration": 0,
+                "id": "CU0KxVYGGYN2dUcL",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"dhcp\",\"_system_name\":\"lin-core-03\",\"_write_ts\":\"2023-03-09T11:26:34.197950Z\",\"ts\":\"2023-02-27T11:26:19.726401Z\",\"uids\":[\"CU0KxVYGGYN2dUcL\"],\"client_addr\":\"172.16.1.4\",\"server_addr\":\"169.254.169.254\",\"mac\":\"42:01:ac:10:01:04\",\"domain\":\"europe-west2-c.c.network-274314.internal\",\"assigned_addr\":\"172.16.1.4\",\"lease_time\":3600.0,\"msg_types\":[\"ACK\"],\"duration\":0.0}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "dhcp"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CU0KxVYGGYN2dUcL",
+                    "uids": "{0=CU0KxVYGGYN2dUcL}"
+                }
+            },
+            "network": {
+                "transport": "udp"
+            },
+            "observer": {
+                "hostname": "lin-core-03",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "172.16.1.4",
+                "domain": "europe-west2-c.c.network-274314.internal",
+                "ip": "172.16.1.4",
+                "mac": "42:01:ac:10:01:04",
+                "port": 68
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-03-10T09:15:02.000Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "169.254.169.254",
+                "ip": "169.254.169.254",
+                "port": 67
+            },
+            "dhcp": {
+                "assigned_addr": "172.16.1.4",
+                "lease_time": 3600.0,
+                "msg_types": [
+                    "ACK"
+                ]
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-03-09T11:26:34.197Z",
+                "dataset": "dhcp",
+                "duration": 0,
+                "id": "CU0KxVYMMYN2dUcL",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"dhcp\",\"_system_name\":\"lin-core-03\",\"_write_ts\":\"2023-03-09T11:26:34.197950Z\",\"ts\":\"2023-03-10T09:15:02.000000Z\",\"uids\":[\"CU0KxVYMMYN2dUcL\"],\"client_addr\":\"172.16.1.4\",\"server_addr\":\"169.254.169.254\",\"mac\":\"42:01:ac:10:01:04\",\"domain\":\"europe-west2-c.c.network-274314.internal\",\"assigned_addr\":\"172.16.1.4\",\"lease_time\":3600.0,\"msg_types\":[\"ACK\"],\"duration\":0.0}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "dhcp"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CU0KxVYMMYN2dUcL",
+                    "uids": "{0=CU0KxVYMMYN2dUcL}"
+                }
+            },
+            "network": {
+                "transport": "udp"
+            },
+            "observer": {
+                "hostname": "lin-core-03",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "172.16.1.4",
+                "domain": "europe-west2-c.c.network-274314.internal",
+                "ip": "172.16.1.4",
+                "mac": "42:01:ac:10:01:04",
+                "port": 68
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2024-10-09T00:00:00.000Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.9",
+                "as": {
+                    "ip": "192.0.2.9",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.9",
+                "port": 443
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "created": "2024-10-09T00:00:00.000Z",
+                "dataset": "notice",
+                "id": "CUTQop3mQQa6wAm2Mf",
+                "kind": "alert",
+                "module": "corelight",
+                "original": "{\"_path\":\"notice\",\"_system_name\":\"Lagermann-AP200\",\"_write_ts\":\"2024-10-09T00:00:00Z\",\"ts\":\"2024-10-09T00:00:00Z\",\"uid\":\"CUTQop3mQQa6wAm2Mf\",\"id.orig_h\":\"192.168.10.176\",\"id.orig_p\":56665,\"id.resp_h\":\"192.0.2.9\",\"id.resp_p\":443,\"id.vlan\":1,\"proto\":\"tcp\",\"note\":\"SSL::Invalid_Server_Cert\",\"msg\":\"192.168.10.176 -> 192.0.2.9:443/tcp remained alive for longer than 30m0s\",\"sub\":\"1800.31\",\"src\":\"192.168.10.176\",\"dst\":\"192.0.2.9\",\"p\":443,\"peer_descr\":\"worker-03\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0,\"severity.level\":5,\"severity.name\":\"notification\"}",
+                "type": [
+                    "info"
+                ]
+            },
+            "id.vlan": 1,
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "notice"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CUTQop3mQQa6wAm2Mf"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "notice": {
+                "actions": [
+                    "Notice::ACTION_LOG"
+                ],
+                "dst_ip": "192.0.2.9",
+                "message": "192.168.10.176 -> 192.0.2.9:443/tcp remained alive for longer than 30m0s",
+                "note": "SSL::Invalid_Server_Cert",
+                "p": 443,
+                "peer_description": "worker-03",
+                "src_ip": "192.168.10.176",
+                "sub_message": "1800.31",
+                "supress_duration": 3600.0
+            },
+            "observer": {
+                "hostname": "Lagermann-AP200",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "severity.level": 5,
+            "severity.name": "notification",
+            "source": {
+                "address": "192.168.10.176",
+                "ip": "192.168.10.176",
+                "port": 56665
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2024-10-09T00:00:00.000Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.16",
+                "as": {
+                    "ip": "192.0.2.16",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.16",
+                "port": 80
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "created": "2024-10-09T00:00:00.000Z",
+                "dataset": "notice",
+                "id": "C51QX5308U2CFFwTD6",
+                "kind": "alert",
+                "module": "corelight",
+                "original": "{\"_path\":\"notice\",\"_system_name\":\"Lagermann-AP200\",\"_write_ts\":\"2024-10-09T00:00:00Z\",\"ts\":\"2024-10-09T00:00:00Z\",\"uid\":\"C51QX5308U2CFFwTD6\",\"id.orig_h\":\"192.0.2.14\",\"id.orig_p\":59504,\"id.resp_h\":\"192.0.2.16\",\"id.resp_p\":80,\"proto\":\"tcp\",\"note\":\"Intel::found\",\"msg\":\"192.0.2.14 -> 192.0.2.16:80/tcp remained alive for longer than 30m2s\",\"sub\":\"1802.07\",\"src\":\"192.0.2.14\",\"dst\":\"192.0.2.16\",\"p\":80,\"peer_descr\":\"worker-02\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":3600.0,\"severity.level\":5,\"severity.name\":\"notification\"}",
+                "type": [
+                    "info"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "notice"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "C51QX5308U2CFFwTD6"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "notice": {
+                "actions": [
+                    "Notice::ACTION_LOG"
+                ],
+                "dst_ip": "192.0.2.16",
+                "message": "192.0.2.14 -> 192.0.2.16:80/tcp remained alive for longer than 30m2s",
+                "note": "Intel::found",
+                "p": 80,
+                "peer_description": "worker-02",
+                "src_ip": "192.0.2.14",
+                "sub_message": "1802.07",
+                "supress_duration": 3600.0
+            },
+            "observer": {
+                "hostname": "Lagermann-AP200",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "severity.level": 5,
+            "severity.name": "notification",
+            "source": {
+                "address": "192.0.2.14",
+                "as": {
+                    "ip": "192.0.2.14",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.14",
+                "port": 59504
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2021-04-30T00:36:10.731Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.13",
+                "as": {
+                    "ip": "192.0.2.13",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.13",
+                "port": 24081
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "created": "2021-04-30T00:36:10.731Z",
+                "dataset": "notice",
+                "id": "CrG9SW2Qv344tK0b8d",
+                "kind": "alert",
+                "module": "corelight",
+                "original": "{\"_path\":\"notice\",\"_system_name\":\"sensor_10_10_101_42\",\"_write_ts\":\"2021-04-30T00:36:10.731449Z\",\"ts\":\"2021-04-30T00:36:10.731449Z\",\"uid\":\"CrG9SW2Qv344tK0b8d\",\"id.orig_h\":\"192.168.0.54\",\"id.orig_p\":50189,\"id.resp_h\":\"192.0.2.13\",\"id.resp_p\":24081,\"proto\":\"tcp\",\"note\":\"Viz::CustomCrypto\",\"msg\":\"Service appears to employ custom/prenegotiated crypto\",\"src\":\"192.168.0.54\",\"dst\":\"192.0.2.13\",\"p\":24081,\"peer_descr\":\"manager\",\"actions\":[\"Notice::ACTION_LOG\"],\"suppress_for\":86400.0,\"severity.level\":3,\"severity.name\":\"error\"}",
+                "type": [
+                    "info"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "notice"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CrG9SW2Qv344tK0b8d"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "notice": {
+                "actions": [
+                    "Notice::ACTION_LOG"
+                ],
+                "dst_ip": "192.0.2.13",
+                "message": "Service appears to employ custom/prenegotiated crypto",
+                "note": "Viz::CustomCrypto",
+                "p": 24081,
+                "peer_description": "manager",
+                "src_ip": "192.168.0.54",
+                "supress_duration": 86400.0
+            },
+            "observer": {
+                "hostname": "sensor_10_10_101_42",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "severity.level": 3,
+            "severity.name": "error",
+            "source": {
+                "address": "192.168.0.54",
+                "ip": "192.168.0.54",
+                "port": 50189
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2024-10-09T00:00:00.000Z",
+            "category": [
+                "trojan-activity"
+            ],
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "desc": [
+                "\"ETPRO JA3 Hash - Possible Ligolo Client/Golang Binary Client Connect\""
+            ],
+            "destination": {
+                "address": "1.128.0.0",
+                "as": {
+                    "ip": "1.128.0.0",
+                    "network": "1.128.0.0/11",
+                    "number": 1221,
+                    "organization": {
+                        "name": "Telstra Pty Ltd"
+                    }
+                },
+                "ip": "1.128.0.0",
+                "port": 80
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "threat"
+                ],
+                "created": "2024-10-09T00:00:00.000Z",
+                "dataset": "intel",
+                "id": "CFSifX15d0mKaxaIr7",
+                "kind": "enrichment",
+                "module": "corelight",
+                "original": "{\"_path\":\"intel\",\"_system_name\":\"Lagermann-AP200\",\"_write_ts\":\"2024-10-09T00:00:00Z\",\"ts\":\"2024-10-09T00:00:00Z\",\"uid\":\"CFSifX15d0mKaxaIr7\",\"id.orig_h\":\"216.160.83.56\",\"id.orig_p\":64400,\"id.resp_h\":\"1.128.0.0\",\"id.resp_p\":80,\"id.vlan\":13,\"seen.indicator\":\"19e29534fd49dd27d09234e639c4057e\",\"seen.indicator_type\":\"Intel::JA3\",\"seen.where\":\"SSL::IN_JA3\",\"matched\":[\"Intel::JA3\"],\"sources\":[\"Suricata ruleset 2850022\"],\"desc\":[\"\\\"ETPRO JA3 Hash - Possible Ligolo Client/Golang Binary Client Connect\\\"\"],\"category\":[\"trojan-activity\"]}",
+                "type": [
+                    "indicator"
+                ]
+            },
+            "id.vlan": 13,
+            "intel": {
+                "matched": [
+                    "Intel::JA3"
+                ],
+                "seen": {
+                    "indicator": "19e29534fd49dd27d09234e639c4057e",
+                    "indicator_type": "Intel::JA3",
+                    "where": "SSL::IN_JA3"
+                }
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "intel"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CFSifX15d0mKaxaIr7"
+                }
+            },
+            "observer": {
+                "hostname": "Lagermann-AP200",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "seen": {},
+            "source": {
+                "address": "216.160.83.56",
+                "as": {
+                    "ip": "216.160.83.56",
+                    "network": "216.160.64.0/18",
+                    "number": 209
+                },
+                "geo": {
+                    "city_name": "Milton",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 47.2513,
+                        "lon": -122.3149
+                    },
+                    "region_iso_code": "US-WA",
+                    "region_name": "Washington"
+                },
+                "ip": "216.160.83.56",
+                "port": 64400
+            },
+            "sources": [
+                "Suricata ruleset 2850022"
+            ],
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2021-04-29T23:31:40.882Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "89.160.20.128",
+                "as": {
+                    "ip": "89.160.20.128",
+                    "network": "89.160.0.0/17",
+                    "number": 29518,
+                    "organization": {
+                        "name": "Bredband2 AB"
+                    }
+                },
+                "geo": {
+                    "city_name": "Linköping",
+                    "continent_name": "Europe",
+                    "country_iso_code": "SE",
+                    "country_name": "Sweden",
+                    "location": {
+                        "lat": 58.4167,
+                        "lon": 15.6167
+                    },
+                    "region_iso_code": "SE-E",
+                    "region_name": "Östergötland County"
+                },
+                "ip": "89.160.20.128",
+                "port": 443
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "threat"
+                ],
+                "created": "2021-04-29T23:31:40.882Z",
+                "dataset": "intel",
+                "id": "CF95N43xihpVLool4g",
+                "kind": "enrichment",
+                "module": "corelight",
+                "original": "{\"_path\":\"intel\",\"_system_name\":\"sensor_10_10_101_42\",\"_write_ts\":\"2021-04-29T23:31:40.882162Z\",\"ts\":\"2021-04-29T23:31:40.882162Z\",\"uid\":\"CF95N43xihpVLool4g\",\"id.orig_h\":\"1.128.0.0\",\"id.orig_p\":40145,\"id.resp_h\":\"89.160.20.128\",\"id.resp_p\":443,\"seen.indicator\":\"fhr.data.mozilla.com\",\"seen.indicator_type\":\"Intel::DOMAIN\",\"seen.where\":\"X509::IN_CERT\",\"matched\":[\"Intel::DOMAIN\"],\"sources\":[\"Corelight MISP (563b3ea6-b26c-401f-a68b-4d84950d210b) - CthulhuSPRL.be\"],\"fuid\":\"FMS9aB4gb2WRfGeSR7\",\"file_mime_type\":\"application/x-x509-user-cert\",\"file_desc\":\"89.160.20.128:443/tcp\"}",
+                "type": [
+                    "indicator"
+                ]
+            },
+            "file": {
+                "mime_type": "application/x-x509-user-cert"
+            },
+            "intel": {
+                "file_description": "89.160.20.128:443/tcp",
+                "matched": [
+                    "Intel::DOMAIN"
+                ],
+                "seen": {
+                    "indicator": "fhr.data.mozilla.com",
+                    "indicator_type": "Intel::DOMAIN",
+                    "where": "X509::IN_CERT"
+                }
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "intel"
+                }
+            },
+            "log": {
+                "id": {
+                    "fuid": "FMS9aB4gb2WRfGeSR7",
+                    "uid": "CF95N43xihpVLool4g"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_10_10_101_42",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "seen": {},
+            "source": {
+                "address": "1.128.0.0",
+                "as": {
+                    "ip": "1.128.0.0",
+                    "network": "1.128.0.0/11",
+                    "number": 1221,
+                    "organization": {
+                        "name": "Telstra Pty Ltd"
+                    }
+                },
+                "ip": "1.128.0.0",
+                "port": 40145
+            },
+            "sources": [
+                "Corelight MISP (563b3ea6-b26c-401f-a68b-4d84950d210b) - CthulhuSPRL.be"
+            ],
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2024-10-09T00:00:00.000Z",
+            "category": [
+                "trojan-activity"
+            ],
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "desc": [
+                "\"ETPRO JA3 Hash - Possible Ligolo Client/Golang Binary Client Connect\""
+            ],
+            "destination": {
+                "address": "67.43.156.0",
+                "as": {
+                    "ip": "67.43.156.0",
+                    "network": "67.43.152.0/21",
+                    "number": 35908
+                },
+                "geo": {
+                    "continent_name": "Asia",
+                    "country_iso_code": "BT",
+                    "country_name": "Bhutan",
+                    "location": {
+                        "lat": 27.5,
+                        "lon": 90.5
+                    }
+                },
+                "ip": "67.43.156.0",
+                "port": 80
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "threat"
+                ],
+                "created": "2024-10-09T00:00:00.000Z",
+                "dataset": "intel",
+                "id": "CPYFmZ3AZ1COguWS73",
+                "kind": "enrichment",
+                "module": "corelight",
+                "original": "{\"_path\":\"intel\",\"_system_name\":\"Lagermann-AP200\",\"_write_ts\":\"2024-10-09T00:00:00Z\",\"ts\":\"2024-10-09T00:00:00Z\",\"uid\":\"CPYFmZ3AZ1COguWS73\",\"id.orig_h\":\"216.160.83.56\",\"id.orig_p\":64400,\"id.resp_h\":\"67.43.156.0\",\"id.resp_p\":80,\"seen.indicator\":\"19e29534fd49dd27d09234e639c4057e\",\"seen.indicator_type\":\"Intel::JA3\",\"seen.where\":\"SSL::IN_JA3\",\"matched\":[\"Intel::JA3\"],\"sources\":[\"Suricata ruleset 2850022\"],\"desc\":[\"\\\"ETPRO JA3 Hash - Possible Ligolo Client/Golang Binary Client Connect\\\"\"],\"category\":[\"trojan-activity\"]}",
+                "type": [
+                    "indicator"
+                ]
+            },
+            "intel": {
+                "matched": [
+                    "Intel::JA3"
+                ],
+                "seen": {
+                    "indicator": "19e29534fd49dd27d09234e639c4057e",
+                    "indicator_type": "Intel::JA3",
+                    "where": "SSL::IN_JA3"
+                }
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "intel"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CPYFmZ3AZ1COguWS73"
+                }
+            },
+            "observer": {
+                "hostname": "Lagermann-AP200",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "seen": {},
+            "source": {
+                "address": "216.160.83.56",
+                "as": {
+                    "ip": "216.160.83.56",
+                    "network": "216.160.64.0/18",
+                    "number": 209
+                },
+                "geo": {
+                    "city_name": "Milton",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 47.2513,
+                        "lon": -122.3149
+                    },
+                    "region_iso_code": "US-WA",
+                    "region_name": "Washington"
+                },
+                "ip": "216.160.83.56",
+                "port": 64400
+            },
+            "sources": [
+                "Suricata ruleset 2850022"
+            ],
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2026-02-26T00:01:02.813Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network",
+                    "package"
+                ],
+                "created": "2026-02-26T00:01:02.831Z",
+                "dataset": "software",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"software\",\"_system_name\":\"sensor.violetbears.cyberlab.trycorelight.com\",\"_write_ts\":\"2026-02-26T00:01:02.831850Z\",\"host_header\":\"172.16.4.210\",\"host_p\":22,\"name\":\"OpenSSH\",\"software_type\":\"SSH::SERVER\",\"ts\":\"2026-02-26T00:01:02.813883Z\",\"unparsed_version\":\"OpenSSH_8.9p1 Ubuntu-3ubuntu0.11\",\"version.addl\":\"p1\",\"version.major\":8,\"version.minor\":9}",
+                "type": [
+                    "info"
+                ]
+            },
+            "host": {
+                "port": "22"
+            },
+            "host_header": "172.16.4.210",
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_observations",
+                    "event_sub_type": "software"
+                }
+            },
+            "observer": {
+                "hostname": "sensor.violetbears.cyberlab.trycorelight.com",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "software": {
+                "name": "OpenSSH",
+                "original": "OpenSSH_8.9p1 Ubuntu-3ubuntu0.11",
+                "port": 22,
+                "type": "SSH::SERVER",
+                "version": {
+                    "additional_info": "p1",
+                    "minor": 9
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "version": {},
+            "version.major": 8
+        },
+        {
+            "@timestamp": "2026-02-26T00:01:03.116Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network",
+                    "package"
+                ],
+                "created": "2026-02-26T00:01:03.139Z",
+                "dataset": "software",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"software\",\"_system_name\":\"sensor.violetbears.cyberlab.trycorelight.com\",\"_write_ts\":\"2026-02-26T00:01:03.139266Z\",\"host_header\":\"172.16.4.242\",\"name\":\"check_http/v\",\"software_type\":\"HTTP::BROWSER\",\"ts\":\"2026-02-26T00:01:03.116509Z\",\"unparsed_version\":\"check_http/v2.2 (monitoring-plugins 2.2)\",\"version.addl\":\"monitoring-plugins 2.2\",\"version.major\":2,\"version.minor\":2}",
+                "type": [
+                    "info"
+                ]
+            },
+            "host_header": "172.16.4.242",
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_observations",
+                    "event_sub_type": "software"
+                }
+            },
+            "observer": {
+                "hostname": "sensor.violetbears.cyberlab.trycorelight.com",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "software": {
+                "name": "check_http/v",
+                "original": "check_http/v2.2 (monitoring-plugins 2.2)",
+                "type": "HTTP::BROWSER",
+                "version": {
+                    "additional_info": "monitoring-plugins 2.2",
+                    "minor": 2
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "version": {},
+            "version.major": 2
+        },
+        {
+            "@timestamp": "2021-04-29T23:32:46.740Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network",
+                    "package"
+                ],
+                "created": "2021-04-29T23:32:46.742Z",
+                "dataset": "software",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"software\",\"_system_name\":\"sensor_10_10_101_42\",\"_write_ts\":\"2021-04-29T23:32:46.742350Z\",\"ts\":\"2021-04-29T23:32:46.740966Z\",\"host_header\":\"192.168.0.51\",\"software_type\":\"HTTP::BROWSER\",\"name\":\"Thunderbird\",\"version.major\":31,\"version.minor\":2,\"version.minor2\":0,\"unparsed_version\":\"Mozilla/5.0 (X11; Linux x86_64; rv:31.0) Gecko/20100101 Thunderbird/31.2.0\"}",
+                "type": [
+                    "info"
+                ]
+            },
+            "host_header": "192.168.0.51",
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_observations",
+                    "event_sub_type": "software"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_10_10_101_42",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "software": {
+                "name": "Thunderbird",
+                "original": "Mozilla/5.0 (X11; Linux x86_64; rv:31.0) Gecko/20100101 Thunderbird/31.2.0",
+                "type": "HTTP::BROWSER",
+                "version": {
+                    "minor": 2,
+                    "minor2": 0
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "version": {},
+            "version.major": 31
+        },
+        {
+            "@timestamp": "2024-12-04T06:25:00.517Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "89.160.20.128",
+                "as": {
+                    "ip": "89.160.20.128",
+                    "network": "89.160.0.0/17",
+                    "number": 29518,
+                    "organization": {
+                        "name": "Bredband2 AB"
+                    }
+                },
+                "geo": {
+                    "city_name": "Linköping",
+                    "continent_name": "Europe",
+                    "country_iso_code": "SE",
+                    "country_name": "Sweden",
+                    "location": {
+                        "lat": 58.4167,
+                        "lon": 15.6167
+                    },
+                    "region_iso_code": "SE-E",
+                    "region_name": "Östergötland County"
+                },
+                "ip": "89.160.20.128",
+                "port": 443
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2024-12-04T06:25:00.539Z",
+                "dataset": "vpn",
+                "duration": 31.116030931,
+                "id": "CuhIXN218JxHVS8hj9",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"vpn\",\"_system_name\":\"sacramento\",\"_write_ts\":\"2024-12-04T06:25:00.539577Z\",\"ts\":\"2024-12-04T06:25:00.517753Z\",\"uid\":\"CuhIXN218JxHVS8hj9\",\"id.orig_h\":\"81.2.69.192\",\"id.orig_p\":45032,\"id.resp_h\":\"89.160.20.128\",\"id.resp_p\":443,\"proto\":\"tcp\",\"vpn_type\":\"VPNInsights::Tailscale\",\"service\":\"ssl\",\"inferences\":[\"COM\"],\"server_name\":\"derp4e.tailscale.com\",\"duration\":31.116030931,\"orig_bytes\":1369,\"resp_bytes\":5254,\"resp_cc\":\"DE\",\"resp_region\":\"HE\",\"resp_city\":\"Frankfurt am Main\",\"ja3\":\"473cd7cb9faa642487833865d516e578\",\"ja3s\":\"f4febc55ea12b31ae17cfb7e614afda8\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "vpn"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CuhIXN218JxHVS8hj9"
+                }
+            },
+            "network": {
+                "protocol": "ssl"
+            },
+            "observer": {
+                "hostname": "sacramento",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "proto": "tcp",
+            "resp_bytes": 5254,
+            "source": {
+                "address": "81.2.69.192",
+                "bytes": 1369,
+                "geo": {
+                    "city_name": "London",
+                    "continent_name": "Europe",
+                    "country_iso_code": "GB",
+                    "country_name": "United Kingdom",
+                    "location": {
+                        "lat": 51.5142,
+                        "lon": -0.0931
+                    },
+                    "region_iso_code": "GB-ENG",
+                    "region_name": "England"
+                },
+                "ip": "81.2.69.192",
+                "port": 45032
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "tls": {
+                "client": {
+                    "ja3": "473cd7cb9faa642487833865d516e578"
+                },
+                "server": {
+                    "ja3s": "f4febc55ea12b31ae17cfb7e614afda8"
+                }
+            },
+            "vpn": {
+                "inferences": [
+                    "COM"
+                ],
+                "name": "VPNInsights::Tailscale",
+                "server_name": "derp4e.tailscale.com"
+            }
+        },
+        {
+            "@timestamp": "2024-12-04T06:12:00.266Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "1.128.0.0",
+                "as": {
+                    "ip": "1.128.0.0",
+                    "network": "1.128.0.0/11",
+                    "number": 1221,
+                    "organization": {
+                        "name": "Telstra Pty Ltd"
+                    }
+                },
+                "geo": {
+                    "city_name": "Slough",
+                    "country_iso_code": "GB",
+                    "region_name": "ENG"
+                },
+                "ip": "1.128.0.0",
+                "port": 51194
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2024-12-04T06:12:00.267Z",
+                "dataset": "vpn",
+                "duration": 35.59772706,
+                "id": "CEDt531gTDCTjlJGn6",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"vpn\",\"_system_name\":\"sacramento\",\"_write_ts\":\"2024-12-04T06:12:00.267732Z\",\"ts\":\"2024-12-04T06:12:00.266655Z\",\"uid\":\"CEDt531gTDCTjlJGn6\",\"id.orig_h\":\"1.128.0.0\",\"id.orig_p\":45965,\"id.resp_h\":\"1.128.0.0\",\"id.resp_p\":51194,\"proto\":\"udp\",\"vpn_type\":\"VPNInsights::Wireguard\",\"service\":\"spicy_wireguard\",\"inferences\":[\"NSP\"],\"duration\":35.59772706,\"orig_bytes\":16036,\"resp_bytes\":17220,\"orig_cc\":\"GB\",\"orig_region\":\"ENG\",\"orig_city\":\"Slough\",\"resp_cc\":\"GB\",\"resp_region\":\"ENG\",\"resp_city\":\"Slough\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "vpn"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CEDt531gTDCTjlJGn6"
+                }
+            },
+            "network": {
+                "protocol": "spicy_wireguard"
+            },
+            "observer": {
+                "hostname": "sacramento",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "proto": "udp",
+            "resp_bytes": 17220,
+            "source": {
+                "address": "1.128.0.0",
+                "as": {
+                    "ip": "1.128.0.0",
+                    "network": "1.128.0.0/11",
+                    "number": 1221,
+                    "organization": {
+                        "name": "Telstra Pty Ltd"
+                    }
+                },
+                "bytes": 16036,
+                "geo": {
+                    "city_name": "Slough",
+                    "country_iso_code": "GB",
+                    "region_name": "ENG"
+                },
+                "ip": "1.128.0.0",
+                "port": 45965
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "vpn": {
+                "inferences": [
+                    "NSP"
+                ],
+                "name": "VPNInsights::Wireguard"
+            }
+        },
+        {
+            "@timestamp": "2024-12-04T06:36:15.592Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "175.16.199.0",
+                "geo": {
+                    "city_name": "Changchun",
+                    "continent_name": "Asia",
+                    "country_iso_code": "CN",
+                    "country_name": "China",
+                    "location": {
+                        "lat": 43.88,
+                        "lon": 125.3228
+                    },
+                    "region_iso_code": "CN-22",
+                    "region_name": "Jilin Sheng"
+                },
+                "ip": "175.16.199.0",
+                "port": 500
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2024-12-04T06:36:15.592Z",
+                "dataset": "vpn",
+                "duration": 0.031048774,
+                "id": "CEppRO1yoSkfV3H8v4",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\":\"vpn\",\"_system_name\":\"sacramento\",\"_write_ts\":\"2024-12-04T06:36:15.592980Z\",\"ts\":\"2024-12-04T06:36:15.592535Z\",\"uid\":\"CEppRO1yoSkfV3H8v4\",\"id.orig_h\":\"1.128.0.0\",\"id.orig_p\":500,\"id.resp_h\":\"175.16.199.0\",\"id.resp_p\":500,\"proto\":\"udp\",\"vpn_type\":\"VPNInsights::Microsoft\",\"service\":\"spicy_ipsec_ike_udp\",\"duration\":0.031048774,\"orig_bytes\":908,\"resp_bytes\":336,\"resp_cc\":\"DE\",\"resp_region\":\"SN\",\"resp_city\":\"Falkenstein\",\"inferences\":[\"COM\"]}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "vpn"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CEppRO1yoSkfV3H8v4"
+                }
+            },
+            "network": {
+                "protocol": "spicy_ipsec_ike_udp"
+            },
+            "observer": {
+                "hostname": "sacramento",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "proto": "udp",
+            "resp_bytes": 336,
+            "source": {
+                "address": "1.128.0.0",
+                "as": {
+                    "ip": "1.128.0.0",
+                    "network": "1.128.0.0/11",
+                    "number": 1221,
+                    "organization": {
+                        "name": "Telstra Pty Ltd"
+                    }
+                },
+                "bytes": 908,
+                "ip": "1.128.0.0",
+                "port": 500
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "vpn": {
+                "inferences": [
+                    "COM"
+                ],
+                "name": "VPNInsights::Microsoft"
+            }
+        },
+        {
+            "@timestamp": "2024-07-18T00:00:00.000Z",
+            "c2s_viz": {},
+            "client": {
+                "viz": {
+                    "clr_frac": 0.05263157894736842,
+                    "enc_dev": 0.39283710065919303,
+                    "enc_frac": 0.9473684210526315,
+                    "pdu1_enc": false,
+                    "size": 1966
+                }
+            },
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "port": 5222
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "created": "2024-07-18T00:00:00.000Z",
+                "dataset": "etc_viz",
+                "id": "Cu9iNx4ytI09SclFgb",
+                "kind": "alert",
+                "module": "corelight",
+                "original": "{\"_path\":\"etc_viz\",\"_system_name\":\"Lagermann-AP200\",\"_write_ts\":\"2024-07-18T00:00:00Z\",\"ts\":\"2024-07-18T00:00:00Z\",\"uid\":\"Cu9iNx4ytI09SclFgb\",\"server_a\":\"31.13.88.175\",\"server_p\":5222,\"viz_stat\":\"C\",\"c2s_viz.size\":1966,\"c2s_viz.enc_dev\":0.39283710065919303,\"c2s_viz.enc_frac\":0.9473684210526315,\"c2s_viz.pdu1_enc\":false,\"c2s_viz.clr_frac\":0.05263157894736842,\"s2c_viz.size\":241,\"s2c_viz.enc_dev\":0.9215455665108366,\"s2c_viz.enc_frac\":1.0,\"s2c_viz.pdu1_enc\":false,\"s2c_viz.clr_frac\":0.0}",
+                "type": [
+                    "info"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "etc_viz"
+                },
+                "viz_stat": "C"
+            },
+            "log": {
+                "id": {
+                    "uid": "Cu9iNx4ytI09SclFgb"
+                }
+            },
+            "observer": {
+                "hostname": "Lagermann-AP200",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "s2c_viz": {},
+            "server": {
+                "viz": {
+                    "clr_frac": 0.0,
+                    "enc_dev": 0.9215455665108366,
+                    "enc_frac": 1.0,
+                    "pdu1_enc": false,
+                    "size": 241
+                }
+            },
+            "server_a": "31.13.88.175",
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2024-07-18T00:00:00.000Z",
+            "c2s_viz": {},
+            "client": {
+                "viz": {
+                    "clr_frac": 0.05263157894736842,
+                    "enc_dev": 0.39283710065919303,
+                    "enc_frac": 0.9473684210526315,
+                    "pdu1_enc": false,
+                    "size": 1966
+                }
+            },
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "port": 5222
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "created": "2024-07-18T00:00:00.000Z",
+                "dataset": "etc_viz",
+                "id": "Cu9iNx4ytI09SclFgb",
+                "kind": "alert",
+                "module": "corelight",
+                "original": "{\"_path\":\"etc_viz\",\"_system_name\":\"Lagermann-AP200\",\"_write_ts\":\"2024-07-18T00:00:00Z\",\"ts\":\"2024-07-18T00:00:00Z\",\"uid\":\"Cu9iNx4ytI09SclFgb\",\"server_a\":\"31.13.88.175\",\"server_p\":5222,\"service\":[],\"viz_stat\":\"C\",\"c2s_viz.size\":1966,\"c2s_viz.enc_dev\":0.39283710065919303,\"c2s_viz.enc_frac\":0.9473684210526315,\"c2s_viz.pdu1_enc\":false,\"c2s_viz.clr_frac\":0.05263157894736842,\"s2c_viz.size\":241,\"s2c_viz.enc_dev\":0.9215455665108366,\"s2c_viz.enc_frac\":1.0,\"s2c_viz.pdu1_enc\":false,\"s2c_viz.clr_frac\":0.0}",
+                "type": [
+                    "info"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "etc_viz"
+                },
+                "viz_stat": "C"
+            },
+            "log": {
+                "id": {
+                    "uid": "Cu9iNx4ytI09SclFgb"
+                }
+            },
+            "observer": {
+                "hostname": "Lagermann-AP200",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "s2c_viz": {},
+            "server": {
+                "viz": {
+                    "clr_frac": 0.0,
+                    "enc_dev": 0.9215455665108366,
+                    "enc_frac": 1.0,
+                    "pdu1_enc": false,
+                    "size": 241
+                }
+            },
+            "server_a": "31.13.88.175",
+            "service": [],
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2024-07-18T00:00:00.000Z",
+            "c2s_viz": {},
+            "client": {
+                "viz": {
+                    "clr_frac": 0.0,
+                    "enc_dev": 0.75,
+                    "enc_frac": 0.9411764705882353,
+                    "pdu1_enc": false,
+                    "size": 1780
+                }
+            },
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "port": 5222
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "intrusion_detection",
+                    "network"
+                ],
+                "created": "2024-07-18T00:00:00.000Z",
+                "dataset": "etc_viz",
+                "id": "C9uRV1JGsFJSDR2W",
+                "kind": "alert",
+                "module": "corelight",
+                "original": "{\"_path\":\"etc_viz\",\"_system_name\":\"Lagermann-AP200\",\"_write_ts\":\"2024-07-18T00:00:00Z\",\"ts\":\"2024-07-18T00:00:00Z\",\"uid\":\"C9uRV1JGsFJSDR2W\",\"server_a\":\"157.240.249.38\",\"server_p\":5222,\"service\":[],\"viz_stat\":\"Cc\",\"c2s_viz.size\":1780,\"c2s_viz.enc_dev\":0.75,\"c2s_viz.enc_frac\":0.9411764705882353,\"c2s_viz.pdu1_enc\":false,\"c2s_viz.clr_frac\":0.0,\"s2c_viz.size\":241,\"s2c_viz.enc_dev\":0.6143637110072244,\"s2c_viz.enc_frac\":1.0,\"s2c_viz.pdu1_enc\":false,\"s2c_viz.clr_frac\":0.0}",
+                "type": [
+                    "info"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "detection",
+                    "event_sub_type": "etc_viz"
+                },
+                "viz_stat": "Cc"
+            },
+            "log": {
+                "id": {
+                    "uid": "C9uRV1JGsFJSDR2W"
+                }
+            },
+            "observer": {
+                "hostname": "Lagermann-AP200",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "s2c_viz": {},
+            "server": {
+                "viz": {
+                    "clr_frac": 0.0,
+                    "enc_dev": 0.6143637110072244,
+                    "enc_frac": 1.0,
+                    "pdu1_enc": false,
+                    "size": 241
+                }
+            },
+            "server_a": "157.240.249.38",
+            "service": [],
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "ntp",
+                "id": "CntpTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"ntp\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CntpTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"mode\": 3, \"num_exts\": 3, \"org_time\": \"org_time\", \"poll\": 1.5, \"precision\": 1.5, \"rec_time\": \"rec_time\", \"ref_id\": \"ref_id\", \"ref_time\": \"ref_time\", \"root_delay\": 1.5, \"root_disp\": 1.5, \"stratum\": 3, \"version\": 3, \"xmt_time\": \"xmt_time\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ntp"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CntpTest01"
+                }
+            },
+            "ntp": {
+                "mode": 3,
+                "num_exts": 3,
+                "org_time_non_formatted_date": "org_time",
+                "poll": 1.5,
+                "precision": 1.5,
+                "rec_time_non_formatted_date": "rec_time",
+                "ref_id": "ref_id",
+                "ref_time_non_formatted_date": "ref_time",
+                "root_delay": 1.5,
+                "root_disp": 1.5,
+                "stratum": 3,
+                "version": 3,
+                "xmt_time_non_formatted_date": "xmt_time"
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "modbus",
+                "id": "CmodbusTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"modbus\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CmodbusTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"function\": \"function\", \"exception\": \"exception\", \"track_address\": \"track_address\", \"delta\": \"delta\", \"new_val\": \"new_val\", \"old_val\": \"old_val\", \"register\": \"register\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "modbus"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CmodbusTest01"
+                }
+            },
+            "modbus": {
+                "delta": "delta",
+                "exception": "exception",
+                "function": "function",
+                "new_value": "new_val",
+                "old_value": "old_val",
+                "register": "register",
+                "track_address": "track_address"
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "dnp3": {
+                "fc_reply": "fc_reply",
+                "fc_request": "fc_request",
+                "iin": "iin"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "dnp3",
+                "id": "Cdnp3Test01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"dnp3\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"Cdnp3Test01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"fc_reply\": \"fc_reply\", \"fc_request\": \"fc_request\", \"iin\": \"iin\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "dnp3"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "Cdnp3Test01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "bacnet": {
+                "bvlc_function": "bvlc_function",
+                "invoke_id": "invoke_id",
+                "is_orig": true,
+                "pdu_service": "pdu_service",
+                "pdu_type": "pdu_type",
+                "result_code": "result_code"
+            },
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "bacnet",
+                "id": "CbacnetTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"bacnet\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CbacnetTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"is_orig\": true, \"bvlc_function\": \"bvlc_function\", \"pdu_type\": \"pdu_type\", \"pdu_service\": \"pdu_service\", \"invoke_id\": \"invoke_id\", \"result_code\": \"result_code\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "bacnet"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CbacnetTest01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "cip": {
+                "attribute_id": "attribute_id",
+                "cip_extended_status": "cip_extended_status",
+                "cip_extended_status_code": "cip_extended_status_code",
+                "cip_sequence_count": 3,
+                "cip_service": "cip_service",
+                "cip_service_code": "cip_service_code",
+                "cip_status_code": "cip_status_code",
+                "class_id": "class_id",
+                "class_name": "class_name",
+                "direction": "direction",
+                "instance_id": "instance_id",
+                "is_orig": true
+            },
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "cip",
+                "id": "CcipTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"cip\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CcipTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"is_orig\": true, \"cip_sequence_count\": 3, \"direction\": \"direction\", \"cip_service_code\": \"cip_service_code\", \"cip_service\": \"cip_service\", \"cip_status_code\": \"cip_status_code\", \"cip_extended_status_code\": \"cip_extended_status_code\", \"cip_extended_status\": \"cip_extended_status\", \"class_id\": \"class_id\", \"class_name\": \"class_name\", \"instance_id\": \"instance_id\", \"attribute_id\": \"attribute_id\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "cip"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CcipTest01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "s7comm",
+                "id": "Cs7commTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"s7comm\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"Cs7commTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"is_orig\": true, \"rosctr_code\": 3, \"rosctr_name\": \"rosctr_name\", \"pdu_reference\": 3, \"function_code\": \"function_code\", \"function_name\": \"function_name\", \"subfunction_code\": \"subfunction_code\", \"subfunction_name\": \"subfunction_name\", \"error_class\": \"error_class\", \"error_code\": \"error_code\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "s7comm"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "Cs7commTest01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "s7comm": {
+                "error_class": "error_class",
+                "error_code": "error_code",
+                "function_code": "function_code",
+                "function_name": "function_name",
+                "is_orig": true,
+                "pdu_reference": 3,
+                "rosctr_code": 3,
+                "rosctr_name": "rosctr_name",
+                "subfunction_code": "subfunction_code",
+                "subfunction_name": "subfunction_name"
+            },
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "enip": {
+                "command": "command",
+                "enip_command_code": "enip_command_code",
+                "enip_status": "enip_status",
+                "is_orig": true,
+                "length": 3,
+                "options": "options",
+                "sender_context": "sender_context",
+                "session_handle": "session_handle",
+                "status": "status"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "enip",
+                "id": "CenipTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"enip\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CenipTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"is_orig\": true, \"enip_command_code\": \"enip_command_code\", \"command\": \"command\", \"length\": 3, \"options\": \"options\", \"session_handle\": \"session_handle\", \"sender_context\": \"sender_context\", \"status\": \"status\", \"enip_status\": \"enip_status\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "enip"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CenipTest01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "genisys",
+                "id": "CgenisyTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"genisys\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CgenisyTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"crc_calculated\": \"crc_calculated\", \"crc_transmitted\": \"crc_transmitted\", \"direction\": \"direction\", \"header\": \"header\", \"payload\": \"payload\", \"server\": 3}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "genisys": {
+                "crc_calculated": "crc_calculated",
+                "crc_transmitted": "crc_transmitted",
+                "direction": "direction",
+                "header": "header",
+                "payload": "payload",
+                "server": 3
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "genisys"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CgenisyTest01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "radius",
+                "id": "CradiusTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"radius\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CradiusTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"username\": \"username\", \"mac\": \"mac\", \"connect_info\": \"connect_info\", \"framed_addr\": \"192.0.2.33\", \"reply_msg\": \"reply_msg\", \"tunnel_client\": \"tunnel_client\", \"result\": \"result\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "radius"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CradiusTest01"
+                }
+            },
+            "network": {
+                "transport": "udp"
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "radius": {
+                "connect_info": "connect_info",
+                "framed": {
+                    "ip": "192.0.2.33"
+                },
+                "reply_message": "reply_msg",
+                "result": "result",
+                "tunnel": {
+                    "source": {
+                        "endpoint": "tunnel_client"
+                    }
+                }
+            },
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "mac": "mac",
+                "port": 40000,
+                "user": {
+                    "name": "username"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "kerberos",
+                "id": "CkerberTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"kerberos\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CkerberTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"from\": \"from\", \"valid_till\": \"valid_till\", \"server_cert_fuid\": \"server_cert_fuid\", \"client_cert_fuid\": \"client_cert_fuid\", \"error_msg\": \"error_msg\", \"client\": \"client\", \"client_cert_subject\": \"client_cert_subject\", \"cipher\": \"cipher\", \"auth_ticket\": \"auth_ticket\", \"request_type\": \"request_type\", \"new_ticket\": \"new_ticket\", \"server_cert_subject\": \"server_cert_subject\", \"service\": \"service\", \"success\": \"success\", \"forwardable\": true, \"renewable\": true, \"error_code\": \"error_code\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "kerberos": {
+                "error_code": "error_code",
+                "error_message": "error_msg",
+                "request": {
+                    "certificate": {
+                        "subject": "client_cert_subject"
+                    },
+                    "client": "client",
+                    "successul": "success",
+                    "ticket": {
+                        "cipher": "cipher",
+                        "forwardable": true,
+                        "hash": {
+                            "md5": "auth_ticket"
+                        },
+                        "renewable": true
+                    },
+                    "type": "request_type"
+                },
+                "response": {
+                    "certificate": {
+                        "subject": "server_cert_subject"
+                    },
+                    "ticket": {
+                        "hash": {
+                            "md5": "new_ticket"
+                        }
+                    }
+                },
+                "ticket": {
+                    "service": "service",
+                    "valid_from_non_formatted_date": "from",
+                    "valid_till_non_formatted_date": "valid_till"
+                }
+            },
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "kerberos"
+                }
+            },
+            "log": {
+                "id": {
+                    "client_cert_fuid": "client_cert_fuid",
+                    "server_cert_fuid": "server_cert_fuid",
+                    "uid": "CkerberTest01"
+                }
+            },
+            "network": {
+                "transport": "tcp"
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000,
+                "user": {
+                    "name": "client"
+                }
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "ldap",
+                "id": "CldapTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"ldap\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CldapTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"message_id\": 3, \"version\": 3, \"opcode\": \"opcode\", \"object\": \"object\", \"argument\": \"argument\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ldap"
+                }
+            },
+            "ldap": {
+                "argument": "argument",
+                "message_id": 3,
+                "object": "object",
+                "opcode": "opcode",
+                "version": 3
+            },
+            "log": {
+                "id": {
+                    "uid": "CldapTest01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "telnet",
+                "id": "CtelnetTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"telnet\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CtelnetTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"tn3270\": \"T\", \"tn3270e\": \"T\", \"terminal_type\": \"terminal_type\", \"terminal_speed\": 3, \"x_display_location\": \"x_display_location\", \"environ_value_names\": \"environ_value_names\", \"environ_value_values\": \"environ_value_values\", \"tn3270e_device_type_request\": \"tn3270e_device_type_request\", \"tn3270e_device_type_request_associate\": \"tn3270e_device_type_request_associate\", \"tn3270e_device_type_request_connect\": \"tn3270e_device_type_request_connect\", \"tn3270e_device_type_is\": \"tn3270e_device_type_is\", \"tn3270e_device_type_is_associate\": \"tn3270e_device_type_is_associate\", \"tn3270e_device_type_is_connect\": \"tn3270e_device_type_is_connect\", \"data\": \"data\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "telnet"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CtelnetTest01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ],
+            "telnet": {
+                "data": "data",
+                "environ_value_names": "environ_value_names",
+                "environ_value_values": "environ_value_values",
+                "terminal_speed": 3,
+                "terminal_type": "terminal_type",
+                "tn3270": true,
+                "tn3270e": true,
+                "tn3270e_device_type_is": "tn3270e_device_type_is",
+                "tn3270e_device_type_is_associate": "tn3270e_device_type_is_associate",
+                "tn3270e_device_type_is_connect": "tn3270e_device_type_is_connect",
+                "tn3270e_device_type_request": "tn3270e_device_type_request",
+                "tn3270e_device_type_request_associate": "tn3270e_device_type_request_associate",
+                "tn3270e_device_type_request_connect": "tn3270e_device_type_request_connect",
+                "x_display_location": "x_display_location"
+            }
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "ssdp",
+                "id": "CssdpTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"ssdp\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"CssdpTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"is_orig\": true, \"operation\": \"operation\", \"usn\": \"usn\", \"target\": \"target\", \"target_sub\": \"target_sub\", \"location\": \"location\", \"user_agent\": \"user_agent\", \"server\": \"server\", \"man\": \"man\", \"mx\": \"mx\", \"remaining_header_names\": \"remaining_header_names\", \"remaining_header_values\": \"remaining_header_values\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ssdp"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "CssdpTest01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "ssdp": {
+                "is_orig": true,
+                "location": "location",
+                "man": "man",
+                "mx": "mx",
+                "operation": "operation",
+                "remaining_header_names": "remaining_header_names",
+                "remaining_header_values": "remaining_header_values",
+                "server": "server",
+                "target": "target",
+                "target_sub": "target_sub",
+                "user_agent": "user_agent",
+                "usn": "usn"
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "bsap": {
+                "num_msg": 3,
+                "type_name": "type_name"
+            },
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "bsap_ip_header",
+                "id": "Cbsap_iTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"bsap_ip_header\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"Cbsap_iTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"num_msg\": 3, \"type_name\": \"type_name\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "bsap_ip_header"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "Cbsap_iTest01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        },
+        {
+            "@timestamp": "2023-08-07T21:46:42.705Z",
+            "data_stream": {
+                "dataset": "corelight.various",
+                "namespace": "default",
+                "type": "logs"
+            },
+            "destination": {
+                "address": "192.0.2.2",
+                "as": {
+                    "ip": "192.0.2.2",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.2",
+                "port": 5020
+            },
+            "ecat": {
+                "cmd": "cmd",
+                "data": "data",
+                "senderid": "senderid",
+                "stateflags": "stateflags",
+                "targetid": "targetid"
+            },
+            "ecs": {
+                "version": "8.11.0"
+            },
+            "event": {
+                "category": [
+                    "network"
+                ],
+                "created": "2023-08-07T21:51:42.917Z",
+                "dataset": "ecat_aoe_info",
+                "id": "Cecat_aTest01",
+                "kind": "event",
+                "module": "corelight",
+                "original": "{\"_path\": \"ecat_aoe_info\", \"_system_name\": \"sensor_test\", \"_write_ts\": \"2023-08-07T21:51:42.917175Z\", \"ts\": \"2023-08-07T21:46:42.705439Z\", \"uid\": \"Cecat_aTest01\", \"id.orig_h\": \"192.0.2.1\", \"id.orig_p\": 40000, \"id.resp_h\": \"192.0.2.2\", \"id.resp_p\": 5020, \"targetid\": \"targetid\", \"senderid\": \"senderid\", \"cmd\": \"cmd\", \"stateflags\": \"stateflags\", \"data\": \"data\"}",
+                "type": [
+                    "connection",
+                    "info",
+                    "protocol"
+                ]
+            },
+            "id": {},
+            "labels": {
+                "corelight": {
+                    "ecs_method": "ingest_pipeline",
+                    "ecs_method_version": "2023120101",
+                    "ecs_version": "8.11.0.1",
+                    "event_category": "network_protocols",
+                    "event_sub_type": "ecat_aoe_info"
+                }
+            },
+            "log": {
+                "id": {
+                    "uid": "Cecat_aTest01"
+                }
+            },
+            "observer": {
+                "hostname": "sensor_test",
+                "type": "sensor",
+                "vendor": "Corelight"
+            },
+            "pipeline_prefix": "logs-corelight.log-1.9.0-",
+            "source": {
+                "address": "192.0.2.1",
+                "as": {
+                    "ip": "192.0.2.1",
+                    "network": "192.0.2.0/24",
+                    "number": 64500,
+                    "organization": {
+                        "name": "Documentation ASN"
+                    }
+                },
+                "geo": {
+                    "city_name": "Las Vegas",
+                    "continent_name": "North America",
+                    "country_iso_code": "US",
+                    "country_name": "United States",
+                    "location": {
+                        "lat": 36.17497,
+                        "lon": -115.13722
+                    },
+                    "region_iso_code": "US-NV",
+                    "region_name": "Nevada"
+                },
+                "ip": "192.0.2.1",
+                "port": 40000
+            },
+            "tags": [
+                "preserve_original_event"
+            ]
+        }
+    ]
+}

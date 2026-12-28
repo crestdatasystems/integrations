@@ -1,0 +1,519 @@
+{
+  "description": "Corelight ingest pipeline for 'stepping' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_6cb6e33c",
+        "field": "event.kind",
+        "value": "alert"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_1eea06bf",
+        "field": "event.category",
+        "value": [
+          "intrusion_detection",
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_7e13d845",
+        "field": "event.type",
+        "value": ["info"]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_09bb6ec7",
+        "field": "labels.corelight.event_category",
+        "value": "detection"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_network_transport_5a5f1059",
+        "field": "network.transport",
+        "value": "tcp",
+        "ignore_failure": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_direct_4b01089f",
+        "field": "direct",
+        "value": "true",
+        "ignore_failure": true,
+        "if": "ctx.direct == 'T'"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_direct_476fbeea",
+        "field": "direct",
+        "value": "false",
+        "ignore_failure": true,
+        "if": "ctx.direct == 'F'"
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_direct_0a2604f5",
+        "field": "direct",
+        "target_field": "ssh.stepping.direct",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_dt_c2c9b7a6",
+        "field": "dt",
+        "target_field": "ssh.stepping.dt",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_uid1_6f3713b5",
+        "field": "uid1",
+        "target_field": "ssh.stepping.uid1",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_uid2_c603e3d6",
+        "field": "uid2",
+        "target_field": "ssh.stepping.uid2",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_uid3_c613032e",
+        "field": "uid3",
+        "target_field": "ssh.stepping.uid3",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_uid4_a09791ec",
+        "field": "uid4",
+        "target_field": "ssh.stepping.uid4",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_uid5_b0dc9a75",
+        "field": "uid5",
+        "target_field": "ssh.stepping.uid5",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_uid6_43daf03a",
+        "field": "uid6",
+        "target_field": "ssh.stepping.uid6",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_uid7_4a1b904c",
+        "field": "uid7",
+        "target_field": "ssh.stepping.uid7",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_uid8_53bc3536",
+        "field": "uid8",
+        "target_field": "ssh.stepping.uid8",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_uid9_42bc8722",
+        "field": "uid9",
+        "target_field": "ssh.stepping.uid9",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_uid10_8a9e8b36",
+        "field": "uid10",
+        "target_field": "ssh.stepping.uid10",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client1_ip_ef7bdcd9",
+        "field": "client1_h",
+        "target_field": "ssh.stepping.client1_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client1_port_82db5f23",
+        "field": "client1_p",
+        "target_field": "ssh.stepping.client1_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client2_ip_e66480eb",
+        "field": "client2_h",
+        "target_field": "ssh.stepping.client2_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client2_port_02142641",
+        "field": "client2_p",
+        "target_field": "ssh.stepping.client2_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client3_ip_06282848",
+        "field": "client3_h",
+        "target_field": "ssh.stepping.client3_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client3_port_6ea7523d",
+        "field": "client3_p",
+        "target_field": "ssh.stepping.client3_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client4_ip_8b01fbca",
+        "field": "client4_h",
+        "target_field": "ssh.stepping.client4_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client4_port_f8c80649",
+        "field": "client4_p",
+        "target_field": "ssh.stepping.client4_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client5_ip_b80c0087",
+        "field": "client5_h",
+        "target_field": "ssh.stepping.client5_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client5_port_effa179b",
+        "field": "client5_p",
+        "target_field": "ssh.stepping.client5_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client6_ip_ae15e7a2",
+        "field": "client6_h",
+        "target_field": "ssh.stepping.client6_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client6_port_6ca9ecf8",
+        "field": "client6_p",
+        "target_field": "ssh.stepping.client6_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client7_ip_e82782fa",
+        "field": "client7_h",
+        "target_field": "ssh.stepping.client7_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client7_port_79f6c0e9",
+        "field": "client7_p",
+        "target_field": "ssh.stepping.client7_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client8_ip_b12abb54",
+        "field": "client8_h",
+        "target_field": "ssh.stepping.client8_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client8_port_79ad4c24",
+        "field": "client8_p",
+        "target_field": "ssh.stepping.client8_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client9_ip_47cf7b8a",
+        "field": "client9_h",
+        "target_field": "ssh.stepping.client9_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client9_port_f5a41ca5",
+        "field": "client9_p",
+        "target_field": "ssh.stepping.client9_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client10_ip_689aa4c9",
+        "field": "client10_h",
+        "target_field": "ssh.stepping.client10_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_client10_port_2d51b53b",
+        "field": "client10_p",
+        "target_field": "ssh.stepping.client10_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server1_ip_a2c33f46",
+        "field": "server1_h",
+        "target_field": "ssh.stepping.server1_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server1_port_a9747014",
+        "field": "server1_p",
+        "target_field": "ssh.stepping.server1_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server2_ip_4e2d4ed6",
+        "field": "server2_h",
+        "target_field": "ssh.stepping.server2_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server2_port_cc94c1f5",
+        "field": "server2_p",
+        "target_field": "ssh.stepping.server2_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server3_ip_ecc35935",
+        "field": "server3_h",
+        "target_field": "ssh.stepping.server3_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server3_port_f6e4514c",
+        "field": "server3_p",
+        "target_field": "ssh.stepping.server3_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server4_ip_9e4345ce",
+        "field": "server4_h",
+        "target_field": "ssh.stepping.server4_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server4_port_d0c4dcc7",
+        "field": "server4_p",
+        "target_field": "ssh.stepping.server4_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server5_ip_0b6fc344",
+        "field": "server5_h",
+        "target_field": "ssh.stepping.server5_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server5_port_6e0bb7a9",
+        "field": "server5_p",
+        "target_field": "ssh.stepping.server5_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server6_ip_7c197d4e",
+        "field": "server6_h",
+        "target_field": "ssh.stepping.server6_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server6_port_c9e21db7",
+        "field": "server6_p",
+        "target_field": "ssh.stepping.server6_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server7_ip_e525dfea",
+        "field": "server7_h",
+        "target_field": "ssh.stepping.server7_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server7_port_5bd48544",
+        "field": "server7_p",
+        "target_field": "ssh.stepping.server7_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server8_ip_ae8df0f3",
+        "field": "server8_h",
+        "target_field": "ssh.stepping.server8_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server8_port_f64908e6",
+        "field": "server8_p",
+        "target_field": "ssh.stepping.server8_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server9_ip_16ab4191",
+        "field": "server9_h",
+        "target_field": "ssh.stepping.server9_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server9_port_aafadb47",
+        "field": "server9_p",
+        "target_field": "ssh.stepping.server9_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server10_ip_975dc156",
+        "field": "server10_h",
+        "target_field": "ssh.stepping.server10_ip",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ssh_stepping_server10_port_21bb9acf",
+        "field": "server10_p",
+        "target_field": "ssh.stepping.server10_port",
+        "ignore_missing": true
+      }
+    },
+    {
+      "remove": {
+        "tag": "remove_id_9741f190",
+        "field": "id",
+        "ignore_failure": true,
+        "ignore_missing": true
+      }
+    }
+  ]
+}

@@ -1,0 +1,128 @@
+{
+  "description": "Corelight ingest pipeline for 'ecat_registers' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "set": {
+        "tag": "set_event_kind_68078ec5",
+        "field": "event.kind",
+        "value": "event"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_category_779f252b",
+        "field": "event.category",
+        "value": [
+          "network"
+        ],
+        "override": true
+      }
+    },
+    {
+      "set": {
+        "tag": "set_event_type_ba4496bd",
+        "field": "event.type",
+        "value": [
+          "connection",
+          "info",
+          "protocol"
+        ]
+      }
+    },
+    {
+      "set": {
+        "tag": "set_labels_corelight_event_category_cb6f3bb8",
+        "field": "labels.corelight.event_category",
+        "value": "network_protocols"
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_type_57749059",
+        "field": "temporary_metadata_index_name_type",
+        "value": "logs",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_prefix_38971047",
+        "field": "temporary_metadata_index_name_dataset_prefix",
+        "value": "corelight",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_dataset_suffix_3ec63802",
+        "field": "temporary_metadata_index_name_dataset_suffix",
+        "value": "various",
+        "ignore_failure": false
+      }
+    },
+    {
+      "set": {
+        "tag": "set_temporary_metadata_index_name_namespace_7eafa233",
+        "field": "temporary_metadata_index_name_namespace",
+        "value": "default",
+        "ignore_failure": false
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_source_mac_cf3876cb",
+        "field": "srcmac",
+        "target_field": "source.mac",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_destination_mac_c4a774e2",
+        "field": "dstmac",
+        "target_field": "destination.mac",
+        "ignore_failure": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ecat_command_faaad9cf",
+        "field": "command",
+        "target_field": "ecat.command",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ecat_slave_addr_e2bd919b",
+        "field": "slave_addr",
+        "target_field": "ecat.slave_addr",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ecat_register_type_805850a6",
+        "field": "register_type",
+        "target_field": "ecat.register_type",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ecat_register_addr_d864ce5e",
+        "field": "register_Addr",
+        "target_field": "ecat.register_addr",
+        "ignore_missing": true
+      }
+    },
+    {
+      "rename": {
+        "tag": "rename_ecat_data_041b030f",
+        "field": "data",
+        "target_field": "ecat.data",
+        "ignore_missing": true
+      }
+    }
+  ]
+}

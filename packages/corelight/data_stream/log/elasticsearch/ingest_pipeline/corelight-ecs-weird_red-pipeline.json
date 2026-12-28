@@ -1,0 +1,11 @@
+{
+  "description": "Corelight ingest pipeline for 'weird_red' log. This ingest pipeline is from the Github repository https://github.com/corelight/ecs-mapping. Please file all questions or issues with this configuration in the corresponding Github repository.",
+  "processors": [
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_weird_pipeline_6f05e478",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-weird-pipeline"
+      }
+    }
+  ]
+}

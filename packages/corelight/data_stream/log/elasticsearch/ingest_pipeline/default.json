@@ -5,7 +5,7 @@
       "set": {
         "field": "pipeline_prefix",
         "tag": "set_pipeline_prefix",
-        "value": "logs-corelight.log-1.8.0-"
+        "value": "logs-corelight.log-1.9.0-"
       }
     },
     {
@@ -61,6 +61,15 @@
         "tag": "pipeline_corelight_ecs_common_main_pipeline_ac8988ac",
         "name": "{{{pipeline_prefix}}}corelight-ecs-common-main-pipeline",
         "ignore_missing_pipeline": false
+      }
+    },
+    {
+      "pipeline": {
+        "tag": "pipeline_corelight_ecs_pipeline_ba21e7f0",
+        "description": "Call specific pipeline for a log using the original log name (labels.corelight.event_sub_type), if it exists (meaning there is a parser written for it) and temporary_metadata_is_protocol_log is 'yes' meaning it is not common to metric or system and thus would already be called through those common pipelines above.",
+        "name": "{{{pipeline_prefix}}}corelight-ecs-{{{labels.corelight.event_sub_type}}}-pipeline",
+        "ignore_missing_pipeline": true,
+        "if": "ctx?.labels?.corelight?.event_sub_type != null && ctx.temporary_metadata_is_protocol_log == 'yes'"
       }
     },
     {
